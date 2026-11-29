@@ -1,0 +1,65 @@
+attack_index_unit PASS: key_semantics, candidate_separation, source_TTL, multiworker, saturation
+attack_index_unit PASS: key_semantics, candidate_separation, source_TTL, multiworker, saturation
+target_recycle_unit PASS: pinned_reader, TTL_617, active_hold, ABA_generation, collision_chain, overflow, concurrent_identity
+target_recycle_unit PASS: pinned_reader, TTL_617, active_hold, ABA_generation, collision_chain, overflow, concurrent_identity
+test_candidate_target_and_temporary_source (test_attack_index_v1111.AttackIndexIntegration.test_candidate_target_and_temporary_source) ... ok
+test_empty_trust_pool_does_not_block_known_vector_evidence (test_attack_index_v1111.AttackIndexIntegration.test_empty_trust_pool_does_not_block_known_vector_evidence) ... ok
+test_no_candidate_index_when_disabled (test_attack_index_v1111.AttackIndexIntegration.test_no_candidate_index_when_disabled) ... ok
+test_reflection_ports_group_ephemeral_destinations (test_attack_index_v1111.AttackIndexIntegration.test_reflection_ports_group_ephemeral_destinations) ... ok
+test_source_changes_do_not_change_target_identity (test_attack_index_v1111.AttackIndexIntegration.test_source_changes_do_not_change_target_identity) ... ok
+test_two_captures_concurrent_one_target (test_attack_index_v1111.AttackIndexIntegration.test_two_captures_concurrent_one_target) ... ok
+test_candidate_flag_mutually_exclusive_with_legacy_test_alarm (test_candidate_gates_v1110.CandidateEvidence.test_candidate_flag_mutually_exclusive_with_legacy_test_alarm) ... ok
+test_candidate_g01_needs_rate_and_volume_and_peer_signal (test_candidate_gates_v1110.CandidateEvidence.test_candidate_g01_needs_rate_and_volume_and_peer_signal) ... ok
+test_candidate_g01_single_source_only_at_extreme_rate (test_candidate_gates_v1110.CandidateEvidence.test_candidate_g01_single_source_only_at_extreme_rate) ... ok
+test_candidate_g02_requires_syn_dominance (test_candidate_gates_v1110.CandidateEvidence.test_candidate_g02_requires_syn_dominance) ... ok
+test_candidate_g04_dns_ports_grouped (test_candidate_gates_v1110.CandidateEvidence.test_candidate_g04_dns_ports_grouped) ... ok
+test_candidate_g04_requires_header_response_evidence_not_tcp_ack (test_candidate_gates_v1110.CandidateEvidence.test_candidate_g04_requires_header_response_evidence_not_tcp_ack) ... ok
+test_candidate_ubsan_path (test_candidate_gates_v1110.CandidateEvidence.test_candidate_ubsan_path) ... ok
+test_concurrent_sources_candidate_and_accounting (test_candidate_gates_v1110.CandidateEvidence.test_concurrent_sources_candidate_and_accounting) ... ok
+test_unlabeled_high_throughput_lookalike_is_not_certified_benign (test_candidate_gates_v1110.CandidateEvidence.test_unlabeled_high_throughput_lookalike_is_not_certified_benign) ... ok
+test_alarm_emitted_while_capture_is_still_ingesting (test_attack_monitor.MonitorTestCases.test_alarm_emitted_while_capture_is_still_ingesting) ... ok
+test_concurrent_two_sources_one_target (test_attack_monitor.MonitorTestCases.test_concurrent_two_sources_one_target) ... ok
+test_idle_episode_closes_then_can_open_again (test_attack_monitor.MonitorTestCases.test_idle_episode_closes_then_can_open_again) ... ok
+test_no_alarm_default_gate (test_attack_monitor.MonitorTestCases.test_no_alarm_default_gate) ... ok
+test_original_timestamp_does_not_replace_local_packet_identity (test_attack_monitor.MonitorTestCases.test_original_timestamp_does_not_replace_local_packet_identity) ... ok
+test_reflection_channel_groups_variable_destination_ports (test_attack_monitor.MonitorTestCases.test_reflection_channel_groups_variable_destination_ports) ... ok
+test_scope_capacity_overflow_is_reported_without_packet_loss (test_attack_monitor.MonitorTestCases.test_scope_capacity_overflow_is_reported_without_packet_loss) ... ok
+test_scoped_alarm_switches_only_targeted_service (test_attack_monitor.MonitorTestCases.test_scoped_alarm_switches_only_targeted_service) ... ok
+test_tcp_syn_qualifier_not_any_tcp_rate (test_attack_monitor.MonitorTestCases.test_tcp_syn_qualifier_not_any_tcp_rate) ... ok
+test_ubsan_scoped_mode (test_attack_monitor.MonitorTestCases.test_ubsan_scoped_mode) ... ok
+test_zero_seconds_recovery_does_not_break_packet_accounting (test_attack_monitor.MonitorTestCases.test_zero_seconds_recovery_does_not_break_packet_accounting) ... ok
+test_candidate_flag_mutually_exclusive_with_legacy_test_alarm (test_candidate_gates_v1110.CandidateEvidence.test_candidate_flag_mutually_exclusive_with_legacy_test_alarm) ... ok
+test_candidate_g01_needs_rate_and_volume_and_peer_signal (test_candidate_gates_v1110.CandidateEvidence.test_candidate_g01_needs_rate_and_volume_and_peer_signal) ... ok
+test_candidate_g01_single_source_only_at_extreme_rate (test_candidate_gates_v1110.CandidateEvidence.test_candidate_g01_single_source_only_at_extreme_rate) ... ok
+test_candidate_g02_requires_syn_dominance (test_candidate_gates_v1110.CandidateEvidence.test_candidate_g02_requires_syn_dominance) ... ok
+test_candidate_g04_dns_ports_grouped (test_candidate_gates_v1110.CandidateEvidence.test_candidate_g04_dns_ports_grouped) ... ok
+test_candidate_g04_requires_header_response_evidence_not_tcp_ack (test_candidate_gates_v1110.CandidateEvidence.test_candidate_g04_requires_header_response_evidence_not_tcp_ack) ... ok
+test_candidate_ubsan_path (test_candidate_gates_v1110.CandidateEvidence.test_candidate_ubsan_path) ... ok
+test_concurrent_sources_candidate_and_accounting (test_candidate_gates_v1110.CandidateEvidence.test_concurrent_sources_candidate_and_accounting) ... ok
+test_unlabeled_high_throughput_lookalike_is_not_certified_benign (test_candidate_gates_v1110.CandidateEvidence.test_unlabeled_high_throughput_lookalike_is_not_certified_benign) ... ok
+test_capture_time_10_vs_15_watermark (test_live_pools.HistoricalOrdering.test_capture_time_10_vs_15_watermark) ... ok
+test_live_sort_rejects_source_clock (test_live_pools.HistoricalOrdering.test_live_sort_rejects_source_clock) ... ok
+test_exact_metadata_and_collision_breaker (test_live_pools.LivePools.test_exact_metadata_and_collision_breaker) ... ok
+test_invalid_magic_not_success (test_live_pools.LivePools.test_invalid_magic_not_success) ... ok
+test_multifile_capture_sort_analysis_overlap (test_live_pools.LivePools.test_multifile_capture_sort_analysis_overlap) ... ok
+test_multithreaded_stress_repeat (test_live_pools.LivePools.test_multithreaded_stress_repeat) ... ok
+test_truncated_record_detected (test_live_pools.LivePools.test_truncated_record_detected) ... ok
+test_ubsan_valid_trace (test_live_pools.LivePools.test_ubsan_valid_trace) ... ok
+test_undersized_pool_never_falsely_succeeds (test_live_pools.LivePools.test_undersized_pool_never_falsely_succeeds) ... ok
+test_watermark_defaults_10_and_15_seconds (test_live_pools.LivePools.test_watermark_defaults_10_and_15_seconds) ... ok
+test_exact_600_second_boundary (test_service_history_v119.HistoryE2E.test_exact_600_second_boundary) ... ok
+test_highfanout_host_conserves_packet_counts (test_service_history_v119.HistoryE2E.test_highfanout_host_conserves_packet_counts) ... ok
+test_native_concurrency_unsafe_reuse_gate (test_service_history_v119.HistoryE2E.test_native_concurrency_unsafe_reuse_gate) ... ok
+test_receive_clock_rejects_live_capture_clock_flag (test_service_history_v119.HistoryE2E.test_receive_clock_rejects_live_capture_clock_flag) ... ok
+test_ubsan_600_boundary (test_service_history_v119.HistoryE2E.test_ubsan_600_boundary) ... ok
+test_unportioned_fragments_remain_in_host (test_service_history_v119.HistoryE2E.test_unportioned_fragments_remain_in_host) ... ok
+test_epoch_reuse_guard_native (test_timewheel_v118.WheelQualification.test_epoch_reuse_guard_native) ... ok
+test_epoch_reuse_guard_ubsan (test_timewheel_v118.WheelQualification.test_epoch_reuse_guard_ubsan) ... ok
+test_saturated_pool_is_explicit (test_timewheel_v118.WheelQualification.test_saturated_pool_is_explicit) ... ok
+test_sorted_more_than_one_batch (test_timewheel_v118.WheelQualification.test_sorted_more_than_one_batch) ... ok
+test_time_indexed_counts (test_timewheel_v118.WheelQualification.test_time_indexed_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 1.385s
+
+OK
