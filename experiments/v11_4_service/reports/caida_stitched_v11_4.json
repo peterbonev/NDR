@@ -1,0 +1,6696 @@
+{
+  "schema": "hfx.ndr.v11_4.observation.v1",
+  "source": "caida_3_files_stitched",
+  "ground_truth": "UNVERIFIED",
+  "ssm_admission": "HOLD",
+  "mode": "observed_destination_unverified",
+  "protected_hosts": 0,
+  "eof_flush": true,
+  "records": 409073,
+  "parsed": 409073,
+  "linktype": 101,
+  "wire_bytes": 63848505,
+  "duration_s": 899.993504,
+  "capture_quality": {
+    "non_ip": 0,
+    "malformed_or_unsupported": 0,
+    "cap_truncated": 345017,
+    "ip_truncated": 343873,
+    "missing_l4_ports": 0
+  },
+  "watermark_file_order": {
+    "late10_us": 0,
+    "late15_us": 0,
+    "regressions": 0,
+    "late15_bucket": 0
+  },
+  "scope_quality": {
+    "count": 365,
+    "capacity": 2048,
+    "overflow_host": 0,
+    "overflow_service": 0,
+    "overflow_reflection": 0,
+    "unassigned_packets": 0,
+    "accounted_events": 517155,
+    "invariant_failures": 0,
+    "retired_scopes": 0,
+    "generations": 365
+  },
+  "retired_accepted_10": {
+    "packets": 0,
+    "bytes": 0,
+    "in": 0,
+    "out": 0,
+    "syn": 0,
+    "synack": 0,
+    "rst": 0,
+    "response_hints": 0,
+    "first_frag": 0,
+    "nonfirst_frag": 0
+  },
+  "retired_accepted_15": {
+    "packets": 0,
+    "bytes": 0,
+    "in": 0,
+    "out": 0,
+    "syn": 0,
+    "synack": 0,
+    "rst": 0,
+    "response_hints": 0,
+    "first_frag": 0,
+    "nonfirst_frag": 0
+  },
+  "scopes": [
+    {
+      "id": 1,
+      "generation": 1,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 352241,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 352241,
+        "bytes": 56610762,
+        "in": 352241,
+        "out": 0,
+        "syn": 6200,
+        "synack": 4946,
+        "rst": 255,
+        "response_hints": 3,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 352241,
+        "bytes": 56610762,
+        "in": 352241,
+        "out": 0,
+        "syn": 6200,
+        "synack": 4946,
+        "rst": 255,
+        "response_hints": 3,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260649,
+            "metric": {
+              "packets": 1158,
+              "bytes": 1023832,
+              "in": 1158,
+              "out": 0,
+              "syn": 0,
+              "synack": 27,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1023832,
+            "peak_bytes_end_sec": 1186260649
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260659,
+            "metric": {
+              "packets": 4558,
+              "bytes": 3106936,
+              "in": 4558,
+              "out": 0,
+              "syn": 61,
+              "synack": 142,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3254445,
+            "peak_bytes_end_sec": 1186260652
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260657,
+            "metric": {
+              "packets": 8693,
+              "bytes": 5986943,
+              "in": 8693,
+              "out": 0,
+              "syn": 74,
+              "synack": 287,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 5986943,
+            "peak_bytes_end_sec": 1186260657
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260692,
+            "metric": {
+              "packets": 36393,
+              "bytes": 16560102,
+              "in": 36393,
+              "out": 0,
+              "syn": 444,
+              "synack": 1534,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 16703483,
+            "peak_bytes_end_sec": 1186260695
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261237,
+            "metric": {
+              "packets": 243473,
+              "bytes": 45239450,
+              "in": 243473,
+              "out": 0,
+              "syn": 4135,
+              "synack": 4447,
+              "rst": 255,
+              "response_hints": 3,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 45291862,
+            "peak_bytes_end_sec": 1186261236
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260649,
+            "metric": {
+              "packets": 1158,
+              "bytes": 1023832,
+              "in": 1158,
+              "out": 0,
+              "syn": 0,
+              "synack": 27,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1023832,
+            "peak_bytes_end_sec": 1186260649
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260659,
+            "metric": {
+              "packets": 4558,
+              "bytes": 3106936,
+              "in": 4558,
+              "out": 0,
+              "syn": 61,
+              "synack": 142,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3254445,
+            "peak_bytes_end_sec": 1186260652
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260657,
+            "metric": {
+              "packets": 8693,
+              "bytes": 5986943,
+              "in": 8693,
+              "out": 0,
+              "syn": 74,
+              "synack": 287,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 5986943,
+            "peak_bytes_end_sec": 1186260657
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260692,
+            "metric": {
+              "packets": 36393,
+              "bytes": 16560102,
+              "in": 36393,
+              "out": 0,
+              "syn": 444,
+              "synack": 1534,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 16703483,
+            "peak_bytes_end_sec": 1186260695
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261237,
+            "metric": {
+              "packets": 243473,
+              "bytes": 45239450,
+              "in": 243473,
+              "out": 0,
+              "syn": 4135,
+              "synack": 4447,
+              "rst": 255,
+              "response_hints": 3,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 45291862,
+            "peak_bytes_end_sec": 1186261236
+          }
+        ]
+      }
+    },
+    {
+      "id": 99,
+      "generation": 99,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 14878,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 14878,
+        "bytes": 2249562,
+        "in": 14878,
+        "out": 0,
+        "syn": 2324,
+        "synack": 0,
+        "rst": 637,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 14878,
+        "bytes": 2249562,
+        "in": 14878,
+        "out": 0,
+        "syn": 2324,
+        "synack": 0,
+        "rst": 637,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260727,
+            "metric": {
+              "packets": 261,
+              "bytes": 47048,
+              "in": 261,
+              "out": 0,
+              "syn": 47,
+              "synack": 0,
+              "rst": 15,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 47856,
+            "peak_bytes_end_sec": 1186260723
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260727,
+            "metric": {
+              "packets": 1245,
+              "bytes": 221767,
+              "in": 1245,
+              "out": 0,
+              "syn": 232,
+              "synack": 0,
+              "rst": 50,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 221767,
+            "peak_bytes_end_sec": 1186260727
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260728,
+            "metric": {
+              "packets": 2387,
+              "bytes": 401455,
+              "in": 2387,
+              "out": 0,
+              "syn": 433,
+              "synack": 0,
+              "rst": 75,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 419377,
+            "peak_bytes_end_sec": 1186260731
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260734,
+            "metric": {
+              "packets": 7486,
+              "bytes": 1181634,
+              "in": 7486,
+              "out": 0,
+              "syn": 1239,
+              "synack": 0,
+              "rst": 316,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1181634,
+            "peak_bytes_end_sec": 1186260734
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261245,
+            "metric": {
+              "packets": 14734,
+              "bytes": 2239093,
+              "in": 14734,
+              "out": 0,
+              "syn": 2317,
+              "synack": 0,
+              "rst": 628,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2241298,
+            "peak_bytes_end_sec": 1186261247
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260727,
+            "metric": {
+              "packets": 261,
+              "bytes": 47048,
+              "in": 261,
+              "out": 0,
+              "syn": 47,
+              "synack": 0,
+              "rst": 15,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 47856,
+            "peak_bytes_end_sec": 1186260723
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260727,
+            "metric": {
+              "packets": 1245,
+              "bytes": 221767,
+              "in": 1245,
+              "out": 0,
+              "syn": 232,
+              "synack": 0,
+              "rst": 50,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 221767,
+            "peak_bytes_end_sec": 1186260727
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260728,
+            "metric": {
+              "packets": 2387,
+              "bytes": 401455,
+              "in": 2387,
+              "out": 0,
+              "syn": 433,
+              "synack": 0,
+              "rst": 75,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 419377,
+            "peak_bytes_end_sec": 1186260731
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260734,
+            "metric": {
+              "packets": 7486,
+              "bytes": 1181634,
+              "in": 7486,
+              "out": 0,
+              "syn": 1239,
+              "synack": 0,
+              "rst": 316,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1181634,
+            "peak_bytes_end_sec": 1186260734
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261245,
+            "metric": {
+              "packets": 14734,
+              "bytes": 2239093,
+              "in": 14734,
+              "out": 0,
+              "syn": 2317,
+              "synack": 0,
+              "rst": 628,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2241298,
+            "peak_bytes_end_sec": 1186261247
+          }
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "generation": 38,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 8324,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 8324,
+        "bytes": 1052420,
+        "in": 8324,
+        "out": 0,
+        "syn": 891,
+        "synack": 0,
+        "rst": 48,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 8324,
+        "bytes": 1052420,
+        "in": 8324,
+        "out": 0,
+        "syn": 891,
+        "synack": 0,
+        "rst": 48,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260713,
+            "metric": {
+              "packets": 150,
+              "bytes": 19330,
+              "in": 150,
+              "out": 0,
+              "syn": 19,
+              "synack": 0,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 20543,
+            "peak_bytes_end_sec": 1186260712
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 674,
+              "bytes": 92178,
+              "in": 674,
+              "out": 0,
+              "syn": 81,
+              "synack": 0,
+              "rst": 7,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 93311,
+            "peak_bytes_end_sec": 1186260715
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260717,
+            "metric": {
+              "packets": 1203,
+              "bytes": 166050,
+              "in": 1203,
+              "out": 0,
+              "syn": 147,
+              "synack": 0,
+              "rst": 10,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 166050,
+            "peak_bytes_end_sec": 1186260717
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260717,
+            "metric": {
+              "packets": 3015,
+              "bytes": 409292,
+              "in": 3015,
+              "out": 0,
+              "syn": 356,
+              "synack": 0,
+              "rst": 22,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 410375,
+            "peak_bytes_end_sec": 1186260716
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261253,
+            "metric": {
+              "packets": 7094,
+              "bytes": 935460,
+              "in": 7094,
+              "out": 0,
+              "syn": 802,
+              "synack": 0,
+              "rst": 45,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 935460,
+            "peak_bytes_end_sec": 1186261253
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260713,
+            "metric": {
+              "packets": 150,
+              "bytes": 19330,
+              "in": 150,
+              "out": 0,
+              "syn": 19,
+              "synack": 0,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 20543,
+            "peak_bytes_end_sec": 1186260712
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 674,
+              "bytes": 92178,
+              "in": 674,
+              "out": 0,
+              "syn": 81,
+              "synack": 0,
+              "rst": 7,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 93311,
+            "peak_bytes_end_sec": 1186260715
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260717,
+            "metric": {
+              "packets": 1203,
+              "bytes": 166050,
+              "in": 1203,
+              "out": 0,
+              "syn": 147,
+              "synack": 0,
+              "rst": 10,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 166050,
+            "peak_bytes_end_sec": 1186260717
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260717,
+            "metric": {
+              "packets": 3015,
+              "bytes": 409292,
+              "in": 3015,
+              "out": 0,
+              "syn": 356,
+              "synack": 0,
+              "rst": 22,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 410375,
+            "peak_bytes_end_sec": 1186260716
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261253,
+            "metric": {
+              "packets": 7094,
+              "bytes": 935460,
+              "in": 7094,
+              "out": 0,
+              "syn": 802,
+              "synack": 0,
+              "rst": 45,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 935460,
+            "peak_bytes_end_sec": 1186261253
+          }
+        ]
+      }
+    },
+    {
+      "id": 201,
+      "generation": 201,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 1988,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 1988,
+        "bytes": 404104,
+        "in": 1988,
+        "out": 0,
+        "syn": 86,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 1988,
+        "bytes": 404104,
+        "in": 1988,
+        "out": 0,
+        "syn": 86,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260720,
+            "metric": {
+              "packets": 79,
+              "bytes": 13713,
+              "in": 79,
+              "out": 0,
+              "syn": 14,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 18009,
+            "peak_bytes_end_sec": 1186260725
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260721,
+            "metric": {
+              "packets": 314,
+              "bytes": 66881,
+              "in": 314,
+              "out": 0,
+              "syn": 30,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 80360,
+            "peak_bytes_end_sec": 1186260726
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260722,
+            "metric": {
+              "packets": 547,
+              "bytes": 102400,
+              "in": 547,
+              "out": 0,
+              "syn": 34,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 148848,
+            "peak_bytes_end_sec": 1186260727
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260722,
+            "metric": {
+              "packets": 1513,
+              "bytes": 302583,
+              "in": 1513,
+              "out": 0,
+              "syn": 74,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 349673,
+            "peak_bytes_end_sec": 1186260727
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260730,
+            "metric": {
+              "packets": 1988,
+              "bytes": 404104,
+              "in": 1988,
+              "out": 0,
+              "syn": 86,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 404104,
+            "peak_bytes_end_sec": 1186260730
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260720,
+            "metric": {
+              "packets": 79,
+              "bytes": 13713,
+              "in": 79,
+              "out": 0,
+              "syn": 14,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 18009,
+            "peak_bytes_end_sec": 1186260725
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260721,
+            "metric": {
+              "packets": 314,
+              "bytes": 66881,
+              "in": 314,
+              "out": 0,
+              "syn": 30,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 80360,
+            "peak_bytes_end_sec": 1186260726
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260722,
+            "metric": {
+              "packets": 547,
+              "bytes": 102400,
+              "in": 547,
+              "out": 0,
+              "syn": 34,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 148848,
+            "peak_bytes_end_sec": 1186260727
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260722,
+            "metric": {
+              "packets": 1513,
+              "bytes": 302583,
+              "in": 1513,
+              "out": 0,
+              "syn": 74,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 349673,
+            "peak_bytes_end_sec": 1186260727
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260730,
+            "metric": {
+              "packets": 1988,
+              "bytes": 404104,
+              "in": 1988,
+              "out": 0,
+              "syn": 86,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 404104,
+            "peak_bytes_end_sec": 1186260730
+          }
+        ]
+      }
+    },
+    {
+      "id": 119,
+      "generation": 119,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 1901,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 1901,
+        "bytes": 274935,
+        "in": 1901,
+        "out": 0,
+        "syn": 285,
+        "synack": 0,
+        "rst": 80,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 1901,
+        "bytes": 274935,
+        "in": 1901,
+        "out": 0,
+        "syn": 285,
+        "synack": 0,
+        "rst": 80,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186261233,
+            "metric": {
+              "packets": 59,
+              "bytes": 8159,
+              "in": 59,
+              "out": 0,
+              "syn": 7,
+              "synack": 0,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 9638,
+            "peak_bytes_end_sec": 1186261227
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261236,
+            "metric": {
+              "packets": 231,
+              "bytes": 35451,
+              "in": 231,
+              "out": 0,
+              "syn": 38,
+              "synack": 0,
+              "rst": 10,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 38820,
+            "peak_bytes_end_sec": 1186261230
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261242,
+            "metric": {
+              "packets": 454,
+              "bytes": 70007,
+              "in": 454,
+              "out": 0,
+              "syn": 73,
+              "synack": 0,
+              "rst": 28,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 74348,
+            "peak_bytes_end_sec": 1186261233
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261244,
+            "metric": {
+              "packets": 1270,
+              "bytes": 191564,
+              "in": 1270,
+              "out": 0,
+              "syn": 201,
+              "synack": 0,
+              "rst": 61,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 191564,
+            "peak_bytes_end_sec": 1186261244
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261244,
+            "metric": {
+              "packets": 1897,
+              "bytes": 274597,
+              "in": 1897,
+              "out": 0,
+              "syn": 284,
+              "synack": 0,
+              "rst": 80,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 274597,
+            "peak_bytes_end_sec": 1186261244
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186261233,
+            "metric": {
+              "packets": 59,
+              "bytes": 8159,
+              "in": 59,
+              "out": 0,
+              "syn": 7,
+              "synack": 0,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 9638,
+            "peak_bytes_end_sec": 1186261227
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261236,
+            "metric": {
+              "packets": 231,
+              "bytes": 35451,
+              "in": 231,
+              "out": 0,
+              "syn": 38,
+              "synack": 0,
+              "rst": 10,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 38820,
+            "peak_bytes_end_sec": 1186261230
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261242,
+            "metric": {
+              "packets": 454,
+              "bytes": 70007,
+              "in": 454,
+              "out": 0,
+              "syn": 73,
+              "synack": 0,
+              "rst": 28,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 74348,
+            "peak_bytes_end_sec": 1186261233
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261244,
+            "metric": {
+              "packets": 1270,
+              "bytes": 191564,
+              "in": 1270,
+              "out": 0,
+              "syn": 201,
+              "synack": 0,
+              "rst": 61,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 191564,
+            "peak_bytes_end_sec": 1186261244
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261244,
+            "metric": {
+              "packets": 1897,
+              "bytes": 274597,
+              "in": 1897,
+              "out": 0,
+              "syn": 284,
+              "synack": 0,
+              "rst": 80,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 274597,
+            "peak_bytes_end_sec": 1186261244
+          }
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "generation": 34,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 1881,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 1881,
+        "bytes": 344129,
+        "in": 1881,
+        "out": 0,
+        "syn": 85,
+        "synack": 0,
+        "rst": 16,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 1881,
+        "bytes": 344129,
+        "in": 1881,
+        "out": 0,
+        "syn": 85,
+        "synack": 0,
+        "rst": 16,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260710,
+            "metric": {
+              "packets": 122,
+              "bytes": 24888,
+              "in": 122,
+              "out": 0,
+              "syn": 2,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 25155,
+            "peak_bytes_end_sec": 1186260651
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260712,
+            "metric": {
+              "packets": 401,
+              "bytes": 74933,
+              "in": 401,
+              "out": 0,
+              "syn": 12,
+              "synack": 0,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 81578,
+            "peak_bytes_end_sec": 1186260654
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260659,
+            "metric": {
+              "packets": 654,
+              "bytes": 135508,
+              "in": 654,
+              "out": 0,
+              "syn": 24,
+              "synack": 0,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 135508,
+            "peak_bytes_end_sec": 1186260659
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260711,
+            "metric": {
+              "packets": 919,
+              "bytes": 177543,
+              "in": 919,
+              "out": 0,
+              "syn": 35,
+              "synack": 0,
+              "rst": 7,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 183998,
+            "peak_bytes_end_sec": 1186260710
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261218,
+            "metric": {
+              "packets": 1881,
+              "bytes": 344129,
+              "in": 1881,
+              "out": 0,
+              "syn": 85,
+              "synack": 0,
+              "rst": 16,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 344129,
+            "peak_bytes_end_sec": 1186261218
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260710,
+            "metric": {
+              "packets": 122,
+              "bytes": 24888,
+              "in": 122,
+              "out": 0,
+              "syn": 2,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 25155,
+            "peak_bytes_end_sec": 1186260651
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260712,
+            "metric": {
+              "packets": 401,
+              "bytes": 74933,
+              "in": 401,
+              "out": 0,
+              "syn": 12,
+              "synack": 0,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 81578,
+            "peak_bytes_end_sec": 1186260654
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260659,
+            "metric": {
+              "packets": 654,
+              "bytes": 135508,
+              "in": 654,
+              "out": 0,
+              "syn": 24,
+              "synack": 0,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 135508,
+            "peak_bytes_end_sec": 1186260659
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260711,
+            "metric": {
+              "packets": 919,
+              "bytes": 177543,
+              "in": 919,
+              "out": 0,
+              "syn": 35,
+              "synack": 0,
+              "rst": 7,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 183998,
+            "peak_bytes_end_sec": 1186260710
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261218,
+            "metric": {
+              "packets": 1881,
+              "bytes": 344129,
+              "in": 1881,
+              "out": 0,
+              "syn": 85,
+              "synack": 0,
+              "rst": 16,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 344129,
+            "peak_bytes_end_sec": 1186261218
+          }
+        ]
+      }
+    },
+    {
+      "id": 69,
+      "generation": 69,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 1574,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 1574,
+        "bytes": 239858,
+        "in": 1574,
+        "out": 0,
+        "syn": 57,
+        "synack": 0,
+        "rst": 124,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 1574,
+        "bytes": 239858,
+        "in": 1574,
+        "out": 0,
+        "syn": 57,
+        "synack": 0,
+        "rst": 124,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 114,
+              "bytes": 18020,
+              "in": 114,
+              "out": 0,
+              "syn": 4,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 18694,
+            "peak_bytes_end_sec": 1186260656
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260659,
+            "metric": {
+              "packets": 414,
+              "bytes": 73107,
+              "in": 414,
+              "out": 0,
+              "syn": 10,
+              "synack": 0,
+              "rst": 22,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 74892,
+            "peak_bytes_end_sec": 1186260658
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260660,
+            "metric": {
+              "packets": 546,
+              "bytes": 91099,
+              "in": 546,
+              "out": 0,
+              "syn": 18,
+              "synack": 0,
+              "rst": 46,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 91099,
+            "peak_bytes_end_sec": 1186260660
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260696,
+            "metric": {
+              "packets": 1261,
+              "bytes": 189823,
+              "in": 1261,
+              "out": 0,
+              "syn": 50,
+              "synack": 0,
+              "rst": 95,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 205291,
+            "peak_bytes_end_sec": 1186260713
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260719,
+            "metric": {
+              "packets": 1574,
+              "bytes": 239858,
+              "in": 1574,
+              "out": 0,
+              "syn": 57,
+              "synack": 0,
+              "rst": 124,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 239858,
+            "peak_bytes_end_sec": 1186260719
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 114,
+              "bytes": 18020,
+              "in": 114,
+              "out": 0,
+              "syn": 4,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 18694,
+            "peak_bytes_end_sec": 1186260656
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260659,
+            "metric": {
+              "packets": 414,
+              "bytes": 73107,
+              "in": 414,
+              "out": 0,
+              "syn": 10,
+              "synack": 0,
+              "rst": 22,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 74892,
+            "peak_bytes_end_sec": 1186260658
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260660,
+            "metric": {
+              "packets": 546,
+              "bytes": 91099,
+              "in": 546,
+              "out": 0,
+              "syn": 18,
+              "synack": 0,
+              "rst": 46,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 91099,
+            "peak_bytes_end_sec": 1186260660
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260696,
+            "metric": {
+              "packets": 1261,
+              "bytes": 189823,
+              "in": 1261,
+              "out": 0,
+              "syn": 50,
+              "synack": 0,
+              "rst": 95,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 205291,
+            "peak_bytes_end_sec": 1186260713
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260719,
+            "metric": {
+              "packets": 1574,
+              "bytes": 239858,
+              "in": 1574,
+              "out": 0,
+              "syn": 57,
+              "synack": 0,
+              "rst": 124,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 239858,
+            "peak_bytes_end_sec": 1186260719
+          }
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "generation": 40,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 1443,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 1443,
+        "bytes": 148094,
+        "in": 1443,
+        "out": 0,
+        "syn": 74,
+        "synack": 0,
+        "rst": 4,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 1443,
+        "bytes": 148094,
+        "in": 1443,
+        "out": 0,
+        "syn": 74,
+        "synack": 0,
+        "rst": 4,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 158,
+              "bytes": 17866,
+              "in": 158,
+              "out": 0,
+              "syn": 9,
+              "synack": 0,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 17866,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 543,
+              "bytes": 60105,
+              "in": 543,
+              "out": 0,
+              "syn": 31,
+              "synack": 0,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 60105,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260713,
+            "metric": {
+              "packets": 832,
+              "bytes": 95090,
+              "in": 832,
+              "out": 0,
+              "syn": 49,
+              "synack": 0,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 95348,
+            "peak_bytes_end_sec": 1186260714
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 926,
+              "bytes": 103534,
+              "in": 926,
+              "out": 0,
+              "syn": 52,
+              "synack": 0,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 103534,
+            "peak_bytes_end_sec": 1186260714
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 1443,
+              "bytes": 148094,
+              "in": 1443,
+              "out": 0,
+              "syn": 74,
+              "synack": 0,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 148094,
+            "peak_bytes_end_sec": 1186260714
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 158,
+              "bytes": 17866,
+              "in": 158,
+              "out": 0,
+              "syn": 9,
+              "synack": 0,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 17866,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 543,
+              "bytes": 60105,
+              "in": 543,
+              "out": 0,
+              "syn": 31,
+              "synack": 0,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 60105,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260713,
+            "metric": {
+              "packets": 832,
+              "bytes": 95090,
+              "in": 832,
+              "out": 0,
+              "syn": 49,
+              "synack": 0,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 95348,
+            "peak_bytes_end_sec": 1186260714
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 926,
+              "bytes": 103534,
+              "in": 926,
+              "out": 0,
+              "syn": 52,
+              "synack": 0,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 103534,
+            "peak_bytes_end_sec": 1186260714
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 1443,
+              "bytes": 148094,
+              "in": 1443,
+              "out": 0,
+              "syn": 74,
+              "synack": 0,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 148094,
+            "peak_bytes_end_sec": 1186260714
+          }
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "generation": 24,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 1369,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 1369,
+        "bytes": 127330,
+        "in": 1369,
+        "out": 0,
+        "syn": 27,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 1369,
+        "bytes": 127330,
+        "in": 1369,
+        "out": 0,
+        "syn": 27,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 109,
+              "bytes": 9513,
+              "in": 109,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 10399,
+            "peak_bytes_end_sec": 1186260743
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 454,
+              "bytes": 44518,
+              "in": 454,
+              "out": 0,
+              "syn": 6,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 44518,
+            "peak_bytes_end_sec": 1186260655
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260657,
+            "metric": {
+              "packets": 577,
+              "bytes": 57926,
+              "in": 577,
+              "out": 0,
+              "syn": 10,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 57926,
+            "peak_bytes_end_sec": 1186260657
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260705,
+            "metric": {
+              "packets": 887,
+              "bytes": 87728,
+              "in": 887,
+              "out": 0,
+              "syn": 15,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 87728,
+            "peak_bytes_end_sec": 1186260705
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260767,
+            "metric": {
+              "packets": 1369,
+              "bytes": 127330,
+              "in": 1369,
+              "out": 0,
+              "syn": 27,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 127330,
+            "peak_bytes_end_sec": 1186260767
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 109,
+              "bytes": 9513,
+              "in": 109,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 10399,
+            "peak_bytes_end_sec": 1186260743
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 454,
+              "bytes": 44518,
+              "in": 454,
+              "out": 0,
+              "syn": 6,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 44518,
+            "peak_bytes_end_sec": 1186260655
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260657,
+            "metric": {
+              "packets": 577,
+              "bytes": 57926,
+              "in": 577,
+              "out": 0,
+              "syn": 10,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 57926,
+            "peak_bytes_end_sec": 1186260657
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260705,
+            "metric": {
+              "packets": 887,
+              "bytes": 87728,
+              "in": 887,
+              "out": 0,
+              "syn": 15,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 87728,
+            "peak_bytes_end_sec": 1186260705
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260767,
+            "metric": {
+              "packets": 1369,
+              "bytes": 127330,
+              "in": 1369,
+              "out": 0,
+              "syn": 27,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 127330,
+            "peak_bytes_end_sec": 1186260767
+          }
+        ]
+      }
+    },
+    {
+      "id": 109,
+      "generation": 109,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 1192,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 1192,
+        "bytes": 166556,
+        "in": 1192,
+        "out": 0,
+        "syn": 40,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 1192,
+        "bytes": 166556,
+        "in": 1192,
+        "out": 0,
+        "syn": 40,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186261266,
+            "metric": {
+              "packets": 104,
+              "bytes": 25532,
+              "in": 104,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 25532,
+            "peak_bytes_end_sec": 1186261266
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 229,
+              "bytes": 42904,
+              "in": 229,
+              "out": 0,
+              "syn": 6,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 42904,
+            "peak_bytes_end_sec": 1186261267
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 294,
+              "bytes": 47048,
+              "in": 294,
+              "out": 0,
+              "syn": 8,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 47048,
+            "peak_bytes_end_sec": 1186261267
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260701,
+            "metric": {
+              "packets": 622,
+              "bytes": 86116,
+              "in": 622,
+              "out": 0,
+              "syn": 20,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 86116,
+            "peak_bytes_end_sec": 1186260701
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 917,
+              "bytes": 149896,
+              "in": 917,
+              "out": 0,
+              "syn": 31,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 149896,
+            "peak_bytes_end_sec": 1186261267
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186261266,
+            "metric": {
+              "packets": 104,
+              "bytes": 25532,
+              "in": 104,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 25532,
+            "peak_bytes_end_sec": 1186261266
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 229,
+              "bytes": 42904,
+              "in": 229,
+              "out": 0,
+              "syn": 6,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 42904,
+            "peak_bytes_end_sec": 1186261267
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 294,
+              "bytes": 47048,
+              "in": 294,
+              "out": 0,
+              "syn": 8,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 47048,
+            "peak_bytes_end_sec": 1186261267
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260701,
+            "metric": {
+              "packets": 622,
+              "bytes": 86116,
+              "in": 622,
+              "out": 0,
+              "syn": 20,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 86116,
+            "peak_bytes_end_sec": 1186260701
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 917,
+              "bytes": 149896,
+              "in": 917,
+              "out": 0,
+              "syn": 31,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 149896,
+            "peak_bytes_end_sec": 1186261267
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "generation": 3,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 911,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 911,
+        "bytes": 78668,
+        "in": 911,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 911,
+        "bytes": 78668,
+        "in": 911,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260781,
+            "metric": {
+              "packets": 6,
+              "bytes": 528,
+              "in": 6,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 528,
+            "peak_bytes_end_sec": 1186260781
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261381,
+            "metric": {
+              "packets": 12,
+              "bytes": 1032,
+              "in": 12,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1032,
+            "peak_bytes_end_sec": 1186261381
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261386,
+            "metric": {
+              "packets": 17,
+              "bytes": 1460,
+              "in": 17,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1460,
+            "peak_bytes_end_sec": 1186261386
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260799,
+            "metric": {
+              "packets": 68,
+              "bytes": 5900,
+              "in": 68,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 5900,
+            "peak_bytes_end_sec": 1186260799
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261231,
+            "metric": {
+              "packets": 608,
+              "bytes": 52376,
+              "in": 608,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 52400,
+            "peak_bytes_end_sec": 1186261339
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260781,
+            "metric": {
+              "packets": 6,
+              "bytes": 528,
+              "in": 6,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 528,
+            "peak_bytes_end_sec": 1186260781
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261381,
+            "metric": {
+              "packets": 12,
+              "bytes": 1032,
+              "in": 12,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1032,
+            "peak_bytes_end_sec": 1186261381
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261386,
+            "metric": {
+              "packets": 17,
+              "bytes": 1460,
+              "in": 17,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1460,
+            "peak_bytes_end_sec": 1186261386
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260799,
+            "metric": {
+              "packets": 68,
+              "bytes": 5900,
+              "in": 68,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 5900,
+            "peak_bytes_end_sec": 1186260799
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261231,
+            "metric": {
+              "packets": 608,
+              "bytes": 52376,
+              "in": 608,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 52400,
+            "peak_bytes_end_sec": 1186261339
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "generation": 4,
+      "kind": "host",
+      "proto": "ALL",
+      "port": 0,
+      "ipver": 4,
+      "arrival_packets": 911,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 911,
+        "bytes": 80168,
+        "in": 911,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 911,
+        "bytes": 80168,
+        "in": 911,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260781,
+            "metric": {
+              "packets": 7,
+              "bytes": 616,
+              "in": 7,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 616,
+            "peak_bytes_end_sec": 1186260781
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260781,
+            "metric": {
+              "packets": 11,
+              "bytes": 968,
+              "in": 11,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 968,
+            "peak_bytes_end_sec": 1186260781
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260781,
+            "metric": {
+              "packets": 16,
+              "bytes": 1408,
+              "in": 16,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1408,
+            "peak_bytes_end_sec": 1186260781
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260781,
+            "metric": {
+              "packets": 66,
+              "bytes": 5808,
+              "in": 66,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 5808,
+            "peak_bytes_end_sec": 1186260781
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261176,
+            "metric": {
+              "packets": 606,
+              "bytes": 53328,
+              "in": 606,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 53328,
+            "peak_bytes_end_sec": 1186261176
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260781,
+            "metric": {
+              "packets": 7,
+              "bytes": 616,
+              "in": 7,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 616,
+            "peak_bytes_end_sec": 1186260781
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260781,
+            "metric": {
+              "packets": 11,
+              "bytes": 968,
+              "in": 11,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 968,
+            "peak_bytes_end_sec": 1186260781
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260781,
+            "metric": {
+              "packets": 16,
+              "bytes": 1408,
+              "in": 16,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1408,
+            "peak_bytes_end_sec": 1186260781
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260781,
+            "metric": {
+              "packets": 66,
+              "bytes": 5808,
+              "in": 66,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 5808,
+            "peak_bytes_end_sec": 1186260781
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261176,
+            "metric": {
+              "packets": 606,
+              "bytes": 53328,
+              "in": 606,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 53328,
+            "peak_bytes_end_sec": 1186261176
+          }
+        ]
+      }
+    },
+    {
+      "id": 100,
+      "generation": 100,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 80,
+      "ipver": 4,
+      "arrival_packets": 29313,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 29313,
+        "bytes": 9260288,
+        "in": 14876,
+        "out": 14437,
+        "syn": 2324,
+        "synack": 2324,
+        "rst": 868,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 29313,
+        "bytes": 9260288,
+        "in": 14876,
+        "out": 14437,
+        "syn": 2324,
+        "synack": 2324,
+        "rst": 868,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260727,
+            "metric": {
+              "packets": 496,
+              "bytes": 122822,
+              "in": 261,
+              "out": 235,
+              "syn": 47,
+              "synack": 52,
+              "rst": 31,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 210464,
+            "peak_bytes_end_sec": 1186261220
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260727,
+            "metric": {
+              "packets": 2402,
+              "bytes": 636763,
+              "in": 1245,
+              "out": 1157,
+              "syn": 232,
+              "synack": 243,
+              "rst": 160,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 692082,
+            "peak_bytes_end_sec": 1186260721
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260728,
+            "metric": {
+              "packets": 4656,
+              "bytes": 1303467,
+              "in": 2387,
+              "out": 2269,
+              "syn": 433,
+              "synack": 430,
+              "rst": 251,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1322972,
+            "peak_bytes_end_sec": 1186260727
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260734,
+            "metric": {
+              "packets": 14665,
+              "bytes": 4387240,
+              "in": 7485,
+              "out": 7180,
+              "syn": 1239,
+              "synack": 1239,
+              "rst": 547,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 4403033,
+            "peak_bytes_end_sec": 1186260762
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261245,
+            "metric": {
+              "packets": 29007,
+              "bytes": 9094048,
+              "in": 14732,
+              "out": 14275,
+              "syn": 2317,
+              "synack": 2316,
+              "rst": 859,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 9128012,
+            "peak_bytes_end_sec": 1186261242
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260727,
+            "metric": {
+              "packets": 496,
+              "bytes": 122822,
+              "in": 261,
+              "out": 235,
+              "syn": 47,
+              "synack": 52,
+              "rst": 31,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 210464,
+            "peak_bytes_end_sec": 1186261220
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260727,
+            "metric": {
+              "packets": 2402,
+              "bytes": 636763,
+              "in": 1245,
+              "out": 1157,
+              "syn": 232,
+              "synack": 243,
+              "rst": 160,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 692082,
+            "peak_bytes_end_sec": 1186260721
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260728,
+            "metric": {
+              "packets": 4656,
+              "bytes": 1303467,
+              "in": 2387,
+              "out": 2269,
+              "syn": 433,
+              "synack": 430,
+              "rst": 251,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1322972,
+            "peak_bytes_end_sec": 1186260727
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260734,
+            "metric": {
+              "packets": 14665,
+              "bytes": 4387240,
+              "in": 7485,
+              "out": 7180,
+              "syn": 1239,
+              "synack": 1239,
+              "rst": 547,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 4403033,
+            "peak_bytes_end_sec": 1186260762
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261245,
+            "metric": {
+              "packets": 29007,
+              "bytes": 9094048,
+              "in": 14732,
+              "out": 14275,
+              "syn": 2317,
+              "synack": 2316,
+              "rst": 859,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 9128012,
+            "peak_bytes_end_sec": 1186261242
+          }
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "generation": 39,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 80,
+      "ipver": 4,
+      "arrival_packets": 16176,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 16176,
+        "bytes": 7240774,
+        "in": 8324,
+        "out": 7852,
+        "syn": 891,
+        "synack": 890,
+        "rst": 48,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 16176,
+        "bytes": 7240774,
+        "in": 8324,
+        "out": 7852,
+        "syn": 891,
+        "synack": 890,
+        "rst": 48,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260712,
+            "metric": {
+              "packets": 281,
+              "bytes": 101167,
+              "in": 149,
+              "out": 132,
+              "syn": 20,
+              "synack": 18,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 147980,
+            "peak_bytes_end_sec": 1186260646
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 1282,
+              "bytes": 493052,
+              "in": 674,
+              "out": 608,
+              "syn": 81,
+              "synack": 81,
+              "rst": 7,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 493052,
+            "peak_bytes_end_sec": 1186260714
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260717,
+            "metric": {
+              "packets": 2282,
+              "bytes": 860604,
+              "in": 1203,
+              "out": 1079,
+              "syn": 147,
+              "synack": 148,
+              "rst": 10,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 881865,
+            "peak_bytes_end_sec": 1186260719
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260717,
+            "metric": {
+              "packets": 5743,
+              "bytes": 2257959,
+              "in": 3015,
+              "out": 2728,
+              "syn": 356,
+              "synack": 357,
+              "rst": 22,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2501928,
+            "peak_bytes_end_sec": 1186261256
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261253,
+            "metric": {
+              "packets": 13652,
+              "bytes": 5736864,
+              "in": 7094,
+              "out": 6558,
+              "syn": 802,
+              "synack": 804,
+              "rst": 45,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 5739203,
+            "peak_bytes_end_sec": 1186261254
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260712,
+            "metric": {
+              "packets": 281,
+              "bytes": 101167,
+              "in": 149,
+              "out": 132,
+              "syn": 20,
+              "synack": 18,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 147980,
+            "peak_bytes_end_sec": 1186260646
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 1282,
+              "bytes": 493052,
+              "in": 674,
+              "out": 608,
+              "syn": 81,
+              "synack": 81,
+              "rst": 7,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 493052,
+            "peak_bytes_end_sec": 1186260714
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260717,
+            "metric": {
+              "packets": 2282,
+              "bytes": 860604,
+              "in": 1203,
+              "out": 1079,
+              "syn": 147,
+              "synack": 148,
+              "rst": 10,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 881865,
+            "peak_bytes_end_sec": 1186260719
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260717,
+            "metric": {
+              "packets": 5743,
+              "bytes": 2257959,
+              "in": 3015,
+              "out": 2728,
+              "syn": 356,
+              "synack": 357,
+              "rst": 22,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2501928,
+            "peak_bytes_end_sec": 1186261256
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261253,
+            "metric": {
+              "packets": 13652,
+              "bytes": 5736864,
+              "in": 7094,
+              "out": 6558,
+              "syn": 802,
+              "synack": 804,
+              "rst": 45,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 5739203,
+            "peak_bytes_end_sec": 1186261254
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "generation": 11,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 35451,
+      "ipver": 4,
+      "arrival_packets": 6200,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 6200,
+        "bytes": 297600,
+        "in": 6200,
+        "out": 0,
+        "syn": 6200,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 6200,
+        "bytes": 297600,
+        "in": 6200,
+        "out": 0,
+        "syn": 6200,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260916,
+            "metric": {
+              "packets": 64,
+              "bytes": 3072,
+              "in": 64,
+              "out": 0,
+              "syn": 64,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3072,
+            "peak_bytes_end_sec": 1186260916
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260635,
+            "metric": {
+              "packets": 76,
+              "bytes": 3648,
+              "in": 76,
+              "out": 0,
+              "syn": 76,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3648,
+            "peak_bytes_end_sec": 1186260635
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260905,
+            "metric": {
+              "packets": 114,
+              "bytes": 5472,
+              "in": 114,
+              "out": 0,
+              "syn": 114,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 5472,
+            "peak_bytes_end_sec": 1186260905
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261465,
+            "metric": {
+              "packets": 449,
+              "bytes": 21552,
+              "in": 449,
+              "out": 0,
+              "syn": 449,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 21552,
+            "peak_bytes_end_sec": 1186261465
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261182,
+            "metric": {
+              "packets": 4196,
+              "bytes": 201408,
+              "in": 4196,
+              "out": 0,
+              "syn": 4196,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 201408,
+            "peak_bytes_end_sec": 1186261182
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260916,
+            "metric": {
+              "packets": 64,
+              "bytes": 3072,
+              "in": 64,
+              "out": 0,
+              "syn": 64,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3072,
+            "peak_bytes_end_sec": 1186260916
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260635,
+            "metric": {
+              "packets": 76,
+              "bytes": 3648,
+              "in": 76,
+              "out": 0,
+              "syn": 76,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3648,
+            "peak_bytes_end_sec": 1186260635
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260905,
+            "metric": {
+              "packets": 114,
+              "bytes": 5472,
+              "in": 114,
+              "out": 0,
+              "syn": 114,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 5472,
+            "peak_bytes_end_sec": 1186260905
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261465,
+            "metric": {
+              "packets": 449,
+              "bytes": 21552,
+              "in": 449,
+              "out": 0,
+              "syn": 449,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 21552,
+            "peak_bytes_end_sec": 1186261465
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261182,
+            "metric": {
+              "packets": 4196,
+              "bytes": 201408,
+              "in": 4196,
+              "out": 0,
+              "syn": 4196,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 201408,
+            "peak_bytes_end_sec": 1186261182
+          }
+        ]
+      }
+    },
+    {
+      "id": 70,
+      "generation": 70,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 80,
+      "ipver": 4,
+      "arrival_packets": 3840,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 3840,
+        "bytes": 2779742,
+        "in": 1574,
+        "out": 2266,
+        "syn": 57,
+        "synack": 56,
+        "rst": 124,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 3840,
+        "bytes": 2779742,
+        "in": 1574,
+        "out": 2266,
+        "syn": 57,
+        "synack": 56,
+        "rst": 124,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 295,
+              "bytes": 225369,
+              "in": 114,
+              "out": 181,
+              "syn": 4,
+              "synack": 4,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 225369,
+            "peak_bytes_end_sec": 1186260655
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260659,
+            "metric": {
+              "packets": 1138,
+              "bytes": 913536,
+              "in": 414,
+              "out": 724,
+              "syn": 10,
+              "synack": 9,
+              "rst": 22,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 913536,
+            "peak_bytes_end_sec": 1186260659
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260660,
+            "metric": {
+              "packets": 1384,
+              "bytes": 1044240,
+              "in": 546,
+              "out": 838,
+              "syn": 18,
+              "synack": 17,
+              "rst": 46,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1044240,
+            "peak_bytes_end_sec": 1186260660
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260696,
+            "metric": {
+              "packets": 3024,
+              "bytes": 2126460,
+              "in": 1261,
+              "out": 1763,
+              "syn": 50,
+              "synack": 49,
+              "rst": 95,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2254470,
+            "peak_bytes_end_sec": 1186260712
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260719,
+            "metric": {
+              "packets": 3840,
+              "bytes": 2779742,
+              "in": 1574,
+              "out": 2266,
+              "syn": 57,
+              "synack": 56,
+              "rst": 124,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2779742,
+            "peak_bytes_end_sec": 1186260719
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 295,
+              "bytes": 225369,
+              "in": 114,
+              "out": 181,
+              "syn": 4,
+              "synack": 4,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 225369,
+            "peak_bytes_end_sec": 1186260655
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260659,
+            "metric": {
+              "packets": 1138,
+              "bytes": 913536,
+              "in": 414,
+              "out": 724,
+              "syn": 10,
+              "synack": 9,
+              "rst": 22,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 913536,
+            "peak_bytes_end_sec": 1186260659
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260660,
+            "metric": {
+              "packets": 1384,
+              "bytes": 1044240,
+              "in": 546,
+              "out": 838,
+              "syn": 18,
+              "synack": 17,
+              "rst": 46,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1044240,
+            "peak_bytes_end_sec": 1186260660
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260696,
+            "metric": {
+              "packets": 3024,
+              "bytes": 2126460,
+              "in": 1261,
+              "out": 1763,
+              "syn": 50,
+              "synack": 49,
+              "rst": 95,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2254470,
+            "peak_bytes_end_sec": 1186260712
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260719,
+            "metric": {
+              "packets": 3840,
+              "bytes": 2779742,
+              "in": 1574,
+              "out": 2266,
+              "syn": 57,
+              "synack": 56,
+              "rst": 124,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2779742,
+            "peak_bytes_end_sec": 1186260719
+          }
+        ]
+      }
+    },
+    {
+      "id": 202,
+      "generation": 202,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 80,
+      "ipver": 4,
+      "arrival_packets": 3833,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 3833,
+        "bytes": 2358884,
+        "in": 1988,
+        "out": 1845,
+        "syn": 86,
+        "synack": 86,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 3833,
+        "bytes": 2358884,
+        "in": 1988,
+        "out": 1845,
+        "syn": 86,
+        "synack": 86,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260664,
+            "metric": {
+              "packets": 137,
+              "bytes": 121523,
+              "in": 57,
+              "out": 80,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 121523,
+            "peak_bytes_end_sec": 1186260664
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260721,
+            "metric": {
+              "packets": 565,
+              "bytes": 244667,
+              "in": 314,
+              "out": 251,
+              "syn": 30,
+              "synack": 31,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 413478,
+            "peak_bytes_end_sec": 1186260667
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260722,
+            "metric": {
+              "packets": 1061,
+              "bytes": 624073,
+              "in": 547,
+              "out": 514,
+              "syn": 34,
+              "synack": 33,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 624073,
+            "peak_bytes_end_sec": 1186260722
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260722,
+            "metric": {
+              "packets": 2928,
+              "bytes": 1782440,
+              "in": 1513,
+              "out": 1415,
+              "syn": 74,
+              "synack": 73,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1782440,
+            "peak_bytes_end_sec": 1186260722
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260730,
+            "metric": {
+              "packets": 3833,
+              "bytes": 2358884,
+              "in": 1988,
+              "out": 1845,
+              "syn": 86,
+              "synack": 86,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2358884,
+            "peak_bytes_end_sec": 1186260730
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260664,
+            "metric": {
+              "packets": 137,
+              "bytes": 121523,
+              "in": 57,
+              "out": 80,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 121523,
+            "peak_bytes_end_sec": 1186260664
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260721,
+            "metric": {
+              "packets": 565,
+              "bytes": 244667,
+              "in": 314,
+              "out": 251,
+              "syn": 30,
+              "synack": 31,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 413478,
+            "peak_bytes_end_sec": 1186260667
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260722,
+            "metric": {
+              "packets": 1061,
+              "bytes": 624073,
+              "in": 547,
+              "out": 514,
+              "syn": 34,
+              "synack": 33,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 624073,
+            "peak_bytes_end_sec": 1186260722
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260722,
+            "metric": {
+              "packets": 2928,
+              "bytes": 1782440,
+              "in": 1513,
+              "out": 1415,
+              "syn": 74,
+              "synack": 73,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1782440,
+            "peak_bytes_end_sec": 1186260722
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260730,
+            "metric": {
+              "packets": 3833,
+              "bytes": 2358884,
+              "in": 1988,
+              "out": 1845,
+              "syn": 86,
+              "synack": 86,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2358884,
+            "peak_bytes_end_sec": 1186260730
+          }
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "generation": 35,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 80,
+      "ipver": 4,
+      "arrival_packets": 3796,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 3796,
+        "bytes": 2579690,
+        "in": 1881,
+        "out": 1915,
+        "syn": 85,
+        "synack": 85,
+        "rst": 20,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 3796,
+        "bytes": 2579690,
+        "in": 1881,
+        "out": 1915,
+        "syn": 85,
+        "synack": 85,
+        "rst": 20,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260710,
+            "metric": {
+              "packets": 246,
+              "bytes": 179682,
+              "in": 122,
+              "out": 124,
+              "syn": 2,
+              "synack": 2,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 184548,
+            "peak_bytes_end_sec": 1186260711
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260712,
+            "metric": {
+              "packets": 817,
+              "bytes": 582855,
+              "in": 401,
+              "out": 416,
+              "syn": 12,
+              "synack": 13,
+              "rst": 6,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 585200,
+            "peak_bytes_end_sec": 1186260711
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260659,
+            "metric": {
+              "packets": 1354,
+              "bytes": 978850,
+              "in": 654,
+              "out": 700,
+              "syn": 24,
+              "synack": 24,
+              "rst": 5,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 978850,
+            "peak_bytes_end_sec": 1186260659
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260711,
+            "metric": {
+              "packets": 1877,
+              "bytes": 1327722,
+              "in": 919,
+              "out": 958,
+              "syn": 35,
+              "synack": 35,
+              "rst": 10,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1327722,
+            "peak_bytes_end_sec": 1186260711
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261218,
+            "metric": {
+              "packets": 3796,
+              "bytes": 2579690,
+              "in": 1881,
+              "out": 1915,
+              "syn": 85,
+              "synack": 85,
+              "rst": 20,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2579690,
+            "peak_bytes_end_sec": 1186261218
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260710,
+            "metric": {
+              "packets": 246,
+              "bytes": 179682,
+              "in": 122,
+              "out": 124,
+              "syn": 2,
+              "synack": 2,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 184548,
+            "peak_bytes_end_sec": 1186260711
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260712,
+            "metric": {
+              "packets": 817,
+              "bytes": 582855,
+              "in": 401,
+              "out": 416,
+              "syn": 12,
+              "synack": 13,
+              "rst": 6,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 585200,
+            "peak_bytes_end_sec": 1186260711
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260659,
+            "metric": {
+              "packets": 1354,
+              "bytes": 978850,
+              "in": 654,
+              "out": 700,
+              "syn": 24,
+              "synack": 24,
+              "rst": 5,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 978850,
+            "peak_bytes_end_sec": 1186260659
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260711,
+            "metric": {
+              "packets": 1877,
+              "bytes": 1327722,
+              "in": 919,
+              "out": 958,
+              "syn": 35,
+              "synack": 35,
+              "rst": 10,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1327722,
+            "peak_bytes_end_sec": 1186260711
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261218,
+            "metric": {
+              "packets": 3796,
+              "bytes": 2579690,
+              "in": 1881,
+              "out": 1915,
+              "syn": 85,
+              "synack": 85,
+              "rst": 20,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 2579690,
+            "peak_bytes_end_sec": 1186261218
+          }
+        ]
+      }
+    },
+    {
+      "id": 120,
+      "generation": 120,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 80,
+      "ipver": 4,
+      "arrival_packets": 3749,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 3749,
+        "bytes": 1224941,
+        "in": 1901,
+        "out": 1848,
+        "syn": 285,
+        "synack": 285,
+        "rst": 80,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 3749,
+        "bytes": 1224941,
+        "in": 1901,
+        "out": 1848,
+        "syn": 285,
+        "synack": 285,
+        "rst": 80,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186261216,
+            "metric": {
+              "packets": 117,
+              "bytes": 72716,
+              "in": 54,
+              "out": 63,
+              "syn": 1,
+              "synack": 1,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 72716,
+            "peak_bytes_end_sec": 1186261216
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261236,
+            "metric": {
+              "packets": 447,
+              "bytes": 149596,
+              "in": 231,
+              "out": 216,
+              "syn": 38,
+              "synack": 37,
+              "rst": 10,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 184080,
+            "peak_bytes_end_sec": 1186261219
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261241,
+            "metric": {
+              "packets": 874,
+              "bytes": 282222,
+              "in": 453,
+              "out": 421,
+              "syn": 74,
+              "synack": 74,
+              "rst": 23,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 314289,
+            "peak_bytes_end_sec": 1186261224
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261244,
+            "metric": {
+              "packets": 2484,
+              "bytes": 771221,
+              "in": 1270,
+              "out": 1214,
+              "syn": 201,
+              "synack": 201,
+              "rst": 61,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 771221,
+            "peak_bytes_end_sec": 1186261244
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261244,
+            "metric": {
+              "packets": 3743,
+              "bytes": 1224487,
+              "in": 1897,
+              "out": 1846,
+              "syn": 284,
+              "synack": 284,
+              "rst": 80,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1224487,
+            "peak_bytes_end_sec": 1186261244
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186261216,
+            "metric": {
+              "packets": 117,
+              "bytes": 72716,
+              "in": 54,
+              "out": 63,
+              "syn": 1,
+              "synack": 1,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 72716,
+            "peak_bytes_end_sec": 1186261216
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261236,
+            "metric": {
+              "packets": 447,
+              "bytes": 149596,
+              "in": 231,
+              "out": 216,
+              "syn": 38,
+              "synack": 37,
+              "rst": 10,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 184080,
+            "peak_bytes_end_sec": 1186261219
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261241,
+            "metric": {
+              "packets": 874,
+              "bytes": 282222,
+              "in": 453,
+              "out": 421,
+              "syn": 74,
+              "synack": 74,
+              "rst": 23,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 314289,
+            "peak_bytes_end_sec": 1186261224
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261244,
+            "metric": {
+              "packets": 2484,
+              "bytes": 771221,
+              "in": 1270,
+              "out": 1214,
+              "syn": 201,
+              "synack": 201,
+              "rst": 61,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 771221,
+            "peak_bytes_end_sec": 1186261244
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261244,
+            "metric": {
+              "packets": 3743,
+              "bytes": 1224487,
+              "in": 1897,
+              "out": 1846,
+              "syn": 284,
+              "synack": 284,
+              "rst": 80,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1224487,
+            "peak_bytes_end_sec": 1186261244
+          }
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "generation": 25,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 80,
+      "ipver": 4,
+      "arrival_packets": 2776,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 2776,
+        "bytes": 865198,
+        "in": 1369,
+        "out": 1407,
+        "syn": 27,
+        "synack": 27,
+        "rst": 4,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 2776,
+        "bytes": 865198,
+        "in": 1369,
+        "out": 1407,
+        "syn": 27,
+        "synack": 27,
+        "rst": 4,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 272,
+              "bytes": 99995,
+              "in": 109,
+              "out": 163,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 99995,
+            "peak_bytes_end_sec": 1186260655
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 938,
+              "bytes": 307759,
+              "in": 454,
+              "out": 484,
+              "syn": 6,
+              "synack": 6,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 307759,
+            "peak_bytes_end_sec": 1186260655
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260657,
+            "metric": {
+              "packets": 1197,
+              "bytes": 393694,
+              "in": 577,
+              "out": 620,
+              "syn": 10,
+              "synack": 10,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 393694,
+            "peak_bytes_end_sec": 1186260657
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260705,
+            "metric": {
+              "packets": 1833,
+              "bytes": 591664,
+              "in": 887,
+              "out": 946,
+              "syn": 15,
+              "synack": 15,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 591664,
+            "peak_bytes_end_sec": 1186260705
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260768,
+            "metric": {
+              "packets": 2776,
+              "bytes": 865198,
+              "in": 1369,
+              "out": 1407,
+              "syn": 27,
+              "synack": 27,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 865198,
+            "peak_bytes_end_sec": 1186260768
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 272,
+              "bytes": 99995,
+              "in": 109,
+              "out": 163,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 99995,
+            "peak_bytes_end_sec": 1186260655
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260655,
+            "metric": {
+              "packets": 938,
+              "bytes": 307759,
+              "in": 454,
+              "out": 484,
+              "syn": 6,
+              "synack": 6,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 307759,
+            "peak_bytes_end_sec": 1186260655
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260657,
+            "metric": {
+              "packets": 1197,
+              "bytes": 393694,
+              "in": 577,
+              "out": 620,
+              "syn": 10,
+              "synack": 10,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 393694,
+            "peak_bytes_end_sec": 1186260657
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260705,
+            "metric": {
+              "packets": 1833,
+              "bytes": 591664,
+              "in": 887,
+              "out": 946,
+              "syn": 15,
+              "synack": 15,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 591664,
+            "peak_bytes_end_sec": 1186260705
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260768,
+            "metric": {
+              "packets": 2776,
+              "bytes": 865198,
+              "in": 1369,
+              "out": 1407,
+              "syn": 27,
+              "synack": 27,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 865198,
+            "peak_bytes_end_sec": 1186260768
+          }
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "generation": 41,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 443,
+      "ipver": 4,
+      "arrival_packets": 2715,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 2715,
+        "bytes": 1234510,
+        "in": 1443,
+        "out": 1272,
+        "syn": 74,
+        "synack": 74,
+        "rst": 4,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 2715,
+        "bytes": 1234510,
+        "in": 1443,
+        "out": 1272,
+        "syn": 74,
+        "synack": 74,
+        "rst": 4,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 289,
+              "bytes": 124327,
+              "in": 158,
+              "out": 131,
+              "syn": 9,
+              "synack": 9,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 124327,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 1002,
+              "bytes": 430342,
+              "in": 543,
+              "out": 459,
+              "syn": 31,
+              "synack": 30,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 430342,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 1530,
+              "bytes": 632120,
+              "in": 830,
+              "out": 700,
+              "syn": 47,
+              "synack": 47,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 636786,
+            "peak_bytes_end_sec": 1186260712
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 1707,
+              "bytes": 721244,
+              "in": 926,
+              "out": 781,
+              "syn": 52,
+              "synack": 52,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 721244,
+            "peak_bytes_end_sec": 1186260714
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 2715,
+              "bytes": 1234510,
+              "in": 1443,
+              "out": 1272,
+              "syn": 74,
+              "synack": 74,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1234510,
+            "peak_bytes_end_sec": 1186260714
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 289,
+              "bytes": 124327,
+              "in": 158,
+              "out": 131,
+              "syn": 9,
+              "synack": 9,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 124327,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 1002,
+              "bytes": 430342,
+              "in": 543,
+              "out": 459,
+              "syn": 31,
+              "synack": 30,
+              "rst": 1,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 430342,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 1530,
+              "bytes": 632120,
+              "in": 830,
+              "out": 700,
+              "syn": 47,
+              "synack": 47,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 636786,
+            "peak_bytes_end_sec": 1186260712
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 1707,
+              "bytes": 721244,
+              "in": 926,
+              "out": 781,
+              "syn": 52,
+              "synack": 52,
+              "rst": 2,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 721244,
+            "peak_bytes_end_sec": 1186260714
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260714,
+            "metric": {
+              "packets": 2715,
+              "bytes": 1234510,
+              "in": 1443,
+              "out": 1272,
+              "syn": 74,
+              "synack": 74,
+              "rst": 4,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1234510,
+            "peak_bytes_end_sec": 1186260714
+          }
+        ]
+      }
+    },
+    {
+      "id": 110,
+      "generation": 110,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 80,
+      "ipver": 4,
+      "arrival_packets": 2586,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 2586,
+        "bytes": 1857454,
+        "in": 1192,
+        "out": 1394,
+        "syn": 40,
+        "synack": 40,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 2586,
+        "bytes": 1857454,
+        "in": 1192,
+        "out": 1394,
+        "syn": 40,
+        "synack": 40,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186261266,
+            "metric": {
+              "packets": 233,
+              "bytes": 188611,
+              "in": 104,
+              "out": 129,
+              "syn": 0,
+              "synack": 1,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 188611,
+            "peak_bytes_end_sec": 1186261266
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 502,
+              "bytes": 372766,
+              "in": 229,
+              "out": 273,
+              "syn": 6,
+              "synack": 6,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 372766,
+            "peak_bytes_end_sec": 1186261267
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 638,
+              "bytes": 468306,
+              "in": 294,
+              "out": 344,
+              "syn": 8,
+              "synack": 8,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 468306,
+            "peak_bytes_end_sec": 1186261267
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260701,
+            "metric": {
+              "packets": 1362,
+              "bytes": 989562,
+              "in": 622,
+              "out": 740,
+              "syn": 20,
+              "synack": 20,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 989562,
+            "peak_bytes_end_sec": 1186260701
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 2014,
+              "bytes": 1467516,
+              "in": 917,
+              "out": 1097,
+              "syn": 31,
+              "synack": 31,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1467516,
+            "peak_bytes_end_sec": 1186261267
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186261266,
+            "metric": {
+              "packets": 233,
+              "bytes": 188611,
+              "in": 104,
+              "out": 129,
+              "syn": 0,
+              "synack": 1,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 188611,
+            "peak_bytes_end_sec": 1186261266
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 502,
+              "bytes": 372766,
+              "in": 229,
+              "out": 273,
+              "syn": 6,
+              "synack": 6,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 372766,
+            "peak_bytes_end_sec": 1186261267
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 638,
+              "bytes": 468306,
+              "in": 294,
+              "out": 344,
+              "syn": 8,
+              "synack": 8,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 468306,
+            "peak_bytes_end_sec": 1186261267
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260701,
+            "metric": {
+              "packets": 1362,
+              "bytes": 989562,
+              "in": 622,
+              "out": 740,
+              "syn": 20,
+              "synack": 20,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 989562,
+            "peak_bytes_end_sec": 1186260701
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261267,
+            "metric": {
+              "packets": 2014,
+              "bytes": 1467516,
+              "in": 917,
+              "out": 1097,
+              "syn": 31,
+              "synack": 31,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1467516,
+            "peak_bytes_end_sec": 1186261267
+          }
+        ]
+      }
+    },
+    {
+      "id": 88,
+      "generation": 88,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 80,
+      "ipver": 4,
+      "arrival_packets": 2544,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 2544,
+        "bytes": 2451541,
+        "in": 871,
+        "out": 1673,
+        "syn": 16,
+        "synack": 16,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 2544,
+        "bytes": 2451541,
+        "in": 871,
+        "out": 1673,
+        "syn": 16,
+        "synack": 16,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186261273,
+            "metric": {
+              "packets": 603,
+              "bytes": 598557,
+              "in": 201,
+              "out": 402,
+              "syn": 1,
+              "synack": 2,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 621626,
+            "peak_bytes_end_sec": 1186260649
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261275,
+            "metric": {
+              "packets": 1310,
+              "bytes": 1240699,
+              "in": 466,
+              "out": 844,
+              "syn": 8,
+              "synack": 8,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1240699,
+            "peak_bytes_end_sec": 1186261275
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261275,
+            "metric": {
+              "packets": 1310,
+              "bytes": 1240699,
+              "in": 466,
+              "out": 844,
+              "syn": 8,
+              "synack": 8,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1240699,
+            "peak_bytes_end_sec": 1186261275
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261275,
+            "metric": {
+              "packets": 1310,
+              "bytes": 1240699,
+              "in": 466,
+              "out": 844,
+              "syn": 8,
+              "synack": 8,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1240699,
+            "peak_bytes_end_sec": 1186261275
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261275,
+            "metric": {
+              "packets": 1370,
+              "bytes": 1274301,
+              "in": 498,
+              "out": 872,
+              "syn": 10,
+              "synack": 10,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1274301,
+            "peak_bytes_end_sec": 1186261275
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186261273,
+            "metric": {
+              "packets": 603,
+              "bytes": 598557,
+              "in": 201,
+              "out": 402,
+              "syn": 1,
+              "synack": 2,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 621626,
+            "peak_bytes_end_sec": 1186260649
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261275,
+            "metric": {
+              "packets": 1310,
+              "bytes": 1240699,
+              "in": 466,
+              "out": 844,
+              "syn": 8,
+              "synack": 8,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1240699,
+            "peak_bytes_end_sec": 1186261275
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261275,
+            "metric": {
+              "packets": 1310,
+              "bytes": 1240699,
+              "in": 466,
+              "out": 844,
+              "syn": 8,
+              "synack": 8,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1240699,
+            "peak_bytes_end_sec": 1186261275
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261275,
+            "metric": {
+              "packets": 1310,
+              "bytes": 1240699,
+              "in": 466,
+              "out": 844,
+              "syn": 8,
+              "synack": 8,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1240699,
+            "peak_bytes_end_sec": 1186261275
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261275,
+            "metric": {
+              "packets": 1370,
+              "bytes": 1274301,
+              "in": 498,
+              "out": 872,
+              "syn": 10,
+              "synack": 10,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1274301,
+            "peak_bytes_end_sec": 1186261275
+          }
+        ]
+      }
+    },
+    {
+      "id": 72,
+      "generation": 72,
+      "kind": "service",
+      "proto": "TCP",
+      "port": 80,
+      "ipver": 4,
+      "arrival_packets": 1253,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 1253,
+        "bytes": 567298,
+        "in": 641,
+        "out": 612,
+        "syn": 70,
+        "synack": 70,
+        "rst": 28,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 1253,
+        "bytes": 567298,
+        "in": 641,
+        "out": 612,
+        "syn": 70,
+        "synack": 70,
+        "rst": 28,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260751,
+            "metric": {
+              "packets": 461,
+              "bytes": 179072,
+              "in": 238,
+              "out": 223,
+              "syn": 31,
+              "synack": 31,
+              "rst": 14,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 179072,
+            "peak_bytes_end_sec": 1186260751
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260648,
+            "metric": {
+              "packets": 541,
+              "bytes": 225540,
+              "in": 277,
+              "out": 264,
+              "syn": 33,
+              "synack": 33,
+              "rst": 13,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 225540,
+            "peak_bytes_end_sec": 1186260648
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260648,
+            "metric": {
+              "packets": 673,
+              "bytes": 312868,
+              "in": 343,
+              "out": 330,
+              "syn": 36,
+              "synack": 36,
+              "rst": 13,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 312868,
+            "peak_bytes_end_sec": 1186260648
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260648,
+            "metric": {
+              "packets": 719,
+              "bytes": 342110,
+              "in": 366,
+              "out": 353,
+              "syn": 37,
+              "synack": 37,
+              "rst": 13,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 342110,
+            "peak_bytes_end_sec": 1186260648
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260751,
+            "metric": {
+              "packets": 1253,
+              "bytes": 567298,
+              "in": 641,
+              "out": 612,
+              "syn": 70,
+              "synack": 70,
+              "rst": 28,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 567298,
+            "peak_bytes_end_sec": 1186260751
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260751,
+            "metric": {
+              "packets": 461,
+              "bytes": 179072,
+              "in": 238,
+              "out": 223,
+              "syn": 31,
+              "synack": 31,
+              "rst": 14,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 179072,
+            "peak_bytes_end_sec": 1186260751
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260648,
+            "metric": {
+              "packets": 541,
+              "bytes": 225540,
+              "in": 277,
+              "out": 264,
+              "syn": 33,
+              "synack": 33,
+              "rst": 13,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 225540,
+            "peak_bytes_end_sec": 1186260648
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260648,
+            "metric": {
+              "packets": 673,
+              "bytes": 312868,
+              "in": 343,
+              "out": 330,
+              "syn": 36,
+              "synack": 36,
+              "rst": 13,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 312868,
+            "peak_bytes_end_sec": 1186260648
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260648,
+            "metric": {
+              "packets": 719,
+              "bytes": 342110,
+              "in": 366,
+              "out": 353,
+              "syn": 37,
+              "synack": 37,
+              "rst": 13,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 342110,
+            "peak_bytes_end_sec": 1186260648
+          },
+          {
+            "window": 600,
+            "end_sec": 1186260751,
+            "metric": {
+              "packets": 1253,
+              "bytes": 567298,
+              "in": 641,
+              "out": 612,
+              "syn": 70,
+              "synack": 70,
+              "rst": 28,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 567298,
+            "peak_bytes_end_sec": 1186260751
+          }
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "generation": 17,
+      "kind": "reflection_channel",
+      "proto": "TCP",
+      "port": 80,
+      "ipver": 4,
+      "arrival_packets": 4832,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 4832,
+        "bytes": 298672,
+        "in": 4832,
+        "out": 0,
+        "syn": 0,
+        "synack": 4832,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 4832,
+        "bytes": 298672,
+        "in": 4832,
+        "out": 0,
+        "syn": 0,
+        "synack": 4832,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186261211,
+            "metric": {
+              "packets": 61,
+              "bytes": 3688,
+              "in": 61,
+              "out": 0,
+              "syn": 0,
+              "synack": 61,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3828,
+            "peak_bytes_end_sec": 1186260723
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260724,
+            "metric": {
+              "packets": 289,
+              "bytes": 18244,
+              "in": 289,
+              "out": 0,
+              "syn": 0,
+              "synack": 289,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 18244,
+            "peak_bytes_end_sec": 1186260724
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260728,
+            "metric": {
+              "packets": 547,
+              "bytes": 34600,
+              "in": 547,
+              "out": 0,
+              "syn": 0,
+              "synack": 547,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 34600,
+            "peak_bytes_end_sec": 1186260728
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260759,
+            "metric": {
+              "packets": 1782,
+              "bytes": 111832,
+              "in": 1782,
+              "out": 0,
+              "syn": 0,
+              "synack": 1782,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 111832,
+            "peak_bytes_end_sec": 1186260759
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261246,
+            "metric": {
+              "packets": 4442,
+              "bytes": 275428,
+              "in": 4442,
+              "out": 0,
+              "syn": 0,
+              "synack": 4442,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 275428,
+            "peak_bytes_end_sec": 1186261246
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186261211,
+            "metric": {
+              "packets": 61,
+              "bytes": 3688,
+              "in": 61,
+              "out": 0,
+              "syn": 0,
+              "synack": 61,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3828,
+            "peak_bytes_end_sec": 1186260723
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260724,
+            "metric": {
+              "packets": 289,
+              "bytes": 18244,
+              "in": 289,
+              "out": 0,
+              "syn": 0,
+              "synack": 289,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 18244,
+            "peak_bytes_end_sec": 1186260724
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260728,
+            "metric": {
+              "packets": 547,
+              "bytes": 34600,
+              "in": 547,
+              "out": 0,
+              "syn": 0,
+              "synack": 547,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 34600,
+            "peak_bytes_end_sec": 1186260728
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260759,
+            "metric": {
+              "packets": 1782,
+              "bytes": 111832,
+              "in": 1782,
+              "out": 0,
+              "syn": 0,
+              "synack": 1782,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 111832,
+            "peak_bytes_end_sec": 1186260759
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261246,
+            "metric": {
+              "packets": 4442,
+              "bytes": 275428,
+              "in": 4442,
+              "out": 0,
+              "syn": 0,
+              "synack": 4442,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 275428,
+            "peak_bytes_end_sec": 1186261246
+          }
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "generation": 42,
+      "kind": "reflection_channel",
+      "proto": "TCP",
+      "port": 443,
+      "ipver": 4,
+      "arrival_packets": 114,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 114,
+        "bytes": 7180,
+        "in": 114,
+        "out": 0,
+        "syn": 0,
+        "synack": 114,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 114,
+        "bytes": 7180,
+        "in": 114,
+        "out": 0,
+        "syn": 0,
+        "synack": 114,
+        "rst": 0,
+        "response_hints": 0,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 9,
+              "bytes": 576,
+              "in": 9,
+              "out": 0,
+              "syn": 0,
+              "synack": 9,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 576,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 30,
+              "bytes": 1920,
+              "in": 30,
+              "out": 0,
+              "syn": 0,
+              "synack": 30,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1920,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260713,
+            "metric": {
+              "packets": 49,
+              "bytes": 3136,
+              "in": 49,
+              "out": 0,
+              "syn": 0,
+              "synack": 49,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3136,
+            "peak_bytes_end_sec": 1186260713
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260713,
+            "metric": {
+              "packets": 57,
+              "bytes": 3648,
+              "in": 57,
+              "out": 0,
+              "syn": 0,
+              "synack": 57,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3648,
+            "peak_bytes_end_sec": 1186260713
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261186,
+            "metric": {
+              "packets": 110,
+              "bytes": 6940,
+              "in": 110,
+              "out": 0,
+              "syn": 0,
+              "synack": 110,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 6940,
+            "peak_bytes_end_sec": 1186261186
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 9,
+              "bytes": 576,
+              "in": 9,
+              "out": 0,
+              "syn": 0,
+              "synack": 9,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 576,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 5,
+            "end_sec": 1186260709,
+            "metric": {
+              "packets": 30,
+              "bytes": 1920,
+              "in": 30,
+              "out": 0,
+              "syn": 0,
+              "synack": 30,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 1920,
+            "peak_bytes_end_sec": 1186260709
+          },
+          {
+            "window": 10,
+            "end_sec": 1186260713,
+            "metric": {
+              "packets": 49,
+              "bytes": 3136,
+              "in": 49,
+              "out": 0,
+              "syn": 0,
+              "synack": 49,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3136,
+            "peak_bytes_end_sec": 1186260713
+          },
+          {
+            "window": 60,
+            "end_sec": 1186260713,
+            "metric": {
+              "packets": 57,
+              "bytes": 3648,
+              "in": 57,
+              "out": 0,
+              "syn": 0,
+              "synack": 57,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 3648,
+            "peak_bytes_end_sec": 1186260713
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261186,
+            "metric": {
+              "packets": 110,
+              "bytes": 6940,
+              "in": 110,
+              "out": 0,
+              "syn": 0,
+              "synack": 110,
+              "rst": 0,
+              "response_hints": 0,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 6940,
+            "peak_bytes_end_sec": 1186261186
+          }
+        ]
+      }
+    },
+    {
+      "id": 270,
+      "generation": 270,
+      "kind": "reflection_channel",
+      "proto": "UDP",
+      "port": 123,
+      "ipver": 4,
+      "arrival_packets": 3,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 3,
+        "bytes": 228,
+        "in": 3,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 3,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 3,
+        "bytes": 228,
+        "in": 3,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 3,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186261077,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261077
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261077,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261077
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261077,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261077
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 2,
+              "bytes": 152,
+              "in": 2,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 2,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 152,
+            "peak_bytes_end_sec": 1186261129
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 3,
+              "bytes": 228,
+              "in": 3,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 3,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 228,
+            "peak_bytes_end_sec": 1186261209
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186261077,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261077
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261077,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261077
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261077,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261077
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 2,
+              "bytes": 152,
+              "in": 2,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 2,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 152,
+            "peak_bytes_end_sec": 1186261129
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 3,
+              "bytes": 228,
+              "in": 3,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 3,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 228,
+            "peak_bytes_end_sec": 1186261209
+          }
+        ]
+      }
+    },
+    {
+      "id": 268,
+      "generation": 268,
+      "kind": "reflection_channel",
+      "proto": "UDP",
+      "port": 123,
+      "ipver": 4,
+      "arrival_packets": 1,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 1,
+        "bytes": 76,
+        "in": 1,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 1,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 1,
+        "bytes": 76,
+        "in": 1,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 1,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186261076,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261076
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261076,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261076
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261076,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261076
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261076,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261076
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261076,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261076
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186261076,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261076
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261076,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261076
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261076,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261076
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261076,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261076
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261076,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261076
+          }
+        ]
+      }
+    },
+    {
+      "id": 273,
+      "generation": 273,
+      "kind": "reflection_channel",
+      "proto": "UDP",
+      "port": 123,
+      "ipver": 4,
+      "arrival_packets": 1,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 1,
+        "bytes": 76,
+        "in": 1,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 1,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 1,
+        "bytes": 76,
+        "in": 1,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 1,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261129
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261129
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261129
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261129
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261129
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261129
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261129
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261129
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261129
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261129,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261129
+          }
+        ]
+      }
+    },
+    {
+      "id": 312,
+      "generation": 312,
+      "kind": "reflection_channel",
+      "proto": "UDP",
+      "port": 123,
+      "ipver": 4,
+      "arrival_packets": 1,
+      "late10": 0,
+      "late15": 0,
+      "accepted_10": {
+        "packets": 1,
+        "bytes": 76,
+        "in": 1,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 1,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "accepted_15": {
+        "packets": 1,
+        "bytes": 76,
+        "in": 1,
+        "out": 0,
+        "syn": 0,
+        "synack": 0,
+        "rst": 0,
+        "response_hints": 1,
+        "first_frag": 0,
+        "nonfirst_frag": 0
+      },
+      "peaks": {
+        "10s": [
+          {
+            "window": 1,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261209
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261209
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261209
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261209
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261209
+          }
+        ],
+        "15s": [
+          {
+            "window": 1,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261209
+          },
+          {
+            "window": 5,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261209
+          },
+          {
+            "window": 10,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261209
+          },
+          {
+            "window": 60,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261209
+          },
+          {
+            "window": 600,
+            "end_sec": 1186261209,
+            "metric": {
+              "packets": 1,
+              "bytes": 76,
+              "in": 1,
+              "out": 0,
+              "syn": 0,
+              "synack": 0,
+              "rst": 0,
+              "response_hints": 1,
+              "first_frag": 0,
+              "nonfirst_frag": 0
+            },
+            "peak_bytes": 76,
+            "peak_bytes_end_sec": 1186261209
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_s": 0.10963
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "hfx.ndr.v11_4.publication_manifest.v1",
+  "source_repo": "peterbonev/NDR",
+  "target_path": "experiments/v11_4_service",
+  "raw_pcaps_included": false,
+  "tests": {
+    "regular": 18,
+    "ubsan": 18,
+    "real_pcaps": 15,
+    "packets": 615437,
+    "crosscheck": "15/15 PASS"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4902,
+      "sha256": "7e77c2ad277070ffda6e642f38eb17a09c0f6b1a4bd8e57ca625bcb9e2e05076"
+    },
+    {
+      "path": "REPORT_V11_4.md",
+      "bytes": 5337,
+      "sha256": "196d402c5403f78af4e10b870c9ffbef59a28bfbfe1ca95b5c5046183637c7d6"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 267,
+      "sha256": "289fdc752094942cfdc6bbd20df7b8d541c33b4f4f46f809d4183fb60b69342e"
+    },
+    {
+      "path": "ndr_stage1_service.c",
+      "bytes": 24699,
+      "sha256": "c82701fff18bde2f2a4b52f93a031e4c4d4f0b9969b1c19356961407a8957557"
+    },
+    {
+      "path": "tests/test_service.py",
+      "bytes": 8553,
+      "sha256": "0194b2ce7c691425086a95b0f84a74a0132a0ebad8c1a914a2046a3168c37c2d"
+    },
+    {
+      "path": "tools/run_all.py",
+      "bytes": 5967,
+      "sha256": "3039e3da71c308d8e934b02fadd1d8ae99a61c3f1002e36bc3c0939ec6f9e4cb"
+    },
+    {
+      "path": "reports/service_results_v11_4.json",
+      "bytes": 1644068,
+      "sha256": "e566c745bd2ae6d4f955e866f1b2c2dc96449dba83dee5b398025e553f93451f"
+    },
+    {
+      "path": "reports/crosscheck_v11_4.json",
+      "bytes": 5795,
+      "sha256": "01756c4c9ec27f2c0f60078a8f3f6872c6690e04cdceaffb8c9a54c3bf323b78"
+    },
+    {
+      "path": "reports/summary_v11_4.json",
+      "bytes": 11416,
+      "sha256": "821b26986e24d9a485ea6a72d7754ec95ef78e7a322780f30e84e9087a826f9e"
+    },
+    {
+      "path": "reports/summary_v11_4.csv",
+      "bytes": 1132,
+      "sha256": "615b160b3cb08b7806ac7d0aec5e31e08009bef82f714917532407b221f20ac2"
+    },
+    {
+      "path": "reports/caida_stitched_v11_4.json",
+      "bytes": 172101,
+      "sha256": "9b692f800c02b3e7af436940039d4c74a2dcc9c668c387013a5ecc94778b3671"
+    }
+  ]
+}

@@ -29,3 +29,10 @@ The source PCAP files are not included in this public repository because redistr
 - `experiments/v11_3_native/` contains the bounded C11 offline evidence scanner, local tests, and G01/G02/G04 candidate observations from 15 uploaded captures.
 - 13/13 local and 13/13 UBSan tests pass; native versus V11.2 packet, L3, SYN and wire-byte cross-checks match on all 15 files.
 - Candidate flags are **not calibrated attack verdicts**; SSM training remains on HOLD. The 600s live circular retention engine remains unimplemented.
+
+## V11.4 service-scoped rolling evidence ring
+
+- `experiments/v11_4_service/`: C11 per-host, per-service and potential reflection-channel statistics with fixed 617-second rings, parallel 10s/15s event-time watermark tracks, 1s/5s/10s/60s/600s aggregation, and idle-scope recycling.
+- Tested read-only on 15 original PCAPs (615,437 packet records), plus a stitched 409,073-record CAIDA trace. All 15 parser and capture-quality checks match V11.3; 18/18 C11 local tests also pass with UBSan.
+- **Not production-qualified:** some high-fanout captures exceed the 2,048-scope pilot capacity, no independent packet-aligned labels have been admitted, no measured live NIC arrival delays, no attack verdict calibration, and no schema-9 SSM training.
+- `experiments/v11_4_service/hfx_ndr_v11_4_scoped_ring_qualification.zip` contains the complete reproducible source and derived reports, including the large per-capture JSON exports; it excludes raw third-party PCAP bytes.
