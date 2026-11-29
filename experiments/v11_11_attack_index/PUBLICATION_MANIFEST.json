@@ -1,0 +1,67 @@
+{
+  "stage": "V11.11",
+  "publication": "SOURCE_FILES_SHA_VERIFIED",
+  "no_pcap_payloads": true,
+  "source_and_test_blobs": [
+    {
+      "path": "Makefile",
+      "git_blob_sha": "1be21ec846dd545338f0b2210eb509b1084b64ac"
+    },
+    {
+      "path": "src/ndr_attack_index.h",
+      "git_blob_sha": "c4464a815a83698e52f3068b33b7acf2f5590295"
+    },
+    {
+      "path": "src/ndr_live_pools.c",
+      "git_blob_sha": "e6c642694063fcbe1158a73a51fd8530db09bbac"
+    },
+    {
+      "path": "src/ndr_scope_monitor.h",
+      "git_blob_sha": "5087c0ab07b4ec2648cbb93b74150435adee0ddf"
+    },
+    {
+      "path": "src/ndr_service_history.h",
+      "git_blob_sha": "15b5aeab6dab0c14921f64c8b2cfbb662bc833cf"
+    },
+    {
+      "path": "tests/attack_index_unit.c",
+      "git_blob_sha": "2282b1c26e98020bec6aa63feaa9a6d86cac409e"
+    },
+    {
+      "path": "tests/test_attack_index_v1111.py",
+      "git_blob_sha": "598c9ef9eea20564065ba38c4763a4253659bbdf"
+    },
+    {
+      "path": "tests/test_live_pools.py",
+      "git_blob_sha": "42ebcfa5f82acc9fefebb63c5f814f24a4678490"
+    },
+    {
+      "path": "tests/test_candidate_gates_v1110.py",
+      "git_blob_sha": "e0964ee39cc028a408e836cfcf2e50e51d68a657"
+    },
+    {
+      "path": "tests/test_attack_monitor.py",
+      "git_blob_sha": "60f0a9ed5768a0df602517bdaa1ad3de0589ad39"
+    },
+    {
+      "path": "tests/test_timewheel_v118.py",
+      "git_blob_sha": "aae6910e4ce93178800aca31347e0294a6a16c05"
+    },
+    {
+      "path": "tests/test_service_history_v119.py",
+      "git_blob_sha": "8191f12cfb65a5b93e9df2a6c6b496d0e7a2fe08"
+    },
+    {
+      "path": "tests/timewheel_unit.c",
+      "git_blob_sha": "727e7d03b66c017078728478457cb33651f3ac56"
+    },
+    {
+      "path": "tests/history_unit.c",
+      "git_blob_sha": "ebc4373e2a8eb6c626ad0bae5fd80fd660e77580"
+    },
+    {
+      "path": "tools/run_real_v11_11.py",
+      "git_blob_sha": "762ba8af2335af63b0078cfe575512bb3cc518ee"
+    }
+  ]
+}

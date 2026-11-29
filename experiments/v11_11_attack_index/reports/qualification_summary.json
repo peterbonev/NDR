@@ -1,0 +1,32 @@
+{
+  "stage": "V11.11",
+  "status": "OFFLINE_TESTED_UNQUALIFIED_CANDIDATES",
+  "counts": {
+    "captures": 15,
+    "packet_records": 615437,
+    "analysis_tracks_reconciled": true,
+    "diagnostic_pool_drops": 0,
+    "candidate_episodes": 11,
+    "header_only_packets": 89114,
+    "captured_bytes_skipped": 27907690,
+    "candidate_target_checks": 88456,
+    "target_entries_created": 15,
+    "target_overflows": 0,
+    "target_candidate_openings": 11,
+    "source_observations": 89125,
+    "source_entries_created": 35973,
+    "source_attribution_misses": 19724,
+    "source_attribution_misses_spoofed_syn": 19610,
+    "proven_attackers": 0,
+    "qualified_pattern_roots": 0
+  },
+  "test": {
+    "python": 56,
+    "native_unit": "PASS",
+    "ubsan_unit": "PASS"
+  },
+  "ground_truth": "NOT_PACKET_ALIGNED",
+  "replay": "OFFLINE_READ_ONLY",
+  "original_pcap_redistributed": false,
+  "github_actions": false
+}
