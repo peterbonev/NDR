@@ -1,0 +1,16 @@
+PASS CIC-DDoS-2019-Benign.pcap 27725 host missed 0 service missed 84
+PASS CIC-DDoS-2019-SynFlood.pcap 26316 host missed 0 service missed 24040
+PASS CIC-DDoS-2019-DNS.pcap 5268 host missed 0 service missed 3149
+PASS CIC-DDoS-2019-UDPLag.pcap 22501 host missed 0 service missed 9794
+PASS CIC-DDoS-2019-WebDDoS.pcap 3104 host missed 0 service missed 0
+PASS pkt.TCP.synflood.spoofed.pcap 37841 host missed 0 service missed 0
+PASS amp.TCP.reflection.SYNACK.pcap 8000 host missed 0 service missed 6565
+PASS amp.UDP.DNSANY.pcap 12000 host missed 0 service missed 4146
+PASS amp.UDP.memcached.ntp.cldap.pcap 29462 host missed 0 service missed 0
+PASS amp.UDP.snmp.src161.pcapng 4373 host missed 0 service missed 0
+PASS pkt.ICMP.largeempty.pcap 10000 host missed 0 service missed 0
+PASS pkt.UDP.fragmented.pcap 19774 host missed 0 service missed 0
+PASS ddostrace.20070804_134936.pcap.gz 166448 host missed 0 service missed 21455
+PASS ddostrace.20070804_135436.pcap.gz 108674 host missed 0 service missed 0
+PASS ddostrace.20070804_135936.pcap.gz 133951 host missed 0 service missed 3891
+TOTAL 615437 PASS True

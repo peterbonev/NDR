@@ -1,0 +1,429 @@
+{
+  "source": "CAIDA three consecutive user-provided PCAP segments, offline concatenation",
+  "packets": 409073,
+  "tracks": [
+    409073,
+    409073
+  ],
+  "pool_drops": 0,
+  "history": {
+    "clock": "original_pcap_timestamp_offline_only",
+    "statistical_retention_s": 600,
+    "time_buckets": 617,
+    "window_s": [
+      1,
+      5,
+      10,
+      60,
+      600
+    ],
+    "hll_registers": 64,
+    "service_capacity": 1024,
+    "host_capacity": 512,
+    "host_wire_bytes": 63848505,
+    "service_wire_bytes": 21138461,
+    "invalid_clock_records": 0,
+    "host_packets": 409073,
+    "host_missed_packets": 0,
+    "service_packets": 65091,
+    "service_missed_packets": 38039,
+    "missing_port_headers": 305943,
+    "non_ip_records": 0,
+    "registration_contention": 0,
+    "bucket_late": 0,
+    "bucket_contention": 0,
+    "recycled_hosts": 1,
+    "recycled_services": 89,
+    "host_profiles_top": [
+      {
+        "scope_id": 264,
+        "protocol": 1,
+        "anchor_second": 1186261476,
+        "packets": [
+          173,
+          1387,
+          2969,
+          20998,
+          204641
+        ],
+        "wire_bytes": [
+          10380,
+          83220,
+          178140,
+          1259880,
+          12278460
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 0.0
+      },
+      {
+        "scope_id": 288,
+        "protocol": 6,
+        "anchor_second": 1186261475,
+        "packets": [
+          11,
+          18,
+          72,
+          446,
+          18071
+        ],
+        "wire_bytes": [
+          528,
+          864,
+          3456,
+          21420,
+          12150610
+        ],
+        "syn_600": 4075,
+        "synack_600": 1416,
+        "rst_600": 17,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 1848.7
+      },
+      {
+        "scope_id": 416,
+        "protocol": 6,
+        "anchor_second": 1186261275,
+        "packets": [
+          1,
+          1,
+          1,
+          2058,
+          12095
+        ],
+        "wire_bytes": [
+          52,
+          52,
+          52,
+          286956,
+          1847173
+        ],
+        "syn_600": 1916,
+        "synack_600": 0,
+        "rst_600": 568,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 1.0
+      },
+      {
+        "scope_id": 240,
+        "protocol": 6,
+        "anchor_second": 1186261284,
+        "packets": [
+          2,
+          170,
+          331,
+          2836,
+          6033
+        ],
+        "wire_bytes": [
+          128,
+          22596,
+          47693,
+          373121,
+          786198
+        ],
+        "syn_600": 668,
+        "synack_600": 0,
+        "rst_600": 36,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 1.0
+      },
+      {
+        "scope_id": 113,
+        "protocol": 6,
+        "anchor_second": 1186260730,
+        "packets": [
+          53,
+          191,
+          424,
+          1426,
+          1988
+        ],
+        "wire_bytes": [
+          8168,
+          42214,
+          117141,
+          323965,
+          404104
+        ],
+        "syn_600": 86,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 1.0
+      },
+      {
+        "scope_id": 400,
+        "protocol": 6,
+        "anchor_second": 1186261218,
+        "packets": [
+          2,
+          204,
+          350,
+          370,
+          1881
+        ],
+        "wire_bytes": [
+          92,
+          37169,
+          60606,
+          62379,
+          344129
+        ],
+        "syn_600": 85,
+        "synack_600": 0,
+        "rst_600": 16,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 1.0
+      },
+      {
+        "scope_id": 384,
+        "protocol": 6,
+        "anchor_second": 1186261273,
+        "packets": [
+          1,
+          1,
+          1,
+          1268,
+          1724
+        ],
+        "wire_bytes": [
+          52,
+          52,
+          52,
+          191126,
+          254563
+        ],
+        "syn_600": 266,
+        "synack_600": 0,
+        "rst_600": 76,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 1.0
+      },
+      {
+        "scope_id": 242,
+        "protocol": 6,
+        "anchor_second": 1186260719,
+        "packets": [
+          30,
+          164,
+          279,
+          882,
+          1574
+        ],
+        "wire_bytes": [
+          2536,
+          21983,
+          43020,
+          142544,
+          239858
+        ],
+        "syn_600": 57,
+        "synack_600": 0,
+        "rst_600": 124,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 1.0
+      }
+    ],
+    "host_scopes_active": 191,
+    "service_profiles_top": [
+      {
+        "scope_id": 35,
+        "protocol": 6,
+        "port": 80,
+        "anchor_second": 1186261275,
+        "packets": [
+          1,
+          1,
+          1,
+          2058,
+          12095
+        ],
+        "wire_bytes": [
+          52,
+          52,
+          52,
+          286956,
+          1847173
+        ],
+        "syn_600": 1916,
+        "synack_600": 0,
+        "rst_600": 568,
+        "fragments_600": 0
+      },
+      {
+        "scope_id": 368,
+        "protocol": 6,
+        "port": 80,
+        "anchor_second": 1186261284,
+        "packets": [
+          2,
+          170,
+          331,
+          2836,
+          6033
+        ],
+        "wire_bytes": [
+          128,
+          22596,
+          47693,
+          373121,
+          786198
+        ],
+        "syn_600": 668,
+        "synack_600": 0,
+        "rst_600": 36,
+        "fragments_600": 0
+      },
+      {
+        "scope_id": 600,
+        "protocol": 6,
+        "port": 35451,
+        "anchor_second": 1186261475,
+        "packets": [
+          11,
+          18,
+          72,
+          443,
+          4075
+        ],
+        "wire_bytes": [
+          528,
+          864,
+          3456,
+          21264,
+          195600
+        ],
+        "syn_600": 4075,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0
+      },
+      {
+        "scope_id": 244,
+        "protocol": 6,
+        "port": 80,
+        "anchor_second": 1186260730,
+        "packets": [
+          53,
+          191,
+          424,
+          1426,
+          1988
+        ],
+        "wire_bytes": [
+          8168,
+          42214,
+          117141,
+          323965,
+          404104
+        ],
+        "syn_600": 86,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0
+      },
+      {
+        "scope_id": 16,
+        "protocol": 6,
+        "port": 80,
+        "anchor_second": 1186261218,
+        "packets": [
+          2,
+          204,
+          350,
+          370,
+          1881
+        ],
+        "wire_bytes": [
+          92,
+          37169,
+          60606,
+          62379,
+          344129
+        ],
+        "syn_600": 85,
+        "synack_600": 0,
+        "rst_600": 16,
+        "fragments_600": 0
+      },
+      {
+        "scope_id": 512,
+        "protocol": 6,
+        "port": 80,
+        "anchor_second": 1186261273,
+        "packets": [
+          1,
+          1,
+          1,
+          1268,
+          1724
+        ],
+        "wire_bytes": [
+          52,
+          52,
+          52,
+          191126,
+          254563
+        ],
+        "syn_600": 266,
+        "synack_600": 0,
+        "rst_600": 76,
+        "fragments_600": 0
+      },
+      {
+        "scope_id": 881,
+        "protocol": 6,
+        "port": 80,
+        "anchor_second": 1186260719,
+        "packets": [
+          30,
+          164,
+          279,
+          882,
+          1574
+        ],
+        "wire_bytes": [
+          2536,
+          21983,
+          43020,
+          142544,
+          239858
+        ],
+        "syn_600": 57,
+        "synack_600": 0,
+        "rst_600": 124,
+        "fragments_600": 0
+      },
+      {
+        "scope_id": 193,
+        "protocol": 6,
+        "port": 443,
+        "anchor_second": 1186260714,
+        "packets": [
+          31,
+          287,
+          830,
+          926,
+          1443
+        ],
+        "wire_bytes": [
+          3470,
+          35243,
+          95348,
+          103534,
+          148094
+        ],
+        "syn_600": 74,
+        "synack_600": 0,
+        "rst_600": 4,
+        "fragments_600": 0
+      }
+    ],
+    "service_scopes_active": 1024
+  },
+  "clock": "original_capture_timestamp_offline_only"
+}

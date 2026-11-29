@@ -1,0 +1,1135 @@
+{
+  "stage": "V11.9",
+  "type": "offline_real_pcap_reference",
+  "test_alarms": "EXPERIMENTAL_ONLY",
+  "ground_truth": "NOT_PROVIDED",
+  "history_clock": "original_pcap_timestamp_for_offline_diagnostics",
+  "live_clock": "local_receive_monotonic",
+  "window_seconds": [
+    1,
+    5,
+    10,
+    60,
+    600
+  ],
+  "host_fanout": "HLL64 approximate 600-second union (not verified attack)",
+  "count_total": 615437,
+  "expect_total": 615437,
+  "host_packets": 615430,
+  "host_misses": 0,
+  "service_packets": 218688,
+  "service_misses": 73124,
+  "all_pass": true,
+  "captures": [
+    {
+      "capture": "CIC-DDoS-2019-Benign.pcap",
+      "expected": 27725,
+      "captured": 27725,
+      "track_packets": [
+        27725,
+        27725
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 27725,
+      "host_aggregated": 27725,
+      "host_misses": 0,
+      "service_aggregated": 27641,
+      "service_misses": 84,
+      "missing_port_headers": 0,
+      "host_recycled": 16,
+      "service_recycled": 440,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 41,
+        "protocol": 6,
+        "anchor_second": 1541234554,
+        "packets": [
+          2,
+          6,
+          18,
+          1112,
+          3172
+        ],
+        "wire_bytes": [
+          120,
+          384,
+          1176,
+          503046,
+          1868326
+        ],
+        "syn_600": 0,
+        "synack_600": 346,
+        "rst_600": 4,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 133.1
+      },
+      "top_service_600": {
+        "scope_id": 296,
+        "protocol": 17,
+        "port": 53,
+        "anchor_second": 1541234555,
+        "packets": [
+          8,
+          108,
+          108,
+          160,
+          768
+        ],
+        "wire_bytes": [
+          628,
+          8314,
+          8314,
+          12640,
+          62254
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0
+      },
+      "monitor_alarm_openings_experimental": 0,
+      "monitor_header_packets": 0,
+      "elapsed_wall_s_uncontrolled": 0.129,
+      "pass": true
+    },
+    {
+      "capture": "CIC-DDoS-2019-SynFlood.pcap",
+      "expected": 26316,
+      "captured": 26316,
+      "track_packets": [
+        26316,
+        26316
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 26316,
+      "host_aggregated": 26316,
+      "host_misses": 0,
+      "service_aggregated": 2276,
+      "service_misses": 24040,
+      "missing_port_headers": 0,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 136,
+        "protocol": 6,
+        "anchor_second": 1541241031,
+        "packets": [
+          18778,
+          18778,
+          18778,
+          18778,
+          18778
+        ],
+        "wire_bytes": [
+          1126680,
+          1126680,
+          1126680,
+          1126680,
+          1126680
+        ],
+        "syn_600": 18778,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 7999.3
+      },
+      "top_service_600": {
+        "scope_id": 90,
+        "protocol": 6,
+        "port": 14605,
+        "anchor_second": 1541241031,
+        "packets": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "wire_bytes": [
+          360,
+          360,
+          360,
+          360,
+          360
+        ],
+        "syn_600": 6,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0
+      },
+      "monitor_alarm_openings_experimental": 0,
+      "monitor_header_packets": 0,
+      "elapsed_wall_s_uncontrolled": 0.081,
+      "pass": true
+    },
+    {
+      "capture": "CIC-DDoS-2019-DNS.pcap",
+      "expected": 5268,
+      "captured": 5268,
+      "track_packets": [
+        5268,
+        5268
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 5268,
+      "host_aggregated": 5268,
+      "host_misses": 0,
+      "service_aggregated": 2119,
+      "service_misses": 3149,
+      "missing_port_headers": 0,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 376,
+        "protocol": 17,
+        "anchor_second": 1543658803,
+        "packets": [
+          3671,
+          5268,
+          5268,
+          5268,
+          5268
+        ],
+        "wire_bytes": [
+          5166440,
+          7472750,
+          7472750,
+          7472750,
+          7472750
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 4814,
+        "distinct_dst_ports_hll64_est_600": 2496.6
+      },
+      "top_service_600": {
+        "scope_id": 39,
+        "protocol": 17,
+        "port": 60718,
+        "anchor_second": 1543658803,
+        "packets": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "wire_bytes": [
+          6008,
+          6008,
+          6008,
+          6008,
+          6008
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 4
+      },
+      "monitor_alarm_openings_experimental": 0,
+      "monitor_header_packets": 0,
+      "elapsed_wall_s_uncontrolled": 0.116,
+      "pass": true
+    },
+    {
+      "capture": "CIC-DDoS-2019-UDPLag.pcap",
+      "expected": 22501,
+      "captured": 22501,
+      "track_packets": [
+        22501,
+        22501
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 22501,
+      "host_aggregated": 22501,
+      "host_misses": 0,
+      "service_aggregated": 12707,
+      "service_misses": 9794,
+      "missing_port_headers": 0,
+      "host_recycled": 0,
+      "service_recycled": 496,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 376,
+        "protocol": 17,
+        "anchor_second": 1543665886,
+        "packets": [
+          18245,
+          20103,
+          20103,
+          20103,
+          20103
+        ],
+        "wire_bytes": [
+          7385267,
+          8138085,
+          8138085,
+          8138085,
+          8138085
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 2455.4
+      },
+      "top_service_600": {
+        "scope_id": 177,
+        "protocol": 17,
+        "port": 60069,
+        "anchor_second": 1543665886,
+        "packets": [
+          24,
+          26,
+          26,
+          26,
+          26
+        ],
+        "wire_bytes": [
+          9808,
+          10552,
+          10552,
+          10552,
+          10552
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0
+      },
+      "monitor_alarm_openings_experimental": 0,
+      "monitor_header_packets": 0,
+      "elapsed_wall_s_uncontrolled": 0.072,
+      "pass": true
+    },
+    {
+      "capture": "CIC-DDoS-2019-WebDDoS.pcap",
+      "expected": 3104,
+      "captured": 3104,
+      "track_packets": [
+        3104,
+        3104
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 3104,
+      "host_aggregated": 3104,
+      "host_misses": 0,
+      "service_aggregated": 3104,
+      "service_misses": 0,
+      "missing_port_headers": 0,
+      "host_recycled": 0,
+      "service_recycled": 15,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 208,
+        "protocol": 6,
+        "anchor_second": 1543667430,
+        "packets": [
+          2,
+          6,
+          34,
+          112,
+          692
+        ],
+        "wire_bytes": [
+          132,
+          396,
+          6166,
+          18346,
+          112972
+        ],
+        "syn_600": 116,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 1.0
+      },
+      "top_service_600": {
+        "scope_id": 592,
+        "protocol": 6,
+        "port": 80,
+        "anchor_second": 1543667430,
+        "packets": [
+          2,
+          6,
+          34,
+          112,
+          692
+        ],
+        "wire_bytes": [
+          132,
+          396,
+          6166,
+          18346,
+          112972
+        ],
+        "syn_600": 116,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0
+      },
+      "monitor_alarm_openings_experimental": 0,
+      "monitor_header_packets": 0,
+      "elapsed_wall_s_uncontrolled": 0.025,
+      "pass": true
+    },
+    {
+      "capture": "pkt.TCP.synflood.spoofed.pcap",
+      "expected": 37841,
+      "captured": 37841,
+      "track_packets": [
+        37841,
+        37841
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 37841,
+      "host_aggregated": 37841,
+      "host_misses": 0,
+      "service_aggregated": 37841,
+      "service_misses": 0,
+      "missing_port_headers": 0,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 184,
+        "protocol": 6,
+        "anchor_second": 1619605844,
+        "packets": [
+          66,
+          403,
+          802,
+          37841,
+          37841
+        ],
+        "wire_bytes": [
+          3960,
+          24180,
+          48120,
+          2270460,
+          2270460
+        ],
+        "syn_600": 37841,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 1.0
+      },
+      "top_service_600": {
+        "scope_id": 600,
+        "protocol": 6,
+        "port": 25565,
+        "anchor_second": 1619605844,
+        "packets": [
+          66,
+          403,
+          802,
+          37841,
+          37841
+        ],
+        "wire_bytes": [
+          3960,
+          24180,
+          48120,
+          2270460,
+          2270460
+        ],
+        "syn_600": 37841,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0
+      },
+      "monitor_alarm_openings_experimental": 1,
+      "monitor_header_packets": 36029,
+      "elapsed_wall_s_uncontrolled": 0.047,
+      "pass": true
+    },
+    {
+      "capture": "amp.TCP.reflection.SYNACK.pcap",
+      "expected": 8000,
+      "captured": 8000,
+      "track_packets": [
+        8000,
+        8000
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 7996,
+      "host_aggregated": 7996,
+      "host_misses": 0,
+      "service_aggregated": 1277,
+      "service_misses": 6565,
+      "missing_port_headers": 154,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 184,
+        "protocol": 6,
+        "anchor_second": 1622865525,
+        "packets": [
+          7679,
+          7679,
+          7679,
+          7679,
+          7679
+        ],
+        "wire_bytes": [
+          441818,
+          441818,
+          441818,
+          441818,
+          441818
+        ],
+        "syn_600": 1,
+        "synack_600": 6651,
+        "rst_600": 1018,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 6810.8
+      },
+      "top_service_600": {
+        "scope_id": 738,
+        "protocol": 17,
+        "port": 1194,
+        "anchor_second": 1622865525,
+        "packets": [
+          73,
+          73,
+          73,
+          73,
+          73
+        ],
+        "wire_bytes": [
+          18258,
+          18258,
+          18258,
+          18258,
+          18258
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0
+      },
+      "monitor_alarm_openings_experimental": 1,
+      "monitor_header_packets": 5697,
+      "elapsed_wall_s_uncontrolled": 0.05,
+      "pass": true
+    },
+    {
+      "capture": "amp.UDP.DNSANY.pcap",
+      "expected": 12000,
+      "captured": 12000,
+      "track_packets": [
+        12000,
+        12000
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 11998,
+      "host_aggregated": 11998,
+      "host_misses": 0,
+      "service_aggregated": 4840,
+      "service_misses": 4146,
+      "missing_port_headers": 3012,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 112,
+        "protocol": 17,
+        "anchor_second": 1623536927,
+        "packets": [
+          768,
+          11830,
+          11830,
+          11830,
+          11830
+        ],
+        "wire_bytes": [
+          332963,
+          6237244,
+          6237244,
+          6237244,
+          6237244
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 4271,
+        "distinct_dst_ports_hll64_est_600": 2571.1
+      },
+      "top_service_600": {
+        "scope_id": 988,
+        "protocol": 17,
+        "port": 63731,
+        "anchor_second": 1623536926,
+        "packets": [
+          33,
+          33,
+          33,
+          33,
+          33
+        ],
+        "wire_bytes": [
+          28722,
+          28722,
+          28722,
+          28722,
+          28722
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 19
+      },
+      "monitor_alarm_openings_experimental": 2,
+      "monitor_header_packets": 9820,
+      "elapsed_wall_s_uncontrolled": 0.06,
+      "pass": true
+    },
+    {
+      "capture": "amp.UDP.memcached.ntp.cldap.pcap",
+      "expected": 29462,
+      "captured": 29462,
+      "track_packets": [
+        29462,
+        29462
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 29462,
+      "host_aggregated": 29462,
+      "host_misses": 0,
+      "service_aggregated": 25136,
+      "service_misses": 0,
+      "missing_port_headers": 4326,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 112,
+        "protocol": 17,
+        "anchor_second": 1620935615,
+        "packets": [
+          29310,
+          29310,
+          29310,
+          29310,
+          29310
+        ],
+        "wire_bytes": [
+          28835326,
+          28835326,
+          28835326,
+          28835326,
+          28835326
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 7117,
+        "distinct_dst_ports_hll64_est_600": 1.0
+      },
+      "top_service_600": {
+        "scope_id": 448,
+        "protocol": 17,
+        "port": 23156,
+        "anchor_second": 1620935615,
+        "packets": [
+          25136,
+          25136,
+          25136,
+          25136,
+          25136
+        ],
+        "wire_bytes": [
+          24957244,
+          24957244,
+          24957244,
+          24957244,
+          24957244
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 2943
+      },
+      "monitor_alarm_openings_experimental": 4,
+      "monitor_header_packets": 24292,
+      "elapsed_wall_s_uncontrolled": 0.044,
+      "pass": true
+    },
+    {
+      "capture": "amp.UDP.snmp.src161.pcapng",
+      "expected": 4373,
+      "captured": 4373,
+      "track_packets": [
+        4373,
+        4373
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 4373,
+      "host_aggregated": 4373,
+      "host_misses": 0,
+      "service_aggregated": 4079,
+      "service_misses": 0,
+      "missing_port_headers": 294,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 112,
+        "protocol": 17,
+        "anchor_second": 1621090240,
+        "packets": [
+          4079,
+          4079,
+          4079,
+          4079,
+          4079
+        ],
+        "wire_bytes": [
+          1027378,
+          1027378,
+          1027378,
+          1027378,
+          1027378
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 3.1
+      },
+      "top_service_600": {
+        "scope_id": 256,
+        "protocol": 17,
+        "port": 54609,
+        "anchor_second": 1621090240,
+        "packets": [
+          1397,
+          1397,
+          1397,
+          1397,
+          1397
+        ],
+        "wire_bytes": [
+          341628,
+          341628,
+          341628,
+          341628,
+          341628
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0
+      },
+      "monitor_alarm_openings_experimental": 1,
+      "monitor_header_packets": 3079,
+      "elapsed_wall_s_uncontrolled": 0.016,
+      "pass": true
+    },
+    {
+      "capture": "pkt.ICMP.largeempty.pcap",
+      "expected": 10000,
+      "captured": 10000,
+      "track_packets": [
+        10000,
+        10000
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 9999,
+      "host_aggregated": 9999,
+      "host_misses": 0,
+      "service_aggregated": 110,
+      "service_misses": 0,
+      "missing_port_headers": 9889,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 496,
+        "protocol": 1,
+        "anchor_second": 1622700995,
+        "packets": [
+          2067,
+          9889,
+          9889,
+          9889,
+          9889
+        ],
+        "wire_bytes": [
+          1579868,
+          7652524,
+          7652524,
+          7652524,
+          7652524
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 0.0
+      },
+      "top_service_600": {
+        "scope_id": 736,
+        "protocol": 17,
+        "port": 1194,
+        "anchor_second": 1622700995,
+        "packets": [
+          4,
+          28,
+          28,
+          28,
+          28
+        ],
+        "wire_bytes": [
+          2487,
+          15693,
+          15693,
+          15693,
+          15693
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0
+      },
+      "monitor_alarm_openings_experimental": 1,
+      "monitor_header_packets": 8889,
+      "elapsed_wall_s_uncontrolled": 0.03,
+      "pass": true
+    },
+    {
+      "capture": "pkt.UDP.fragmented.pcap",
+      "expected": 19774,
+      "captured": 19774,
+      "track_packets": [
+        19774,
+        19774
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 19774,
+      "host_aggregated": 19774,
+      "host_misses": 0,
+      "service_aggregated": 19774,
+      "service_misses": 0,
+      "missing_port_headers": 0,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 112,
+        "protocol": 17,
+        "anchor_second": 1647534904,
+        "packets": [
+          19774,
+          19774,
+          19774,
+          19774,
+          19774
+        ],
+        "wire_bytes": [
+          28606484,
+          28606484,
+          28606484,
+          28606484,
+          28606484
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 19774,
+        "distinct_dst_ports_hll64_est_600": 36.8
+      },
+      "top_service_600": {
+        "scope_id": 448,
+        "protocol": 17,
+        "port": 30153,
+        "anchor_second": 1647534904,
+        "packets": [
+          5441,
+          5441,
+          5441,
+          5441,
+          5441
+        ],
+        "wire_bytes": [
+          8107090,
+          8107090,
+          8107090,
+          8107090,
+          8107090
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 5441
+      },
+      "monitor_alarm_openings_experimental": 5,
+      "monitor_header_packets": 6205,
+      "elapsed_wall_s_uncontrolled": 0.06,
+      "pass": true
+    },
+    {
+      "capture": "ddostrace.20070804_134936.pcap.gz",
+      "expected": 166448,
+      "captured": 166448,
+      "track_packets": [
+        166448,
+        166448
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 166448,
+      "host_aggregated": 166448,
+      "host_misses": 0,
+      "service_aggregated": 49275,
+      "service_misses": 21455,
+      "missing_port_headers": 95718,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 264,
+        "protocol": 1,
+        "anchor_second": 1186260876,
+        "packets": [
+          183,
+          1646,
+          3427,
+          19915,
+          93006
+        ],
+        "wire_bytes": [
+          10980,
+          98760,
+          205620,
+          1194900,
+          5580360
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 0.0
+      },
+      "top_service_600": {
+        "scope_id": 35,
+        "protocol": 6,
+        "port": 80,
+        "anchor_second": 1186260794,
+        "packets": [
+          1,
+          1,
+          2,
+          2466,
+          12580
+        ],
+        "wire_bytes": [
+          52,
+          52,
+          104,
+          377588,
+          1934504
+        ],
+        "syn_600": 2012,
+        "synack_600": 0,
+        "rst_600": 540,
+        "fragments_600": 0
+      },
+      "monitor_alarm_openings_experimental": 0,
+      "monitor_header_packets": 0,
+      "elapsed_wall_s_uncontrolled": 0.241,
+      "pass": true
+    },
+    {
+      "capture": "ddostrace.20070804_135436.pcap.gz",
+      "expected": 108674,
+      "captured": 108674,
+      "track_packets": [
+        108674,
+        108674
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 108674,
+      "host_aggregated": 108674,
+      "host_misses": 0,
+      "service_aggregated": 3948,
+      "service_misses": 0,
+      "missing_port_headers": 104726,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 264,
+        "protocol": 1,
+        "anchor_second": 1186261176,
+        "packets": [
+          169,
+          1628,
+          3231,
+          20695,
+          102029
+        ],
+        "wire_bytes": [
+          10140,
+          97680,
+          193860,
+          1241700,
+          6121740
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 0.0
+      },
+      "top_service_600": {
+        "scope_id": 600,
+        "protocol": 6,
+        "port": 35451,
+        "anchor_second": 1186261176,
+        "packets": [
+          8,
+          8,
+          72,
+          416,
+          2018
+        ],
+        "wire_bytes": [
+          384,
+          384,
+          3456,
+          19968,
+          96864
+        ],
+        "syn_600": 2018,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0
+      },
+      "monitor_alarm_openings_experimental": 0,
+      "monitor_header_packets": 0,
+      "elapsed_wall_s_uncontrolled": 0.134,
+      "pass": true
+    },
+    {
+      "capture": "ddostrace.20070804_135936.pcap.gz",
+      "expected": 133951,
+      "captured": 133951,
+      "track_packets": [
+        133951,
+        133951
+      ],
+      "drops": 0,
+      "capture_errors": 0,
+      "valid_l3_records": 133951,
+      "host_aggregated": 133951,
+      "host_misses": 0,
+      "service_aggregated": 24561,
+      "service_misses": 3891,
+      "missing_port_headers": 105499,
+      "host_recycled": 0,
+      "service_recycled": 0,
+      "bucket_late": 0,
+      "bucket_contention": 0,
+      "registration_contention": 0,
+      "top_host_600": {
+        "scope_id": 264,
+        "protocol": 1,
+        "anchor_second": 1186261476,
+        "packets": [
+          173,
+          1387,
+          2969,
+          20998,
+          102799
+        ],
+        "wire_bytes": [
+          10380,
+          83220,
+          178140,
+          1259880,
+          6167940
+        ],
+        "syn_600": 0,
+        "synack_600": 0,
+        "rst_600": 0,
+        "fragments_600": 0,
+        "distinct_dst_ports_hll64_est_600": 0.0
+      },
+      "top_service_600": {
+        "scope_id": 368,
+        "protocol": 6,
+        "port": 80,
+        "anchor_second": 1186261284,
+        "packets": [
+          2,
+          170,
+          331,
+          2836,
+          3267
+        ],
+        "wire_bytes": [
+          128,
+          22596,
+          47693,
+          373121,
+          414779
+        ],
+        "syn_600": 347,
+        "synack_600": 0,
+        "rst_600": 19,
+        "fragments_600": 0
+      },
+      "monitor_alarm_openings_experimental": 0,
+      "monitor_header_packets": 0,
+      "elapsed_wall_s_uncontrolled": 0.152,
+      "pass": true
+    }
+  ]
+}
