@@ -1,0 +1,30 @@
+{
+  "version": "V11.7",
+  "run_type": "offline_reference_not_production",
+  "pcap_files": 15,
+  "packet_records": 615437,
+  "normal_packets": 521426,
+  "header_only_packets": 94011,
+  "source_bytes_skipped": 33457234,
+  "experimental_alarm_openings": 15,
+  "observed_recoveries": 1,
+  "scope_capacity_exhaustions": 0,
+  "scope_registration_races": 0,
+  "pool_drops": 0,
+  "tests_normal_passed": 21,
+  "tests_ubsan_passed": 21,
+  "evidence_status": "rate-trigger experimental only; no attack recall, precision or FPR established",
+  "watermark_real_corpus_diagnostic_ms": [
+    0,
+    5
+  ],
+  "validation_subset_watermarks_ms": [
+    10000,
+    15000
+  ],
+  "raw_pcap_files_published": false,
+  "live_capture_qualified": false,
+  "global_timestamp_ordering": false,
+  "per_shard_ordering": true,
+  "schema9_training": "HOLD"
+}

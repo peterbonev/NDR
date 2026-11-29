@@ -1,0 +1,68 @@
+[
+  {
+    "file": "ddostrace.20070804_134936.pcap",
+    "exit": 0,
+    "captured": 166448,
+    "track10": 166448,
+    "track15": 166448,
+    "outoforder10": 0,
+    "outoforder15": 0,
+    "pool_drops": 0,
+    "alarm_openings": 0,
+    "capture_sort_analysis_overlap": [
+      {
+        "sort_started_before_last_ingest": true,
+        "analyze_started_before_last_ingest": true
+      },
+      {
+        "sort_started_before_last_ingest": true,
+        "analyze_started_before_last_ingest": true
+      }
+    ],
+    "wall_s": 0.313
+  },
+  {
+    "file": "pkt.TCP.synflood.spoofed.pcap",
+    "exit": 0,
+    "captured": 37841,
+    "track10": 37841,
+    "track15": 37841,
+    "outoforder10": 0,
+    "outoforder15": 0,
+    "pool_drops": 0,
+    "alarm_openings": 1,
+    "capture_sort_analysis_overlap": [
+      {
+        "sort_started_before_last_ingest": true,
+        "analyze_started_before_last_ingest": true
+      },
+      {
+        "sort_started_before_last_ingest": true,
+        "analyze_started_before_last_ingest": true
+      }
+    ],
+    "wall_s": 0.143
+  },
+  {
+    "file": "amp.UDP.memcached.ntp.cldap.pcap",
+    "exit": 0,
+    "captured": 29462,
+    "track10": 29462,
+    "track15": 29462,
+    "outoforder10": 0,
+    "outoforder15": 0,
+    "pool_drops": 0,
+    "alarm_openings": 4,
+    "capture_sort_analysis_overlap": [
+      {
+        "sort_started_before_last_ingest": false,
+        "analyze_started_before_last_ingest": false
+      },
+      {
+        "sort_started_before_last_ingest": false,
+        "analyze_started_before_last_ingest": false
+      }
+    ],
+    "wall_s": 0.065
+  }
+]
