@@ -1,0 +1,13 @@
+# Never publish raw third-party captures, malware samples, credentials, or runtime state.
+*.pcap
+*.pcapng
+*.pcap.gz
+*.pcapng.gz
+*.zip
+__pycache__/
+*.pyc
+.env
+.env.*
+*.key
+*.pem
+*.sqlite

@@ -1,0 +1,16 @@
+{
+  "episode_id": "REPLACE_WITH_CAPTURE_EPISODE_ID",
+  "capture_group_id": "REPLACE_WITH_INDEPENDENT_CAPTURE_SITE_DAY_CAMPAIGN",
+  "split": "train",
+  "pcap_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "protected_ips": ["198.51.100.10"],
+  "sensor_vantage": "REPLACE_WITH_DOCUMENTED_SENSOR_AND_VISIBILITY",
+  "license": "REPLACE_WITH_ACTUAL_PCAP_LICENSE",
+  "label_source": "REPLACE_WITH_EXPERT-LABEL_FILE_OR_REVIEW_LINK",
+  "label_method": "unverified_scenario",
+  "reviewer_id": "",
+  "label_document_sha256": "",
+  "intervals": [
+    {"start": 0, "end": 1, "label": "unknown", "vectors": []}
+  ]
+}

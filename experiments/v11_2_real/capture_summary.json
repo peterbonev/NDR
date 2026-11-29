@@ -1,0 +1,1782 @@
+[
+  {
+    "file": "CIC-DDoS-2019-Benign.pcap",
+    "sha256": "05a8551ff59ac8045f2d8ecc19f19104941b46a255b8a1df0076ecdcc512a3dd",
+    "file_bytes": 10000294,
+    "linktype": 1,
+    "duration_seconds": 1457.064543,
+    "first_capture_utc": 1541233098.610576,
+    "last_capture_utc": 1541234555.675119,
+    "packet_records": 27725,
+    "total_wire_bytes_in_records": 9556670,
+    "aggregate_packets_per_second": 19.028,
+    "aggregate_record_bits_per_second": 52470.812,
+    "unique_src_ips": 106,
+    "unique_dst_ips": 112,
+    "unique_directed_5tuples": 2417,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "tcp": 23916,
+      "udp": 3809
+    },
+    "quality": {
+      "packet_records": 27725,
+      "parsed_l3": 27725,
+      "total_record_wire_bytes": 9556670,
+      "total_record_captured_bytes": 9556670
+    },
+    "tcp_flags": {
+      "ack_no_syn": 21920,
+      "fin": 974,
+      "rst": 194,
+      "syn_noack": 850,
+      "syn_ack": 1114
+    },
+    "top_dst_ports": [
+      {
+        "port": 443,
+        "packets": 9062
+      },
+      {
+        "port": 80,
+        "packets": 1926
+      },
+      {
+        "port": 53,
+        "packets": 1822
+      },
+      {
+        "port": 54975,
+        "packets": 573
+      },
+      {
+        "port": 54872,
+        "packets": 463
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 443,
+        "packets": 10248
+      },
+      {
+        "port": 80,
+        "packets": 1976
+      },
+      {
+        "port": 53,
+        "packets": 1822
+      },
+      {
+        "port": 54975,
+        "packets": 408
+      },
+      {
+        "port": 465,
+        "packets": 336
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1541233098,
+        "observed_buckets": 580,
+        "peak_packets_per_window": 1293,
+        "peak_record_bytes_per_window": 684350,
+        "max_occupied_bucket_packets_per_second_equivalent": 1293.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1541233098,
+        "observed_buckets": 248,
+        "peak_packets_per_window": 1976,
+        "peak_record_bytes_per_window": 1058948,
+        "max_occupied_bucket_packets_per_second_equivalent": 395.2
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1541233098,
+        "observed_buckets": 141,
+        "peak_packets_per_window": 2873,
+        "peak_record_bytes_per_window": 1321776,
+        "max_occupied_bucket_packets_per_second_equivalent": 287.3
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1541233098,
+        "observed_buckets": 25,
+        "peak_packets_per_window": 4698,
+        "peak_record_bytes_per_window": 1910720,
+        "max_occupied_bucket_packets_per_second_equivalent": 78.3
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1541233098,
+        "observed_buckets": 3,
+        "peak_packets_per_window": 11023,
+        "peak_record_bytes_per_window": 3521784,
+        "max_occupied_bucket_packets_per_second_equivalent": 18.372
+      }
+    ],
+    "processing_wall_s": 0.235
+  },
+  {
+    "file": "CIC-DDoS-2019-SynFlood.pcap",
+    "sha256": "45394e0bb329ef1d5d082335f78f4e1487e2192359d592a72206fa0d35b49f94",
+    "file_bytes": 2000040,
+    "linktype": 1,
+    "duration_seconds": 0.68735,
+    "first_capture_utc": 1541241031.281919,
+    "last_capture_utc": 1541241031.969269,
+    "packet_records": 26316,
+    "total_wire_bytes_in_records": 1578960,
+    "aggregate_packets_per_second": 38286.17,
+    "aggregate_record_bits_per_second": 18377361.405,
+    "unique_src_ips": 2,
+    "unique_dst_ips": 2,
+    "unique_directed_5tuples": 13122,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "tcp": 26316
+    },
+    "quality": {
+      "packet_records": 26316,
+      "parsed_l3": 26316,
+      "total_record_wire_bytes": 1578960,
+      "total_record_captured_bytes": 1578960
+    },
+    "tcp_flags": {
+      "syn_noack": 18778,
+      "ack_no_syn": 7538,
+      "rst": 7538
+    },
+    "top_dst_ports": [
+      {
+        "port": 8431,
+        "packets": 10
+      },
+      {
+        "port": 55816,
+        "packets": 10
+      },
+      {
+        "port": 31547,
+        "packets": 10
+      },
+      {
+        "port": 13893,
+        "packets": 10
+      },
+      {
+        "port": 57959,
+        "packets": 8
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 21599,
+        "packets": 10
+      },
+      {
+        "port": 22307,
+        "packets": 8
+      },
+      {
+        "port": 18493,
+        "packets": 8
+      },
+      {
+        "port": 18572,
+        "packets": 8
+      },
+      {
+        "port": 21541,
+        "packets": 8
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1541241031,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 26316,
+        "peak_record_bytes_per_window": 1578960,
+        "max_occupied_bucket_packets_per_second_equivalent": 26316.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1541241031,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 26316,
+        "peak_record_bytes_per_window": 1578960,
+        "max_occupied_bucket_packets_per_second_equivalent": 5263.2
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1541241031,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 26316,
+        "peak_record_bytes_per_window": 1578960,
+        "max_occupied_bucket_packets_per_second_equivalent": 2631.6
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1541241031,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 26316,
+        "peak_record_bytes_per_window": 1578960,
+        "max_occupied_bucket_packets_per_second_equivalent": 438.6
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1541241031,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 26316,
+        "peak_record_bytes_per_window": 1578960,
+        "max_occupied_bucket_packets_per_second_equivalent": 43.86
+      }
+    ],
+    "processing_wall_s": 0.205
+  },
+  {
+    "file": "CIC-DDoS-2019-DNS.pcap",
+    "sha256": "692d159fdc03d0b6491a1b31d349cd4868959dca5bcb7be4c061da645defe5b5",
+    "file_bytes": 7557062,
+    "linktype": 1,
+    "duration_seconds": 0.403125,
+    "first_capture_utc": 1543658802.870422,
+    "last_capture_utc": 1543658803.273547,
+    "packet_records": 5268,
+    "total_wire_bytes_in_records": 7472750,
+    "aggregate_packets_per_second": 13067.905,
+    "aggregate_record_bits_per_second": 148296416.567,
+    "unique_src_ips": 1,
+    "unique_dst_ips": 1,
+    "unique_directed_5tuples": 2635,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "udp": 5268
+    },
+    "quality": {
+      "packet_records": 5268,
+      "parsed_l3": 5268,
+      "ipv4_more_fragments_flag_set": 4814,
+      "ipv4_first_fragment_more_flag_set": 4814,
+      "total_record_wire_bytes": 7472750,
+      "total_record_captured_bytes": 7472750
+    },
+    "tcp_flags": {},
+    "top_dst_ports": [
+      {
+        "port": 65381,
+        "packets": 4
+      },
+      {
+        "port": 41495,
+        "packets": 4
+      },
+      {
+        "port": 25160,
+        "packets": 4
+      },
+      {
+        "port": 35786,
+        "packets": 4
+      },
+      {
+        "port": 43299,
+        "packets": 4
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 564,
+        "packets": 58
+      },
+      {
+        "port": 518,
+        "packets": 14
+      },
+      {
+        "port": 530,
+        "packets": 14
+      },
+      {
+        "port": 544,
+        "packets": 14
+      },
+      {
+        "port": 549,
+        "packets": 14
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1543658802,
+        "observed_buckets": 2,
+        "peak_packets_per_window": 3671,
+        "peak_record_bytes_per_window": 5166440,
+        "max_occupied_bucket_packets_per_second_equivalent": 3671.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1543658802,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 5268,
+        "peak_record_bytes_per_window": 7472750,
+        "max_occupied_bucket_packets_per_second_equivalent": 1053.6
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1543658802,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 5268,
+        "peak_record_bytes_per_window": 7472750,
+        "max_occupied_bucket_packets_per_second_equivalent": 526.8
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1543658802,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 5268,
+        "peak_record_bytes_per_window": 7472750,
+        "max_occupied_bucket_packets_per_second_equivalent": 87.8
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1543658802,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 5268,
+        "peak_record_bytes_per_window": 7472750,
+        "max_occupied_bucket_packets_per_second_equivalent": 8.78
+      }
+    ],
+    "processing_wall_s": 0.046
+  },
+  {
+    "file": "CIC-DDoS-2019-UDPLag.pcap",
+    "sha256": "cbece8ec8604e89c653828eb0007e5ee6b8dceab1f19d77d7f0850835e824fdf",
+    "file_bytes": 9576957,
+    "linktype": 1,
+    "duration_seconds": 2425902.972537,
+    "first_capture_utc": 1541239983.684601,
+    "last_capture_utc": 1543665886.657138,
+    "packet_records": 22501,
+    "total_wire_bytes_in_records": 9216917,
+    "aggregate_packets_per_second": 0.009,
+    "aggregate_record_bits_per_second": 30.395,
+    "unique_src_ips": 1,
+    "unique_dst_ips": 2,
+    "unique_directed_5tuples": 7351,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "udp": 22501
+    },
+    "quality": {
+      "packet_records": 22501,
+      "parsed_l3": 22501,
+      "total_record_wire_bytes": 9216917,
+      "total_record_captured_bytes": 9216917
+    },
+    "tcp_flags": {},
+    "top_dst_ports": [
+      {
+        "port": 60069,
+        "packets": 26
+      },
+      {
+        "port": 2106,
+        "packets": 26
+      },
+      {
+        "port": 60860,
+        "packets": 26
+      },
+      {
+        "port": 65248,
+        "packets": 24
+      },
+      {
+        "port": 36506,
+        "packets": 24
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 61850,
+        "packets": 324
+      },
+      {
+        "port": 45467,
+        "packets": 32
+      },
+      {
+        "port": 55010,
+        "packets": 32
+      },
+      {
+        "port": 58542,
+        "packets": 20
+      },
+      {
+        "port": 42069,
+        "packets": 18
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1541239983,
+        "observed_buckets": 412,
+        "peak_packets_per_window": 18245,
+        "peak_record_bytes_per_window": 7385267,
+        "max_occupied_bucket_packets_per_second_equivalent": 18245.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1541239983,
+        "observed_buckets": 155,
+        "peak_packets_per_window": 20103,
+        "peak_record_bytes_per_window": 8138085,
+        "max_occupied_bucket_packets_per_second_equivalent": 4020.6
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1541239983,
+        "observed_buckets": 86,
+        "peak_packets_per_window": 20103,
+        "peak_record_bytes_per_window": 8138085,
+        "max_occupied_bucket_packets_per_second_equivalent": 2010.3
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1541239983,
+        "observed_buckets": 16,
+        "peak_packets_per_window": 20103,
+        "peak_record_bytes_per_window": 8138085,
+        "max_occupied_bucket_packets_per_second_equivalent": 335.05
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1541239983,
+        "observed_buckets": 3,
+        "peak_packets_per_window": 20103,
+        "peak_record_bytes_per_window": 8138085,
+        "max_occupied_bucket_packets_per_second_equivalent": 33.505
+      }
+    ],
+    "processing_wall_s": 0.22
+  },
+  {
+    "file": "CIC-DDoS-2019-WebDDoS.pcap",
+    "sha256": "a57eb8e792b72430902c606f6953780c4005053c1e4606085582a7049f8c4aa2",
+    "file_bytes": 830804,
+    "linktype": 1,
+    "duration_seconds": 1541.345762,
+    "first_capture_utc": 1543665889.318554,
+    "last_capture_utc": 1543667430.664316,
+    "packet_records": 3104,
+    "total_wire_bytes_in_records": 781116,
+    "aggregate_packets_per_second": 2.014,
+    "aggregate_record_bits_per_second": 4054.203,
+    "unique_src_ips": 2,
+    "unique_dst_ips": 2,
+    "unique_directed_5tuples": 292,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "tcp": 3104
+    },
+    "quality": {
+      "packet_records": 3104,
+      "parsed_l3": 3104,
+      "total_record_wire_bytes": 781116,
+      "total_record_captured_bytes": 781116
+    },
+    "tcp_flags": {
+      "syn_noack": 290,
+      "syn_ack": 298,
+      "ack_no_syn": 2516,
+      "fin": 580
+    },
+    "top_dst_ports": [
+      {
+        "port": 80,
+        "packets": 1770
+      },
+      {
+        "port": 35687,
+        "packets": 24
+      },
+      {
+        "port": 35671,
+        "packets": 12
+      },
+      {
+        "port": 55020,
+        "packets": 12
+      },
+      {
+        "port": 50437,
+        "packets": 12
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 80,
+        "packets": 1334
+      },
+      {
+        "port": 35687,
+        "packets": 44
+      },
+      {
+        "port": 53410,
+        "packets": 16
+      },
+      {
+        "port": 37210,
+        "packets": 16
+      },
+      {
+        "port": 21365,
+        "packets": 16
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1543665889,
+        "observed_buckets": 259,
+        "peak_packets_per_window": 40,
+        "peak_record_bytes_per_window": 14464,
+        "max_occupied_bucket_packets_per_second_equivalent": 40.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1543665889,
+        "observed_buckets": 153,
+        "peak_packets_per_window": 86,
+        "peak_record_bytes_per_window": 27068,
+        "max_occupied_bucket_packets_per_second_equivalent": 17.2
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1543665889,
+        "observed_buckets": 98,
+        "peak_packets_per_window": 112,
+        "peak_record_bytes_per_window": 34864,
+        "max_occupied_bucket_packets_per_second_equivalent": 11.2
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1543665889,
+        "observed_buckets": 25,
+        "peak_packets_per_window": 306,
+        "peak_record_bytes_per_window": 96176,
+        "max_occupied_bucket_packets_per_second_equivalent": 5.1
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1543665889,
+        "observed_buckets": 3,
+        "peak_packets_per_window": 1458,
+        "peak_record_bytes_per_window": 357968,
+        "max_occupied_bucket_packets_per_second_equivalent": 2.43
+      }
+    ],
+    "processing_wall_s": 0.029
+  },
+  {
+    "file": "pkt.TCP.synflood.spoofed.pcap",
+    "sha256": "3c5fc7467a0205fd083115926416064d6f256af7705131adeb909f94ef66e7fa",
+    "file_bytes": 2875940,
+    "linktype": 1,
+    "duration_seconds": 23.683853,
+    "first_capture_utc": 1619605821.09951,
+    "last_capture_utc": 1619605844.783363,
+    "packet_records": 37841,
+    "total_wire_bytes_in_records": 2270460,
+    "aggregate_packets_per_second": 1597.755,
+    "aggregate_record_bits_per_second": 766922.506,
+    "unique_src_ips": 37623,
+    "unique_dst_ips": 1,
+    "unique_directed_5tuples": 37669,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "tcp": 37841
+    },
+    "quality": {
+      "packet_records": 37841,
+      "parsed_l3": 37841,
+      "total_record_wire_bytes": 2270460,
+      "total_record_captured_bytes": 2270460
+    },
+    "tcp_flags": {
+      "syn_noack": 37841
+    },
+    "top_dst_ports": [
+      {
+        "port": 25565,
+        "packets": 37841
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 33565,
+        "packets": 6
+      },
+      {
+        "port": 16296,
+        "packets": 6
+      },
+      {
+        "port": 25966,
+        "packets": 5
+      },
+      {
+        "port": 25953,
+        "packets": 5
+      },
+      {
+        "port": 63038,
+        "packets": 5
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1619605821,
+        "observed_buckets": 14,
+        "peak_packets_per_window": 22322,
+        "peak_record_bytes_per_window": 1339320,
+        "max_occupied_bucket_packets_per_second_equivalent": 22322.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1619605821,
+        "observed_buckets": 4,
+        "peak_packets_per_window": 37039,
+        "peak_record_bytes_per_window": 2222340,
+        "max_occupied_bucket_packets_per_second_equivalent": 7407.8
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1619605821,
+        "observed_buckets": 3,
+        "peak_packets_per_window": 37039,
+        "peak_record_bytes_per_window": 2222340,
+        "max_occupied_bucket_packets_per_second_equivalent": 3703.9
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1619605821,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 37841,
+        "peak_record_bytes_per_window": 2270460,
+        "max_occupied_bucket_packets_per_second_equivalent": 630.683
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1619605821,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 37841,
+        "peak_record_bytes_per_window": 2270460,
+        "max_occupied_bucket_packets_per_second_equivalent": 63.068
+      }
+    ],
+    "processing_wall_s": 0.316
+  },
+  {
+    "file": "amp.TCP.reflection.SYNACK.pcap",
+    "sha256": "9339d7bc9d78e04a189b027890355d0b3c2687a720c32606acfa31d5325cd87e",
+    "file_bytes": 643499,
+    "linktype": 1,
+    "duration_seconds": 0.146809,
+    "first_capture_utc": 1622865525.551136,
+    "last_capture_utc": 1622865525.697945,
+    "packet_records": 8000,
+    "total_wire_bytes_in_records": 515235,
+    "aggregate_packets_per_second": 54492.534,
+    "aggregate_record_bits_per_second": 28076460.989,
+    "unique_src_ips": 7055,
+    "unique_dst_ips": 1,
+    "unique_directed_5tuples": 7834,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "tcp": 7679,
+      "udp": 163,
+      "icmp": 153,
+      "ipfrag": 1
+    },
+    "quality": {
+      "packet_records": 8000,
+      "parsed_l3": 7996,
+      "total_record_wire_bytes": 515235,
+      "total_record_captured_bytes": 515235,
+      "skipped_non_ip": 4,
+      "ipv4_more_fragments_flag_set": 1,
+      "ipv4_first_fragment_more_flag_set": 1,
+      "nonfirst_fragments": 1
+    },
+    "tcp_flags": {
+      "syn_ack": 6651,
+      "ack_no_syn": 214,
+      "rst": 1018,
+      "syn_noack": 1
+    },
+    "top_dst_ports": [
+      {
+        "port": 1194,
+        "packets": 73
+      },
+      {
+        "port": 50013,
+        "packets": 71
+      },
+      {
+        "port": 51767,
+        "packets": 9
+      },
+      {
+        "port": 5060,
+        "packets": 7
+      },
+      {
+        "port": 22,
+        "packets": 6
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 80,
+        "packets": 6697
+      },
+      {
+        "port": 443,
+        "packets": 972
+      },
+      {
+        "port": 61581,
+        "packets": 73
+      },
+      {
+        "port": 53057,
+        "packets": 71
+      },
+      {
+        "port": 161,
+        "packets": 14
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1622865525,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 7996,
+        "peak_record_bytes_per_window": 515235,
+        "max_occupied_bucket_packets_per_second_equivalent": 7996.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1622865525,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 7996,
+        "peak_record_bytes_per_window": 515235,
+        "max_occupied_bucket_packets_per_second_equivalent": 1599.2
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1622865525,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 7996,
+        "peak_record_bytes_per_window": 515235,
+        "max_occupied_bucket_packets_per_second_equivalent": 799.6
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1622865525,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 7996,
+        "peak_record_bytes_per_window": 515235,
+        "max_occupied_bucket_packets_per_second_equivalent": 133.267
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1622865525,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 7996,
+        "peak_record_bytes_per_window": 515235,
+        "max_occupied_bucket_packets_per_second_equivalent": 13.327
+      }
+    ],
+    "processing_wall_s": 0.062
+  },
+  {
+    "file": "amp.UDP.DNSANY.pcap",
+    "sha256": "7278d2805bf987d2c7e2ca5dc4663fe363f5c930c0b130817d7c74eceb8e37ab",
+    "file_bytes": 6449745,
+    "linktype": 1,
+    "duration_seconds": 0.574373,
+    "first_capture_utc": 1623536926.466182,
+    "last_capture_utc": 1623536927.040555,
+    "packet_records": 12000,
+    "total_wire_bytes_in_records": 6257542,
+    "aggregate_packets_per_second": 20892.347,
+    "aggregate_record_bits_per_second": 87156491.349,
+    "unique_src_ips": 79,
+    "unique_dst_ips": 1,
+    "unique_directed_5tuples": 2637,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "udp": 8983,
+      "icmp": 165,
+      "ipfrag": 2847,
+      "tcp": 3
+    },
+    "quality": {
+      "packet_records": 12000,
+      "parsed_l3": 11998,
+      "total_record_wire_bytes": 6257542,
+      "total_record_captured_bytes": 6257542,
+      "ipv4_more_fragments_flag_set": 2847,
+      "ipv4_first_fragment_more_flag_set": 1424,
+      "nonfirst_fragments": 2847,
+      "skipped_non_ip": 2
+    },
+    "tcp_flags": {
+      "ack_no_syn": 3
+    },
+    "top_dst_ports": [
+      {
+        "port": 63731,
+        "packets": 33
+      },
+      {
+        "port": 64410,
+        "packets": 28
+      },
+      {
+        "port": 12790,
+        "packets": 28
+      },
+      {
+        "port": 23973,
+        "packets": 28
+      },
+      {
+        "port": 22353,
+        "packets": 28
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 53,
+        "packets": 8973
+      },
+      {
+        "port": 161,
+        "packets": 10
+      },
+      {
+        "port": 9084,
+        "packets": 2
+      },
+      {
+        "port": 22,
+        "packets": 1
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1623536926,
+        "observed_buckets": 2,
+        "peak_packets_per_window": 11209,
+        "peak_record_bytes_per_window": 5922892,
+        "max_occupied_bucket_packets_per_second_equivalent": 11209.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1623536926,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 11998,
+        "peak_record_bytes_per_window": 6257542,
+        "max_occupied_bucket_packets_per_second_equivalent": 2399.6
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1623536926,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 11998,
+        "peak_record_bytes_per_window": 6257542,
+        "max_occupied_bucket_packets_per_second_equivalent": 1199.8
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1623536926,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 11998,
+        "peak_record_bytes_per_window": 6257542,
+        "max_occupied_bucket_packets_per_second_equivalent": 199.967
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1623536926,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 11998,
+        "peak_record_bytes_per_window": 6257542,
+        "max_occupied_bucket_packets_per_second_equivalent": 19.997
+      }
+    ],
+    "processing_wall_s": 0.083
+  },
+  {
+    "file": "amp.UDP.memcached.ntp.cldap.pcap",
+    "sha256": "a7e89cad6fcaa08d5f5cdc8a35ca916b39909c9e4558ee557ab9d12598548a6d",
+    "file_bytes": 29371615,
+    "linktype": 1,
+    "duration_seconds": 0.284701,
+    "first_capture_utc": 1620935615.190643,
+    "last_capture_utc": 1620935615.475344,
+    "packet_records": 29462,
+    "total_wire_bytes_in_records": 28900199,
+    "aggregate_packets_per_second": 103484.053,
+    "aggregate_record_bits_per_second": 812086003.048,
+    "unique_src_ips": 1992,
+    "unique_dst_ips": 1,
+    "unique_directed_5tuples": 2940,
+    "file_order_timestamp_regression_packets": 30,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 5e-06,
+    "protocol_packet_counts": {
+      "udp": 25136,
+      "ipfrag": 4174,
+      "icmp": 152
+    },
+    "quality": {
+      "packet_records": 29462,
+      "parsed_l3": 29462,
+      "ipv4_more_fragments_flag_set": 4178,
+      "ipv4_first_fragment_more_flag_set": 2943,
+      "total_record_wire_bytes": 28900199,
+      "total_record_captured_bytes": 28900199,
+      "nonfirst_fragments": 4174
+    },
+    "tcp_flags": {},
+    "top_dst_ports": [
+      {
+        "port": 23156,
+        "packets": 25136
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 11211,
+        "packets": 10665
+      },
+      {
+        "port": 123,
+        "packets": 9998
+      },
+      {
+        "port": 53,
+        "packets": 3455
+      },
+      {
+        "port": 389,
+        "packets": 913
+      },
+      {
+        "port": 3283,
+        "packets": 103
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1620935615,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 29462,
+        "peak_record_bytes_per_window": 28900199,
+        "max_occupied_bucket_packets_per_second_equivalent": 29462.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1620935615,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 29462,
+        "peak_record_bytes_per_window": 28900199,
+        "max_occupied_bucket_packets_per_second_equivalent": 5892.4
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1620935615,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 29462,
+        "peak_record_bytes_per_window": 28900199,
+        "max_occupied_bucket_packets_per_second_equivalent": 2946.2
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1620935615,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 29462,
+        "peak_record_bytes_per_window": 28900199,
+        "max_occupied_bucket_packets_per_second_equivalent": 491.033
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1620935615,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 29462,
+        "peak_record_bytes_per_window": 28900199,
+        "max_occupied_bucket_packets_per_second_equivalent": 49.103
+      }
+    ],
+    "processing_wall_s": 0.236
+  },
+  {
+    "file": "amp.UDP.snmp.src161.pcapng",
+    "sha256": "752df931f30ee5528a6670c4257c6cfce6df49c0de836e8bd4091ebf743e926c",
+    "file_bytes": 1125839,
+    "linktype": 1,
+    "duration_seconds": 0.023497,
+    "first_capture_utc": 1621090240.035681,
+    "last_capture_utc": 1621090240.059178,
+    "packet_records": 4373,
+    "total_wire_bytes_in_records": 1055847,
+    "aggregate_packets_per_second": 186108.036,
+    "aggregate_record_bits_per_second": 359481567.099,
+    "unique_src_ips": 4276,
+    "unique_dst_ips": 1,
+    "unique_directed_5tuples": 4293,
+    "file_order_timestamp_regression_packets": 53,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 4e-06,
+    "protocol_packet_counts": {
+      "udp": 4079,
+      "icmp": 294
+    },
+    "quality": {
+      "packet_records": 4373,
+      "parsed_l3": 4373,
+      "total_record_wire_bytes": 1055847,
+      "total_record_captured_bytes": 1055847
+    },
+    "tcp_flags": {},
+    "top_dst_ports": [
+      {
+        "port": 54609,
+        "packets": 1397
+      },
+      {
+        "port": 12294,
+        "packets": 1383
+      },
+      {
+        "port": 3299,
+        "packets": 1299
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 161,
+        "packets": 4079
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1621090240,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 4373,
+        "peak_record_bytes_per_window": 1055847,
+        "max_occupied_bucket_packets_per_second_equivalent": 4373.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1621090240,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 4373,
+        "peak_record_bytes_per_window": 1055847,
+        "max_occupied_bucket_packets_per_second_equivalent": 874.6
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1621090240,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 4373,
+        "peak_record_bytes_per_window": 1055847,
+        "max_occupied_bucket_packets_per_second_equivalent": 437.3
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1621090240,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 4373,
+        "peak_record_bytes_per_window": 1055847,
+        "max_occupied_bucket_packets_per_second_equivalent": 72.883
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1621090240,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 4373,
+        "peak_record_bytes_per_window": 1055847,
+        "max_occupied_bucket_packets_per_second_equivalent": 7.288
+      }
+    ],
+    "processing_wall_s": 0.036
+  },
+  {
+    "file": "pkt.ICMP.largeempty.pcap",
+    "sha256": "70b2686821b5e81028c384a5243dc37b0abe26c3712e62a38dbf073738d82b3f",
+    "file_bytes": 7851899,
+    "linktype": 1,
+    "duration_seconds": 0.390981,
+    "first_capture_utc": 1622700994.637195,
+    "last_capture_utc": 1622700995.028176,
+    "packet_records": 10000,
+    "total_wire_bytes_in_records": 7691815,
+    "aggregate_packets_per_second": 25576.693,
+    "aggregate_record_bits_per_second": 157384953.393,
+    "unique_src_ips": 9891,
+    "unique_dst_ips": 1,
+    "unique_directed_5tuples": 9894,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "icmp": 9889,
+      "udp": 104,
+      "tcp": 6
+    },
+    "quality": {
+      "packet_records": 10000,
+      "parsed_l3": 9999,
+      "total_record_wire_bytes": 7691815,
+      "total_record_captured_bytes": 7691815,
+      "skipped_non_ip": 1
+    },
+    "tcp_flags": {
+      "syn_noack": 1,
+      "ack_no_syn": 5
+    },
+    "top_dst_ports": [
+      {
+        "port": 1194,
+        "packets": 28
+      },
+      {
+        "port": 50004,
+        "packets": 27
+      },
+      {
+        "port": 50980,
+        "packets": 25
+      },
+      {
+        "port": 49178,
+        "packets": 17
+      },
+      {
+        "port": 49179,
+        "packets": 7
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 50980,
+        "packets": 28
+      },
+      {
+        "port": 49178,
+        "packets": 27
+      },
+      {
+        "port": 1194,
+        "packets": 25
+      },
+      {
+        "port": 50004,
+        "packets": 17
+      },
+      {
+        "port": 50010,
+        "packets": 7
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1622700994,
+        "observed_buckets": 2,
+        "peak_packets_per_window": 7915,
+        "peak_record_bytes_per_window": 6106217,
+        "max_occupied_bucket_packets_per_second_equivalent": 7915.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1622700994,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 9999,
+        "peak_record_bytes_per_window": 7691815,
+        "max_occupied_bucket_packets_per_second_equivalent": 1999.8
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1622700994,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 9999,
+        "peak_record_bytes_per_window": 7691815,
+        "max_occupied_bucket_packets_per_second_equivalent": 999.9
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1622700994,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 9999,
+        "peak_record_bytes_per_window": 7691815,
+        "max_occupied_bucket_packets_per_second_equivalent": 166.65
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1622700994,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 9999,
+        "peak_record_bytes_per_window": 7691815,
+        "max_occupied_bucket_packets_per_second_equivalent": 16.665
+      }
+    ],
+    "processing_wall_s": 0.116
+  },
+  {
+    "file": "pkt.UDP.fragmented.pcap",
+    "sha256": "8d24931b3117292516d4a861a431e27ad7f2aea7a2551991aebdd863bd309a14",
+    "file_bytes": 28922892,
+    "linktype": 1,
+    "duration_seconds": 0.388567,
+    "first_capture_utc": 1647534904.07819,
+    "last_capture_utc": 1647534904.466757,
+    "packet_records": 19774,
+    "total_wire_bytes_in_records": 28606484,
+    "aggregate_packets_per_second": 50889.554,
+    "aggregate_record_bits_per_second": 588963780.205,
+    "unique_src_ips": 41,
+    "unique_dst_ips": 1,
+    "unique_directed_5tuples": 41,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "udp": 19774
+    },
+    "quality": {
+      "packet_records": 19774,
+      "parsed_l3": 19774,
+      "ipv4_more_fragments_flag_set": 19774,
+      "ipv4_first_fragment_more_flag_set": 19774,
+      "total_record_wire_bytes": 28606484,
+      "total_record_captured_bytes": 28606484
+    },
+    "tcp_flags": {},
+    "top_dst_ports": [
+      {
+        "port": 30153,
+        "packets": 5441
+      },
+      {
+        "port": 48097,
+        "packets": 1774
+      },
+      {
+        "port": 15690,
+        "packets": 1722
+      },
+      {
+        "port": 33182,
+        "packets": 1253
+      },
+      {
+        "port": 22785,
+        "packets": 1015
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 12760,
+        "packets": 5441
+      },
+      {
+        "port": 37876,
+        "packets": 2841
+      },
+      {
+        "port": 52458,
+        "packets": 1774
+      },
+      {
+        "port": 47028,
+        "packets": 1722
+      },
+      {
+        "port": 3621,
+        "packets": 1253
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1647534904,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 19774,
+        "peak_record_bytes_per_window": 28606484,
+        "max_occupied_bucket_packets_per_second_equivalent": 19774.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1647534904,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 19774,
+        "peak_record_bytes_per_window": 28606484,
+        "max_occupied_bucket_packets_per_second_equivalent": 3954.8
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1647534904,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 19774,
+        "peak_record_bytes_per_window": 28606484,
+        "max_occupied_bucket_packets_per_second_equivalent": 1977.4
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1647534904,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 19774,
+        "peak_record_bytes_per_window": 28606484,
+        "max_occupied_bucket_packets_per_second_equivalent": 329.567
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1647534904,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 19774,
+        "peak_record_bytes_per_window": 28606484,
+        "max_occupied_bucket_packets_per_second_equivalent": 32.957
+      }
+    ],
+    "processing_wall_s": 0.166
+  },
+  {
+    "file": "ddostrace.20070804_134936.pcap.gz",
+    "sha256": "d05a4384cb36d9203fc915c311be152fbf60621246d806ad6196a88f99e53d4c",
+    "file_bytes": 2206997,
+    "linktype": 101,
+    "duration_seconds": 299.994828,
+    "first_capture_utc": 1186260576.487629,
+    "last_capture_utc": 1186260876.482457,
+    "packet_records": 166448,
+    "total_wire_bytes_in_records": 37072935,
+    "aggregate_packets_per_second": 554.836,
+    "aggregate_record_bits_per_second": 988628.644,
+    "unique_src_ips": 132,
+    "unique_dst_ips": 136,
+    "unique_directed_5tuples": 8079,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "icmp": 95718,
+      "tcp": 70727,
+      "udp": 3
+    },
+    "quality": {
+      "packet_records": 166448,
+      "caplen_less_than_origlen": 123257,
+      "parsed_l3": 166448,
+      "ip_payload_truncated": 122436,
+      "total_record_wire_bytes": 37072935,
+      "total_record_captured_bytes": 6355708
+    },
+    "tcp_flags": {
+      "syn_noack": 5834,
+      "syn_ack": 3530,
+      "ack_no_syn": 60989,
+      "fin": 6341,
+      "rst": 1060
+    },
+    "top_dst_ports": [
+      {
+        "port": 80,
+        "packets": 32530
+      },
+      {
+        "port": 35451,
+        "packets": 2125
+      },
+      {
+        "port": 443,
+        "packets": 1873
+      },
+      {
+        "port": 60172,
+        "packets": 235
+      },
+      {
+        "port": 34371,
+        "packets": 185
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 80,
+        "packets": 32476
+      },
+      {
+        "port": 443,
+        "packets": 1723
+      },
+      {
+        "port": 34371,
+        "packets": 146
+      },
+      {
+        "port": 35487,
+        "packets": 132
+      },
+      {
+        "port": 32815,
+        "packets": 130
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1186260576,
+        "observed_buckets": 301,
+        "peak_packets_per_window": 1864,
+        "peak_record_bytes_per_window": 1082202,
+        "max_occupied_bucket_packets_per_second_equivalent": 1864.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1186260576,
+        "observed_buckets": 61,
+        "peak_packets_per_window": 6723,
+        "peak_record_bytes_per_window": 3244756,
+        "max_occupied_bucket_packets_per_second_equivalent": 1344.6
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1186260576,
+        "observed_buckets": 31,
+        "peak_packets_per_window": 12897,
+        "peak_record_bytes_per_window": 5853939,
+        "max_occupied_bucket_packets_per_second_equivalent": 1289.7
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1186260576,
+        "observed_buckets": 6,
+        "peak_packets_per_window": 54165,
+        "peak_record_bytes_per_window": 18920306,
+        "max_occupied_bucket_packets_per_second_equivalent": 902.75
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1186260576,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 166448,
+        "peak_record_bytes_per_window": 37072935,
+        "max_occupied_bucket_packets_per_second_equivalent": 277.413
+      }
+    ],
+    "processing_wall_s": 1.172
+  },
+  {
+    "file": "ddostrace.20070804_135436.pcap.gz",
+    "sha256": "209fbcc6fdab8848eeb92fc68bc2414ae461aac493bb6b38ad7213bb2d852713",
+    "file_bytes": 618984,
+    "linktype": 101,
+    "duration_seconds": 299.998934,
+    "first_capture_utc": 1186260876.485817,
+    "last_capture_utc": 1186261176.484751,
+    "packet_records": 108674,
+    "total_wire_bytes_in_records": 7123624,
+    "aggregate_packets_per_second": 362.248,
+    "aggregate_record_bits_per_second": 189963.982,
+    "unique_src_ips": 30,
+    "unique_dst_ips": 31,
+    "unique_directed_5tuples": 1297,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "icmp": 104726,
+      "tcp": 3941,
+      "udp": 7
+    },
+    "quality": {
+      "packet_records": 108674,
+      "caplen_less_than_origlen": 105564,
+      "parsed_l3": 108674,
+      "ip_payload_truncated": 105391,
+      "total_record_wire_bytes": 7123624,
+      "total_record_captured_bytes": 3118532
+    },
+    "tcp_flags": {
+      "ack_no_syn": 1657,
+      "syn_noack": 2147,
+      "fin": 241,
+      "syn_ack": 129,
+      "rst": 53
+    },
+    "top_dst_ports": [
+      {
+        "port": 35451,
+        "packets": 2018
+      },
+      {
+        "port": 80,
+        "packets": 945
+      },
+      {
+        "port": 443,
+        "packets": 171
+      },
+      {
+        "port": 56405,
+        "packets": 24
+      },
+      {
+        "port": 35446,
+        "packets": 22
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 80,
+        "packets": 689
+      },
+      {
+        "port": 443,
+        "packets": 118
+      },
+      {
+        "port": 56405,
+        "packets": 27
+      },
+      {
+        "port": 35446,
+        "packets": 27
+      },
+      {
+        "port": 60483,
+        "packets": 19
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1186260876,
+        "observed_buckets": 301,
+        "peak_packets_per_window": 518,
+        "peak_record_bytes_per_window": 79060,
+        "max_occupied_bucket_packets_per_second_equivalent": 518.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1186260876,
+        "observed_buckets": 61,
+        "peak_packets_per_window": 2202,
+        "peak_record_bytes_per_window": 200275,
+        "max_occupied_bucket_packets_per_second_equivalent": 440.4
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1186260876,
+        "observed_buckets": 31,
+        "peak_packets_per_window": 4179,
+        "peak_record_bytes_per_window": 309985,
+        "max_occupied_bucket_packets_per_second_equivalent": 417.9
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1186260876,
+        "observed_buckets": 6,
+        "peak_packets_per_window": 22118,
+        "peak_record_bytes_per_window": 1463048,
+        "max_occupied_bucket_packets_per_second_equivalent": 368.633
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1186260876,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 108674,
+        "peak_record_bytes_per_window": 7123624,
+        "max_occupied_bucket_packets_per_second_equivalent": 181.123
+      }
+    ],
+    "processing_wall_s": 0.634
+  },
+  {
+    "file": "ddostrace.20070804_135936.pcap.gz",
+    "sha256": "1ae8d8ef724010dff01bf3e8a346d0d1e25824e6e6a4c5b46882081031581af3",
+    "file_bytes": 1224230,
+    "linktype": 101,
+    "duration_seconds": 299.994534,
+    "first_capture_utc": 1186261176.486599,
+    "last_capture_utc": 1186261476.481133,
+    "packet_records": 133951,
+    "total_wire_bytes_in_records": 19651946,
+    "aggregate_packets_per_second": 446.511,
+    "aggregate_record_bits_per_second": 524061.442,
+    "unique_src_ips": 88,
+    "unique_dst_ips": 94,
+    "unique_directed_5tuples": 3582,
+    "file_order_timestamp_regression_packets": 0,
+    "file_order_lag_over_10s": 0,
+    "file_order_lag_over_15s": 0,
+    "file_order_max_lag_s": 0.0,
+    "protocol_packet_counts": {
+      "icmp": 105499,
+      "tcp": 28447,
+      "udp": 5
+    },
+    "quality": {
+      "packet_records": 133951,
+      "caplen_less_than_origlen": 116196,
+      "parsed_l3": 133951,
+      "ip_payload_truncated": 116046,
+      "total_record_wire_bytes": 19651946,
+      "total_record_captured_bytes": 4437496
+    },
+    "tcp_flags": {
+      "syn_noack": 3488,
+      "ack_no_syn": 23623,
+      "rst": 204,
+      "syn_ack": 1287,
+      "fin": 2410
+    },
+    "top_dst_ports": [
+      {
+        "port": 80,
+        "packets": 13102
+      },
+      {
+        "port": 35451,
+        "packets": 2057
+      },
+      {
+        "port": 51023,
+        "packets": 123
+      },
+      {
+        "port": 39761,
+        "packets": 122
+      },
+      {
+        "port": 58732,
+        "packets": 116
+      }
+    ],
+    "top_src_ports": [
+      {
+        "port": 80,
+        "packets": 13118
+      },
+      {
+        "port": 60974,
+        "packets": 90
+      },
+      {
+        "port": 53631,
+        "packets": 84
+      },
+      {
+        "port": 60976,
+        "packets": 82
+      },
+      {
+        "port": 53632,
+        "packets": 79
+      }
+    ],
+    "windows": [
+      {
+        "window_s": 1,
+        "bucket_origin_utc_second": 1186261176,
+        "observed_buckets": 301,
+        "peak_packets_per_window": 1337,
+        "peak_record_bytes_per_window": 755800,
+        "max_occupied_bucket_packets_per_second_equivalent": 1337.0
+      },
+      {
+        "window_s": 5,
+        "bucket_origin_utc_second": 1186261176,
+        "observed_buckets": 61,
+        "peak_packets_per_window": 4710,
+        "peak_record_bytes_per_window": 1705925,
+        "max_occupied_bucket_packets_per_second_equivalent": 942.0
+      },
+      {
+        "window_s": 10,
+        "bucket_origin_utc_second": 1186261176,
+        "observed_buckets": 31,
+        "peak_packets_per_window": 9352,
+        "peak_record_bytes_per_window": 3247736,
+        "max_occupied_bucket_packets_per_second_equivalent": 935.2
+      },
+      {
+        "window_s": 60,
+        "bucket_origin_utc_second": 1186261176,
+        "observed_buckets": 6,
+        "peak_packets_per_window": 36764,
+        "peak_record_bytes_per_window": 8536295,
+        "max_occupied_bucket_packets_per_second_equivalent": 612.733
+      },
+      {
+        "window_s": 600,
+        "bucket_origin_utc_second": 1186261176,
+        "observed_buckets": 1,
+        "peak_packets_per_window": 133951,
+        "peak_record_bytes_per_window": 19651946,
+        "max_occupied_bucket_packets_per_second_equivalent": 223.252
+      }
+    ],
+    "processing_wall_s": 0.837
+  }
+]

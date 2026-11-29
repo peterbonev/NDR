@@ -1,0 +1,51 @@
+[
+  {
+    "file": "pkt.TCP.synflood.spoofed.pcap",
+    "expected_git_blob_sha1": "f72ce27f757626e03e3c90cdbad970e791cbdc78",
+    "observed_git_blob_sha1": "f72ce27f757626e03e3c90cdbad970e791cbdc78",
+    "exact_match": true,
+    "canonical_github_path": "https://github.com/StopDDoS/packet-captures/blob/main/pkt.TCP.synflood.spoofed.pcap"
+  },
+  {
+    "file": "amp.TCP.reflection.SYNACK.pcap",
+    "expected_git_blob_sha1": "ca8f8bafb0a5092b09082025e312e781298c0ad0",
+    "observed_git_blob_sha1": "ca8f8bafb0a5092b09082025e312e781298c0ad0",
+    "exact_match": true,
+    "canonical_github_path": "https://github.com/StopDDoS/packet-captures/blob/main/amp.TCP.reflection.SYNACK.pcap"
+  },
+  {
+    "file": "amp.UDP.DNSANY.pcap",
+    "expected_git_blob_sha1": "5ee8b4d6423144b2c865b7c3299da7ec15569f1f",
+    "observed_git_blob_sha1": "5ee8b4d6423144b2c865b7c3299da7ec15569f1f",
+    "exact_match": true,
+    "canonical_github_path": "https://github.com/StopDDoS/packet-captures/blob/main/amp.UDP.DNSANY.pcap"
+  },
+  {
+    "file": "amp.UDP.memcached.ntp.cldap.pcap",
+    "expected_git_blob_sha1": "fb2cc0f80f6cc645febd270e4408d4096b760367",
+    "observed_git_blob_sha1": "fb2cc0f80f6cc645febd270e4408d4096b760367",
+    "exact_match": true,
+    "canonical_github_path": "https://github.com/StopDDoS/packet-captures/blob/main/amp.UDP.memcached.ntp.cldap.pcap"
+  },
+  {
+    "file": "amp.UDP.snmp.src161.pcapng",
+    "expected_git_blob_sha1": "053be8298e2f0d2e64b05dcff2dff6696a1d9e8d",
+    "observed_git_blob_sha1": "053be8298e2f0d2e64b05dcff2dff6696a1d9e8d",
+    "exact_match": true,
+    "canonical_github_path": "https://github.com/StopDDoS/packet-captures/blob/main/amp.UDP.snmp.src161.pcapng"
+  },
+  {
+    "file": "pkt.ICMP.largeempty.pcap",
+    "expected_git_blob_sha1": "36b32e67aba16b04b668a5b87fe493374c00fd71",
+    "observed_git_blob_sha1": "36b32e67aba16b04b668a5b87fe493374c00fd71",
+    "exact_match": true,
+    "canonical_github_path": "https://github.com/StopDDoS/packet-captures/blob/main/pkt.ICMP.largeempty.pcap"
+  },
+  {
+    "file": "pkt.UDP.fragmented.pcap",
+    "expected_git_blob_sha1": "f961b5339e1c29e227478fe05692dbfc271ff556",
+    "observed_git_blob_sha1": "f961b5339e1c29e227478fe05692dbfc271ff556",
+    "exact_match": true,
+    "canonical_github_path": "https://github.com/StopDDoS/packet-captures/blob/main/pkt.UDP.fragmented.pcap"
+  }
+]

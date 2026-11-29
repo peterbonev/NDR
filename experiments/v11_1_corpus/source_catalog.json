@@ -1,0 +1,92 @@
+{
+  "status": "source-research-and-acquisition-manifest; no actual PCAP files acquired",
+  "acquisition_policy": "No PCAP is training-admitted without original digest, independently aligned labels and reviewer evidence.",
+  "sources": [
+    {
+      "source_id": "UNB-CICDDOS2019",
+      "url": "https://www.unb.ca/cic/datasets/ddos-2019.html",
+      "classes": [
+        "G01",
+        "G02",
+        "G04"
+      ],
+      "primary_role": "train/dev/test after event/capture split verification",
+      "raw_pcap_available_publisher_claim": true,
+      "label_source": "publisher CICFlowMeter CSV and scheduled attack intervals",
+      "label_confidence": "provisional; match exact capture, time and 5 tuple; do not infer attack from filename",
+      "license_note": "publisher permits redistribution with dataset and paper citation",
+      "local_status": "not downloaded"
+    },
+    {
+      "source_id": "ZENODO-17121740",
+      "url": "https://zenodo.org/records/17121740",
+      "classes": [
+        "G01",
+        "G02",
+        "G04"
+      ],
+      "primary_role": "small decoder/integrity pilot only until lineage resolved",
+      "license_note": "CC BY 4.0 as declared by depositor",
+      "label_confidence": "insufficient: archived PCAP file name is not expert flow ground truth",
+      "files": [
+        {
+          "name": "CIC-DDoS-2019-Benign.pcap",
+          "md5_published": "a3e98007a17de45c2e5c9670af2f5494",
+          "approx_mb": 10.0
+        },
+        {
+          "name": "CIC-DDoS-2019-DNS.pcap",
+          "md5_published": "fd47c9db2005dd81a5122b0a88f3359e",
+          "approx_mb": 7.6
+        },
+        {
+          "name": "CIC-DDoS-2019-SynFlood.pcap",
+          "md5_published": "e2c4c0b5fe60644756c945b4d8241833",
+          "approx_mb": 2.0
+        },
+        {
+          "name": "CIC-DDoS-2019-UDPLag.pcap",
+          "md5_published": "9beff3a1ef98d32d59ceec72800f34c3",
+          "approx_mb": 9.6
+        },
+        {
+          "name": "CIC-DDoS-2019-WebDDoS.pcap",
+          "md5_published": "380ec887b40eabc8e9b37bd0811c3948",
+          "approx_mb": 0.8308
+        }
+      ],
+      "local_status": "not downloaded"
+    },
+    {
+      "source_id": "StopDDoS-PCAP",
+      "url": "https://github.com/StopDDoS/packet-captures",
+      "classes": [
+        "G01",
+        "G02",
+        "G04"
+      ],
+      "primary_role": "attack-only mechanism discovery / adversarial out-of-domain review",
+      "raw_pcap_available_publisher_claim": true,
+      "label_confidence": "attack-oriented/one-way; not flow-complete",
+      "license_note": "publisher describes free use for DDoS-protection research; review downstream redistribution",
+      "local_status": "not downloaded; GitHub LFS unavailable per collection README",
+      "known_capture_names": [
+        "amp.UDP.DNSANY.pcap",
+        "amp.UDP.memcached.ntp.cldap.pcap",
+        "pkt.TCP.synflood.spoofed.pcap",
+        "pkt.ICMP.largeempty.pcap"
+      ]
+    },
+    {
+      "source_id": "CAIDA-DDOS-2007",
+      "url": "https://www.caida.org/catalog/datasets/ddos-20070804_dataset/",
+      "classes": [
+        "G01"
+      ],
+      "primary_role": "outside-domain historical stress test; never sole benign FPR source",
+      "label_confidence": "attack-focused, anonymized; payload limited",
+      "license_note": "check current terms at time of download",
+      "local_status": "not downloaded; CAIDA 2025 report states public download began August 2025"
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+[
+  {
+    "file": "CIC-DDoS-2019-Benign.pcap",
+    "interpacket_gaps_gt_10s": 8,
+    "interpacket_gaps_gt_15s": 4,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 23.361083030700684,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 23.36108,
+        "start_epoch": 1541234126.622051,
+        "end_epoch": 1541234149.983134
+      },
+      {
+        "gap_s": 22.65823,
+        "start_epoch": 1541233136.332393,
+        "end_epoch": 1541233158.990625
+      },
+      {
+        "gap_s": 20.4613,
+        "start_epoch": 1541233168.005573,
+        "end_epoch": 1541233188.466875
+      }
+    ],
+    "largest_episode_packet_count": 27725,
+    "min_episode_packet_count": 27725
+  },
+  {
+    "file": "CIC-DDoS-2019-SynFlood.pcap",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 0.0008590221405029297,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 0.00086,
+        "start_epoch": 1541241031.693218,
+        "end_epoch": 1541241031.694077
+      },
+      {
+        "gap_s": 0.00081,
+        "start_epoch": 1541241031.293313,
+        "end_epoch": 1541241031.294121
+      },
+      {
+        "gap_s": 0.00075,
+        "start_epoch": 1541241031.853363,
+        "end_epoch": 1541241031.854115
+      }
+    ],
+    "largest_episode_packet_count": 26316,
+    "min_episode_packet_count": 26316
+  },
+  {
+    "file": "CIC-DDoS-2019-DNS.pcap",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 0.001795053482055664,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 0.0018,
+        "start_epoch": 1543658803.207161,
+        "end_epoch": 1543658803.208956
+      },
+      {
+        "gap_s": 0.00116,
+        "start_epoch": 1543658802.974731,
+        "end_epoch": 1543658802.975886
+      },
+      {
+        "gap_s": 0.00111,
+        "start_epoch": 1543658802.997842,
+        "end_epoch": 1543658802.998957
+      }
+    ],
+    "largest_episode_packet_count": 5268,
+    "min_episode_packet_count": 5268
+  },
+  {
+    "file": "CIC-DDoS-2019-UDPLag.pcap",
+    "interpacket_gaps_gt_10s": 8,
+    "interpacket_gaps_gt_15s": 4,
+    "interpacket_gaps_gt_60s": 1,
+    "interpacket_gaps_gt_600s": 1,
+    "episodes_if_split_gt60s": 2,
+    "largest_interpacket_gap_s": 2425011.9296569824,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 2425011.92966,
+        "start_epoch": 1541240873.999016,
+        "end_epoch": 1543665885.928673
+      },
+      {
+        "gap_s": 28.69224,
+        "start_epoch": 1541240073.887321,
+        "end_epoch": 1541240102.579562
+      },
+      {
+        "gap_s": 18.0972,
+        "start_epoch": 1541240018.86119,
+        "end_epoch": 1541240036.958389
+      }
+    ],
+    "largest_episode_packet_count": 20103,
+    "min_episode_packet_count": 2398
+  },
+  {
+    "file": "CIC-DDoS-2019-WebDDoS.pcap",
+    "interpacket_gaps_gt_10s": 34,
+    "interpacket_gaps_gt_15s": 25,
+    "interpacket_gaps_gt_60s": 1,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 2,
+    "largest_interpacket_gap_s": 110.13617086410522,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 110.13617,
+        "start_epoch": 1543666066.218975,
+        "end_epoch": 1543666176.355146
+      },
+      {
+        "gap_s": 45.85252,
+        "start_epoch": 1543667342.360749,
+        "end_epoch": 1543667388.213274
+      },
+      {
+        "gap_s": 40.74965,
+        "start_epoch": 1543665895.067978,
+        "end_epoch": 1543665935.817631
+      }
+    ],
+    "largest_episode_packet_count": 2604,
+    "min_episode_packet_count": 500
+  },
+  {
+    "file": "pkt.TCP.synflood.spoofed.pcap",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 9.67114806175232,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 9.67115,
+        "start_epoch": 1619605825.333669,
+        "end_epoch": 1619605835.004817
+      },
+      {
+        "gap_s": 2.59936,
+        "start_epoch": 1619605822.304432,
+        "end_epoch": 1619605824.903792
+      },
+      {
+        "gap_s": 0.35115,
+        "start_epoch": 1619605821.645762,
+        "end_epoch": 1619605821.996908
+      }
+    ],
+    "largest_episode_packet_count": 37841,
+    "min_episode_packet_count": 37841
+  },
+  {
+    "file": "amp.TCP.reflection.SYNACK.pcap",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 0.0005278587341308594,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 0.00053,
+        "start_epoch": 1622865525.552982,
+        "end_epoch": 1622865525.55351
+      },
+      {
+        "gap_s": 0.00022,
+        "start_epoch": 1622865525.561485,
+        "end_epoch": 1622865525.56171
+      },
+      {
+        "gap_s": 0.0002,
+        "start_epoch": 1622865525.673876,
+        "end_epoch": 1622865525.674075
+      }
+    ],
+    "largest_episode_packet_count": 8000,
+    "min_episode_packet_count": 8000
+  },
+  {
+    "file": "amp.UDP.DNSANY.pcap",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 0.0010349750518798828,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 0.00103,
+        "start_epoch": 1623536926.500333,
+        "end_epoch": 1623536926.501368
+      },
+      {
+        "gap_s": 0.00098,
+        "start_epoch": 1623536926.871422,
+        "end_epoch": 1623536926.8724
+      },
+      {
+        "gap_s": 0.00097,
+        "start_epoch": 1623536926.969812,
+        "end_epoch": 1623536926.970785
+      }
+    ],
+    "largest_episode_packet_count": 12000,
+    "min_episode_packet_count": 12000
+  },
+  {
+    "file": "amp.UDP.memcached.ntp.cldap.pcap",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 0.0002849102020263672,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 0.00028,
+        "start_epoch": 1620935615.421833,
+        "end_epoch": 1620935615.422118
+      },
+      {
+        "gap_s": 0.00022,
+        "start_epoch": 1620935615.290071,
+        "end_epoch": 1620935615.290291
+      },
+      {
+        "gap_s": 0.0002,
+        "start_epoch": 1620935615.414427,
+        "end_epoch": 1620935615.414625
+      }
+    ],
+    "largest_episode_packet_count": 29462,
+    "min_episode_packet_count": 29462
+  },
+  {
+    "file": "amp.UDP.snmp.src161.pcapng",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 0.00012493133544921875,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 0.00012,
+        "start_epoch": 1621090240.037972,
+        "end_epoch": 1621090240.038097
+      },
+      {
+        "gap_s": 6e-05,
+        "start_epoch": 1621090240.036411,
+        "end_epoch": 1621090240.03647
+      },
+      {
+        "gap_s": 6e-05,
+        "start_epoch": 1621090240.042857,
+        "end_epoch": 1621090240.042914
+      }
+    ],
+    "largest_episode_packet_count": 4373,
+    "min_episode_packet_count": 4373
+  },
+  {
+    "file": "pkt.ICMP.largeempty.pcap",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 0.0776071548461914,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 0.07761,
+        "start_epoch": 1622700994.937862,
+        "end_epoch": 1622700995.015469
+      },
+      {
+        "gap_s": 0.0762,
+        "start_epoch": 1622700994.637957,
+        "end_epoch": 1622700994.714153
+      },
+      {
+        "gap_s": 0.07553,
+        "start_epoch": 1622700994.837939,
+        "end_epoch": 1622700994.913467
+      }
+    ],
+    "largest_episode_packet_count": 10000,
+    "min_episode_packet_count": 10000
+  },
+  {
+    "file": "pkt.UDP.fragmented.pcap",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 0.0026199817657470703,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 0.00262,
+        "start_epoch": 1647534904.321264,
+        "end_epoch": 1647534904.323884
+      },
+      {
+        "gap_s": 0.00041,
+        "start_epoch": 1647534904.149629,
+        "end_epoch": 1647534904.15004
+      },
+      {
+        "gap_s": 0.0004,
+        "start_epoch": 1647534904.090341,
+        "end_epoch": 1647534904.090746
+      }
+    ],
+    "largest_episode_packet_count": 19774,
+    "min_episode_packet_count": 19774
+  },
+  {
+    "file": "ddostrace.20070804_134936.pcap.gz",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 0.0170590877532959,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 0.01706,
+        "start_epoch": 1186260839.547612,
+        "end_epoch": 1186260839.564671
+      },
+      {
+        "gap_s": 0.01669,
+        "start_epoch": 1186260608.224402,
+        "end_epoch": 1186260608.241092
+      },
+      {
+        "gap_s": 0.01629,
+        "start_epoch": 1186260619.674418,
+        "end_epoch": 1186260619.690707
+      }
+    ],
+    "largest_episode_packet_count": 166448,
+    "min_episode_packet_count": 166448
+  },
+  {
+    "file": "ddostrace.20070804_135436.pcap.gz",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 0.017831802368164062,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 0.01783,
+        "start_epoch": 1186261154.747847,
+        "end_epoch": 1186261154.765679
+      },
+      {
+        "gap_s": 0.01783,
+        "start_epoch": 1186261154.391796,
+        "end_epoch": 1186261154.409624
+      },
+      {
+        "gap_s": 0.01717,
+        "start_epoch": 1186260962.219367,
+        "end_epoch": 1186260962.236539
+      }
+    ],
+    "largest_episode_packet_count": 108674,
+    "min_episode_packet_count": 108674
+  },
+  {
+    "file": "ddostrace.20070804_135936.pcap.gz",
+    "interpacket_gaps_gt_10s": 0,
+    "interpacket_gaps_gt_15s": 0,
+    "interpacket_gaps_gt_60s": 0,
+    "interpacket_gaps_gt_600s": 0,
+    "episodes_if_split_gt60s": 1,
+    "largest_interpacket_gap_s": 0.019697904586791992,
+    "top_3_interpacket_gap_details": [
+      {
+        "gap_s": 0.0197,
+        "start_epoch": 1186261470.215832,
+        "end_epoch": 1186261470.23553
+      },
+      {
+        "gap_s": 0.01759,
+        "start_epoch": 1186261400.532097,
+        "end_epoch": 1186261400.549685
+      },
+      {
+        "gap_s": 0.01742,
+        "start_epoch": 1186261415.751373,
+        "end_epoch": 1186261415.76879
+      }
+    ],
+    "largest_episode_packet_count": 133951,
+    "min_episode_packet_count": 133951
+  }
+]

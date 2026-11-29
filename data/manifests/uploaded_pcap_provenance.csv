@@ -1,0 +1,16 @@
+filename,size_bytes,sha256,source,url,supervised_status
+CIC-DDoS-2019-Benign.pcap,10000294,05a8551ff59ac8045f2d8ecc19f19104941b46a255b8a1df0076ecdcc512a3dd,Zenodo derived/lab pilot,https://zenodo.org/records/17121740,HOLD_unverified_packet_aligned_labels
+CIC-DDoS-2019-DNS.pcap,7557062,692d159fdc03d0b6491a1b31d349cd4868959dca5bcb7be4c061da645defe5b5,Zenodo derived/lab pilot,https://zenodo.org/records/17121740,HOLD_unverified_packet_aligned_labels
+CIC-DDoS-2019-SynFlood.pcap,2000040,45394e0bb329ef1d5d082335f78f4e1487e2192359d592a72206fa0d35b49f94,Zenodo derived/lab pilot,https://zenodo.org/records/17121740,HOLD_unverified_packet_aligned_labels
+CIC-DDoS-2019-UDPLag.pcap,9576957,cbece8ec8604e89c653828eb0007e5ee6b8dceab1f19d77d7f0850835e824fdf,Zenodo derived/lab pilot,https://zenodo.org/records/17121740,HOLD_unverified_packet_aligned_labels
+CIC-DDoS-2019-WebDDoS.pcap,830804,a57eb8e792b72430902c606f6953780c4005053c1e4606085582a7049f8c4aa2,Zenodo derived/lab pilot,https://zenodo.org/records/17121740,HOLD_unverified_packet_aligned_labels
+amp.TCP.reflection.SYNACK.pcap,643499,9339d7bc9d78e04a189b027890355d0b3c2687a720c32606acfa31d5325cd87e,StopDDoS GitHub,https://github.com/StopDDoS/packet-captures,HOLD_unverified_packet_aligned_labels
+amp.UDP.DNSANY.pcap,6449745,7278d2805bf987d2c7e2ca5dc4663fe363f5c930c0b130817d7c74eceb8e37ab,StopDDoS GitHub,https://github.com/StopDDoS/packet-captures,HOLD_unverified_packet_aligned_labels
+amp.UDP.memcached.ntp.cldap.pcap,29371615,a7e89cad6fcaa08d5f5cdc8a35ca916b39909c9e4558ee557ab9d12598548a6d,StopDDoS GitHub,https://github.com/StopDDoS/packet-captures,HOLD_unverified_packet_aligned_labels
+amp.UDP.snmp.src161.pcapng,1125839,752df931f30ee5528a6670c4257c6cfce6df49c0de836e8bd4091ebf743e926c,StopDDoS GitHub,https://github.com/StopDDoS/packet-captures,HOLD_unverified_packet_aligned_labels
+ddostrace.20070804_134936.pcap.gz,2206997,d05a4384cb36d9203fc915c311be152fbf60621246d806ad6196a88f99e53d4c,CAIDA 2007 DDoS,https://publicdata.caida.org/datasets/security/ddos-20070804/,HOLD_unverified_packet_aligned_labels
+ddostrace.20070804_135436.pcap.gz,618984,209fbcc6fdab8848eeb92fc68bc2414ae461aac493bb6b38ad7213bb2d852713,CAIDA 2007 DDoS,https://publicdata.caida.org/datasets/security/ddos-20070804/,HOLD_unverified_packet_aligned_labels
+ddostrace.20070804_135936.pcap.gz,1224230,1ae8d8ef724010dff01bf3e8a346d0d1e25824e6e6a4c5b46882081031581af3,CAIDA 2007 DDoS,https://publicdata.caida.org/datasets/security/ddos-20070804/,HOLD_unverified_packet_aligned_labels
+pkt.ICMP.largeempty.pcap,7851899,70b2686821b5e81028c384a5243dc37b0abe26c3712e62a38dbf073738d82b3f,StopDDoS GitHub,https://github.com/StopDDoS/packet-captures,HOLD_unverified_packet_aligned_labels
+pkt.TCP.synflood.spoofed.pcap,2875940,3c5fc7467a0205fd083115926416064d6f256af7705131adeb909f94ef66e7fa,StopDDoS GitHub,https://github.com/StopDDoS/packet-captures,HOLD_unverified_packet_aligned_labels
+pkt.UDP.fragmented.pcap,28922892,8d24931b3117292516d4a861a431e27ad7f2aea7a2551991aebdd863bd309a14,StopDDoS GitHub,https://github.com/StopDDoS/packet-captures,HOLD_unverified_packet_aligned_labels

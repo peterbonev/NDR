@@ -1,0 +1,2 @@
+{"relative_bucket":0,"window_s":1,"packet_count":1597,"wire_bytes":2306310,"tcp_count":0,"udp_count":1597,"icmp_count":0,"gre_count":0,"esp_count":0,"tcp_syn_noack":0,"tcp_synack":0,"tcp_rst":0,"ip_nonfirst_fragments":0,"udp_response_port_hint":0,"ipv4_first_fragment_mf":1497}
+{"relative_bucket":1,"window_s":1,"packet_count":3671,"wire_bytes":5166440,"tcp_count":0,"udp_count":3671,"icmp_count":0,"gre_count":0,"esp_count":0,"tcp_syn_noack":0,"tcp_synack":0,"tcp_rst":0,"ip_nonfirst_fragments":0,"udp_response_port_hint":0,"ipv4_first_fragment_mf":3317}

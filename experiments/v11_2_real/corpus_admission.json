@@ -1,0 +1,291 @@
+[
+  {
+    "file": "CIC-DDoS-2019-Benign.pcap",
+    "sha256": "05a8551ff59ac8045f2d8ecc19f19104941b46a255b8a1df0076ecdcc512a3dd",
+    "source_group": "CIC2019",
+    "source_vector_hint": "BENIGN_CANDIDATE",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test"
+    ],
+    "packet_records": 27725,
+    "time_span_s": 1457.064543,
+    "bidirectional_keys": 1196,
+    "unidirectional_keys": 25
+  },
+  {
+    "file": "CIC-DDoS-2019-SynFlood.pcap",
+    "sha256": "45394e0bb329ef1d5d082335f78f4e1487e2192359d592a72206fa0d35b49f94",
+    "source_group": "CIC2019",
+    "source_vector_hint": "G02",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "too_short_for_10s_or_15s_sequence"
+    ],
+    "packet_records": 26316,
+    "time_span_s": 0.68735,
+    "bidirectional_keys": 3755,
+    "unidirectional_keys": 5612
+  },
+  {
+    "file": "CIC-DDoS-2019-DNS.pcap",
+    "sha256": "692d159fdc03d0b6491a1b31d349cd4868959dca5bcb7be4c061da645defe5b5",
+    "source_group": "CIC2019",
+    "source_vector_hint": "G04/G05",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "too_short_for_10s_or_15s_sequence",
+      "first_fragments_require_reassembly_visibility_check"
+    ],
+    "packet_records": 5268,
+    "time_span_s": 0.403125,
+    "bidirectional_keys": 0,
+    "unidirectional_keys": 2635
+  },
+  {
+    "file": "CIC-DDoS-2019-UDPLag.pcap",
+    "sha256": "cbece8ec8604e89c653828eb0007e5ee6b8dceab1f19d77d7f0850835e824fdf",
+    "source_group": "CIC2019",
+    "source_vector_hint": "G01",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "time_gap_requires_episode_split"
+    ],
+    "packet_records": 22501,
+    "time_span_s": 2425902.972537,
+    "bidirectional_keys": 0,
+    "unidirectional_keys": 7351
+  },
+  {
+    "file": "CIC-DDoS-2019-WebDDoS.pcap",
+    "sha256": "a57eb8e792b72430902c606f6953780c4005053c1e4606085582a7049f8c4aa2",
+    "source_group": "CIC2019",
+    "source_vector_hint": "G05",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "time_gap_requires_episode_split"
+    ],
+    "packet_records": 3104,
+    "time_span_s": 1541.345762,
+    "bidirectional_keys": 146,
+    "unidirectional_keys": 0
+  },
+  {
+    "file": "pkt.TCP.synflood.spoofed.pcap",
+    "sha256": "3c5fc7467a0205fd083115926416064d6f256af7705131adeb909f94ef66e7fa",
+    "source_group": "StopDDoS",
+    "source_vector_hint": "G02",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test"
+    ],
+    "packet_records": 37841,
+    "time_span_s": 23.683853,
+    "bidirectional_keys": 0,
+    "unidirectional_keys": 37669
+  },
+  {
+    "file": "amp.TCP.reflection.SYNACK.pcap",
+    "sha256": "9339d7bc9d78e04a189b027890355d0b3c2687a720c32606acfa31d5325cd87e",
+    "source_group": "StopDDoS",
+    "source_vector_hint": "G04",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "too_short_for_10s_or_15s_sequence",
+      "first_fragments_require_reassembly_visibility_check"
+    ],
+    "packet_records": 8000,
+    "time_span_s": 0.146809,
+    "bidirectional_keys": 0,
+    "unidirectional_keys": 7693
+  },
+  {
+    "file": "amp.UDP.DNSANY.pcap",
+    "sha256": "7278d2805bf987d2c7e2ca5dc4663fe363f5c930c0b130817d7c74eceb8e37ab",
+    "source_group": "StopDDoS",
+    "source_vector_hint": "G04",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "too_short_for_10s_or_15s_sequence",
+      "first_fragments_require_reassembly_visibility_check"
+    ],
+    "packet_records": 12000,
+    "time_span_s": 0.574373,
+    "bidirectional_keys": 0,
+    "unidirectional_keys": 2585
+  },
+  {
+    "file": "amp.UDP.memcached.ntp.cldap.pcap",
+    "sha256": "a7e89cad6fcaa08d5f5cdc8a35ca916b39909c9e4558ee557ab9d12598548a6d",
+    "source_group": "StopDDoS",
+    "source_vector_hint": "G04",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "too_short_for_10s_or_15s_sequence",
+      "first_fragments_require_reassembly_visibility_check"
+    ],
+    "packet_records": 29462,
+    "time_span_s": 0.284701,
+    "bidirectional_keys": 0,
+    "unidirectional_keys": 1982
+  },
+  {
+    "file": "amp.UDP.snmp.src161.pcapng",
+    "sha256": "752df931f30ee5528a6670c4257c6cfce6df49c0de836e8bd4091ebf743e926c",
+    "source_group": "StopDDoS",
+    "source_vector_hint": "G04",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "too_short_for_10s_or_15s_sequence",
+      "pcapng_extension_but_classic_pcap_magic"
+    ],
+    "packet_records": 4373,
+    "time_span_s": 0.023497,
+    "bidirectional_keys": 0,
+    "unidirectional_keys": 4045
+  },
+  {
+    "file": "pkt.ICMP.largeempty.pcap",
+    "sha256": "70b2686821b5e81028c384a5243dc37b0abe26c3712e62a38dbf073738d82b3f",
+    "source_group": "StopDDoS",
+    "source_vector_hint": "G01",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "too_short_for_10s_or_15s_sequence"
+    ],
+    "packet_records": 10000,
+    "time_span_s": 0.390981,
+    "bidirectional_keys": 0,
+    "unidirectional_keys": 8
+  },
+  {
+    "file": "pkt.UDP.fragmented.pcap",
+    "sha256": "8d24931b3117292516d4a861a431e27ad7f2aea7a2551991aebdd863bd309a14",
+    "source_group": "StopDDoS",
+    "source_vector_hint": "G01/G03",
+    "label_provenance": "unverified_scenario",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "too_short_for_10s_or_15s_sequence",
+      "first_fragments_require_reassembly_visibility_check"
+    ],
+    "packet_records": 19774,
+    "time_span_s": 0.388567,
+    "bidirectional_keys": 0,
+    "unidirectional_keys": 41
+  },
+  {
+    "file": "ddostrace.20070804_134936.pcap.gz",
+    "sha256": "d05a4384cb36d9203fc915c311be152fbf60621246d806ad6196a88f99e53d4c",
+    "source_group": "CAIDA2007_one_incident",
+    "source_vector_hint": "G01",
+    "label_provenance": "incident_reference_only",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "some_packets_snapshot_truncated"
+    ],
+    "packet_records": 166448,
+    "time_span_s": 299.994828,
+    "bidirectional_keys": 3530,
+    "unidirectional_keys": 995
+  },
+  {
+    "file": "ddostrace.20070804_135436.pcap.gz",
+    "sha256": "209fbcc6fdab8848eeb92fc68bc2414ae461aac493bb6b38ad7213bb2d852713",
+    "source_group": "CAIDA2007_one_incident",
+    "source_vector_hint": "G01",
+    "label_provenance": "incident_reference_only",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "some_packets_snapshot_truncated"
+    ],
+    "packet_records": 108674,
+    "time_span_s": 299.998934,
+    "bidirectional_keys": 135,
+    "unidirectional_keys": 1004
+  },
+  {
+    "file": "ddostrace.20070804_135936.pcap.gz",
+    "sha256": "1ae8d8ef724010dff01bf3e8a346d0d1e25824e6e6a4c5b46882081031581af3",
+    "source_group": "CAIDA2007_one_incident",
+    "source_vector_hint": "G01",
+    "label_provenance": "incident_reference_only",
+    "training_admitted": false,
+    "admission_state": "HOLD",
+    "hold_reasons": [
+      "no_per-flow_independent_label",
+      "no_hfx_frozen_baseline_output",
+      "no_arrival_timestamp_for_real_watermark_test",
+      "some_packets_snapshot_truncated"
+    ],
+    "packet_records": 133951,
+    "time_span_s": 299.994534,
+    "bidirectional_keys": 1289,
+    "unidirectional_keys": 981
+  }
+]
