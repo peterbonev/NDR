@@ -1,0 +1,16 @@
+capture,vector,probe_pps,packets,parsed,episodes,header_only,bytes_skipped,full_frames,overflow_service,overflow_protocol,peak_ep_pps,end_open
+CIC-DDoS-2019-Benign.pcap,g01,500,27725,27725,0,0,0,27725,0,0,0,0
+CIC-DDoS-2019-DNS.pcap,g01,0,5268,5268,0,0,0,5268,0,0,0,0
+CIC-DDoS-2019-SynFlood.pcap,g02,500,26316,26316,0,0,0,26316,21692,0,0,0
+CIC-DDoS-2019-UDPLag.pcap,g01,0,22501,22501,0,0,0,22501,596,0,0,0
+CIC-DDoS-2019-WebDDoS.pcap,g01,0,3104,3104,0,0,0,3104,0,0,0,0
+amp.TCP.reflection.SYNACK.pcap,g04,1000,8000,7996,0,0,0,8000,5401,1,0,0
+amp.UDP.DNSANY.pcap,g04,1000,12000,11998,1,7973,1296592,4027,0,0,8354,1
+amp.UDP.memcached.ntp.cldap.pcap,g04,1000,29462,29462,3,21118,10240143,8344,0,0,10665,3
+amp.UDP.snmp.src161.pcapng,g04,1000,4373,4373,1,3079,347016,1294,1989,0,4079,1
+pkt.ICMP.largeempty.pcap,g01,500,10000,9999,1,9389,3148475,611,0,0,7822,1
+pkt.TCP.synflood.spoofed.pcap,g02,1000,37841,37841,1,35405,0,2436,0,0,21953,0
+pkt.UDP.fragmented.pcap,g01,0,19774,19774,0,0,0,19774,0,0,0,0
+ddostrace.20070804_134936.pcap.gz,g01,0,166448,166448,0,0,0,166448,0,0,0,0
+ddostrace.20070804_135436.pcap.gz,g01,0,108674,108674,0,0,0,108674,0,0,0,0
+ddostrace.20070804_135936.pcap.gz,g01,0,133951,133951,0,0,0,133951,0,0,0,0

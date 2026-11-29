@@ -1,0 +1,8 @@
+{
+  "captures": 15,
+  "packets": 615437,
+  "experimental_episodes": 7,
+  "header_only_packets": 76964,
+  "skipped_payload_bytes": 15032226,
+  "crosschecks": "PASS"
+}
