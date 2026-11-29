@@ -1,0 +1,167 @@
+[
+  {
+    "file": "CIC-DDoS-2019-Benign.pcap",
+    "record_match": true,
+    "parsed_old": 27725,
+    "parsed_c11": 27725,
+    "syn_old": 850,
+    "syn_c11": 850,
+    "wire_old": 9556670,
+    "wire_c11_parsed": 9556670,
+    "wire_c11_all": 9556670
+  },
+  {
+    "file": "CIC-DDoS-2019-SynFlood.pcap",
+    "record_match": true,
+    "parsed_old": 26316,
+    "parsed_c11": 26316,
+    "syn_old": 18778,
+    "syn_c11": 18778,
+    "wire_old": 1578960,
+    "wire_c11_parsed": 1578960,
+    "wire_c11_all": 1578960
+  },
+  {
+    "file": "CIC-DDoS-2019-DNS.pcap",
+    "record_match": true,
+    "parsed_old": 5268,
+    "parsed_c11": 5268,
+    "syn_old": null,
+    "syn_c11": 0,
+    "wire_old": 7472750,
+    "wire_c11_parsed": 7472750,
+    "wire_c11_all": 7472750
+  },
+  {
+    "file": "CIC-DDoS-2019-UDPLag.pcap",
+    "record_match": true,
+    "parsed_old": 22501,
+    "parsed_c11": 22501,
+    "syn_old": null,
+    "syn_c11": 0,
+    "wire_old": 9216917,
+    "wire_c11_parsed": 9216917,
+    "wire_c11_all": 9216917
+  },
+  {
+    "file": "CIC-DDoS-2019-WebDDoS.pcap",
+    "record_match": true,
+    "parsed_old": 3104,
+    "parsed_c11": 3104,
+    "syn_old": 290,
+    "syn_c11": 290,
+    "wire_old": 781116,
+    "wire_c11_parsed": 781116,
+    "wire_c11_all": 781116
+  },
+  {
+    "file": "pkt.TCP.synflood.spoofed.pcap",
+    "record_match": true,
+    "parsed_old": 37841,
+    "parsed_c11": 37841,
+    "syn_old": 37841,
+    "syn_c11": 37841,
+    "wire_old": 2270460,
+    "wire_c11_parsed": 2270460,
+    "wire_c11_all": 2270460
+  },
+  {
+    "file": "amp.TCP.reflection.SYNACK.pcap",
+    "record_match": true,
+    "parsed_old": 7996,
+    "parsed_c11": 7996,
+    "syn_old": 1,
+    "syn_c11": 1,
+    "wire_old": 515235,
+    "wire_c11_parsed": 515235,
+    "wire_c11_all": 515475
+  },
+  {
+    "file": "amp.UDP.DNSANY.pcap",
+    "record_match": true,
+    "parsed_old": 11998,
+    "parsed_c11": 11998,
+    "syn_old": null,
+    "syn_c11": 0,
+    "wire_old": 6257542,
+    "wire_c11_parsed": 6257542,
+    "wire_c11_all": 6257721
+  },
+  {
+    "file": "amp.UDP.memcached.ntp.cldap.pcap",
+    "record_match": true,
+    "parsed_old": 29462,
+    "parsed_c11": 29462,
+    "syn_old": null,
+    "syn_c11": 0,
+    "wire_old": 28900199,
+    "wire_c11_parsed": 28900199,
+    "wire_c11_all": 28900199
+  },
+  {
+    "file": "amp.UDP.snmp.src161.pcapng",
+    "record_match": true,
+    "parsed_old": 4373,
+    "parsed_c11": 4373,
+    "syn_old": null,
+    "syn_c11": 0,
+    "wire_old": 1055847,
+    "wire_c11_parsed": 1055847,
+    "wire_c11_all": 1055847
+  },
+  {
+    "file": "pkt.ICMP.largeempty.pcap",
+    "record_match": true,
+    "parsed_old": 9999,
+    "parsed_c11": 9999,
+    "syn_old": 1,
+    "syn_c11": 1,
+    "wire_old": 7691815,
+    "wire_c11_parsed": 7691815,
+    "wire_c11_all": 7691875
+  },
+  {
+    "file": "pkt.UDP.fragmented.pcap",
+    "record_match": true,
+    "parsed_old": 19774,
+    "parsed_c11": 19774,
+    "syn_old": null,
+    "syn_c11": 0,
+    "wire_old": 28606484,
+    "wire_c11_parsed": 28606484,
+    "wire_c11_all": 28606484
+  },
+  {
+    "file": "ddostrace.20070804_134936.pcap.gz",
+    "record_match": true,
+    "parsed_old": 166448,
+    "parsed_c11": 166448,
+    "syn_old": 5834,
+    "syn_c11": 5834,
+    "wire_old": 37072935,
+    "wire_c11_parsed": 37072935,
+    "wire_c11_all": 37072935
+  },
+  {
+    "file": "ddostrace.20070804_135436.pcap.gz",
+    "record_match": true,
+    "parsed_old": 108674,
+    "parsed_c11": 108674,
+    "syn_old": 2147,
+    "syn_c11": 2147,
+    "wire_old": 7123624,
+    "wire_c11_parsed": 7123624,
+    "wire_c11_all": 7123624
+  },
+  {
+    "file": "ddostrace.20070804_135936.pcap.gz",
+    "record_match": true,
+    "parsed_old": 133951,
+    "parsed_c11": 133951,
+    "syn_old": 3488,
+    "syn_c11": 3488,
+    "wire_old": 19651946,
+    "wire_c11_parsed": 19651946,
+    "wire_c11_all": 19651946
+  }
+]
