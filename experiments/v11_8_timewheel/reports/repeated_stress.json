@@ -1,0 +1,206 @@
+[
+  {
+    "run": 0,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 168027,
+      "summary_words_scanned": 33664
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  },
+  {
+    "run": 1,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 53779,
+      "summary_words_scanned": 11136
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  },
+  {
+    "run": 2,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 226492,
+      "summary_words_scanned": 53184
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  },
+  {
+    "run": 3,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 107170,
+      "summary_words_scanned": 23808
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  },
+  {
+    "run": 4,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 49594,
+      "summary_words_scanned": 13632
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  },
+  {
+    "run": 5,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 138966,
+      "summary_words_scanned": 34432
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  },
+  {
+    "run": 6,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 251825,
+      "summary_words_scanned": 50112
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  },
+  {
+    "run": 7,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 158911,
+      "summary_words_scanned": 32064
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  },
+  {
+    "run": 8,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 47150,
+      "summary_words_scanned": 9920
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  },
+  {
+    "run": 9,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 178905,
+      "summary_words_scanned": 36096
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  },
+  {
+    "run": 10,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 103043,
+      "summary_words_scanned": 35712
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  },
+  {
+    "run": 11,
+    "packets": 37841,
+    "drops": 0,
+    "time": {
+      "seconds": 64,
+      "assigned": 37841,
+      "bucket_reuses": 0,
+      "fallback_assignments": 0,
+      "slot_words_scanned": 120503,
+      "summary_words_scanned": 24064
+    },
+    "ooo": [
+      0,
+      0
+    ]
+  }
+]

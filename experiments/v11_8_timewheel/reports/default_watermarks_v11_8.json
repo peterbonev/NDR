@@ -1,0 +1,65 @@
+{
+  "experiment": "default 10s and 15s watermarks, offline capture EOF flush",
+  "runs": [
+    {
+      "capture": "pkt.TCP.synflood.spoofed.pcap",
+      "recorded": 37841,
+      "track_packets": [
+        37841,
+        37841
+      ],
+      "watermarks_ms": [
+        10000,
+        15000
+      ],
+      "out_of_order": [
+        0,
+        0
+      ],
+      "pool_drops": 0,
+      "indexed": 37841,
+      "fallback": 0,
+      "passes": true
+    },
+    {
+      "capture": "amp.UDP.memcached.ntp.cldap.pcap",
+      "recorded": 29462,
+      "track_packets": [
+        29462,
+        29462
+      ],
+      "watermarks_ms": [
+        10000,
+        15000
+      ],
+      "out_of_order": [
+        0,
+        0
+      ],
+      "pool_drops": 0,
+      "indexed": 29462,
+      "fallback": 0,
+      "passes": true
+    },
+    {
+      "capture": "ddostrace.20070804_134936.pcap",
+      "recorded": 166448,
+      "track_packets": [
+        166448,
+        166448
+      ],
+      "watermarks_ms": [
+        10000,
+        15000
+      ],
+      "out_of_order": [
+        0,
+        0
+      ],
+      "pool_drops": 0,
+      "indexed": 166448,
+      "fallback": 0,
+      "passes": true
+    }
+  ]
+}
