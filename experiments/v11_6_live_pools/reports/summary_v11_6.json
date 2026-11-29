@@ -1,0 +1,27 @@
+{
+  "version": "v11.6",
+  "test_count": 10,
+  "test_status": "PASS",
+  "real_capture_count": 15,
+  "real_packets": 615437,
+  "all_15_pass": true,
+  "watermark_diagnostic": "0ms / 5ms (not production watermark)",
+  "real_capture_order_10s_15s": {
+    "source": "ddostrace.20070804_134936.pcap.gz",
+    "packet_count": 166448,
+    "mode": "original_capture_time",
+    "qualification": "offline replay, no NIC jitter"
+  },
+  "live_capture": {
+    "status": "HOLD",
+    "reason": "AF_PACKET raw socket creation denied EPERM"
+  },
+  "limits": [
+    "metadata-only",
+    "no qualified alarms",
+    "sorter scans full pool, performance unqualified",
+    "no physical-NIC test",
+    "no ground-truth labels",
+    "no schema-9 training"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "status": "COMPLETE",
+  "pipeline": "lock_free_fixed_slot_pool",
+  "capture_workers": 1,
+  "sort_workers": 4,
+  "analyze_workers": 4,
+  "slots": 262144,
+  "ordering_clock": "original_pcap_timestamp",
+  "local_receive_timestamps": true,
+  "packet_id_fields": [
+    "run_nonce",
+    "receive_utc_ns",
+    "src_ip",
+    "src_port",
+    "dst_ip",
+    "dst_port",
+    "protocol",
+    "capture_source",
+    "ingress_sequence"
+  ],
+  "recorded": 166448,
+  "pool_drops": 0,
+  "capture_errors": 0,
+  "invalid_network_headers": 0,
+  "source_snaplen_truncated_records": 123257,
+  "prefix_skipped_bytes": 0,
+  "kernel_drops": 0,
+  "immediate": {
+    "packets": 166448,
+    "bytes": 37072935,
+    "tcp_syn": 5834
+  },
+  "tracks": [
+    {
+      "reorder_ms": 10000,
+      "shards": [
+        {
+          "id": 0,
+          "packets": 61850,
+          "bytes": 18050769,
+          "syn": 2731,
+          "out_of_order": 0,
+          "batches": 188
+        },
+        {
+          "id": 1,
+          "packets": 104598,
+          "bytes": 19022166,
+          "syn": 3103,
+          "out_of_order": 0,
+          "batches": 168
+        }
+      ],
+      "packets": 166448,
+      "bytes": 37072935,
+      "syn": 5834,
+      "out_of_order": 0,
+      "checksum": 1676785416879201840
+    },
+    {
+      "reorder_ms": 15000,
+      "shards": [
+        {
+          "id": 0,
+          "packets": 61850,
+          "bytes": 18050769,
+          "syn": 2731,
+          "out_of_order": 0,
+          "batches": 191
+        },
+        {
+          "id": 1,
+          "packets": 104598,
+          "bytes": 19022166,
+          "syn": 3103,
+          "out_of_order": 0,
+          "batches": 161
+        }
+      ],
+      "packets": 166448,
+      "bytes": 37072935,
+      "syn": 5834,
+      "out_of_order": 0,
+      "checksum": 1676785416879201840
+    }
+  ],
+  "overlap": {
+    "last_ingest_monotonic_ns": 500759503516,
+    "tracks": [
+      {
+        "sort_started_before_last_ingest": true,
+        "analyze_started_before_last_ingest": true
+      },
+      {
+        "sort_started_before_last_ingest": true,
+        "analyze_started_before_last_ingest": true
+      }
+    ]
+  },
+  "equal_track_count": true
+}
