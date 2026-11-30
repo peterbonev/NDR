@@ -1,0 +1,7 @@
+{
+  "native_mailbox_runs": 60,
+  "ubsan_mailbox_runs": 20,
+  "native_passed": 60,
+  "ubsan_passed": 20,
+  "permit_tests_are_synthetic": true
+}
