@@ -1,0 +1,16 @@
+CIC-DDoS-2019-Benign.pcap 27725 drops 0 tcp 23916 sessions 582 requests 100 responses 85 rc 0
+CIC-DDoS-2019-DNS.pcap 5268 drops 0 tcp 0 sessions 0 requests 0 responses 0 rc 0
+CIC-DDoS-2019-SynFlood.pcap 26316 drops 0 tcp 26316 sessions 0 requests 0 responses 0 rc 0
+CIC-DDoS-2019-UDPLag.pcap 22501 drops 0 tcp 0 sessions 0 requests 0 responses 0 rc 0
+CIC-DDoS-2019-WebDDoS.pcap 3104 drops 0 tcp 3104 sessions 232 requests 186 responses 186 rc 0
+amp.TCP.reflection.SYNACK.pcap 8000 drops 0 tcp 7679 sessions 2 requests 0 responses 0 rc 0
+amp.UDP.DNSANY.pcap 12000 drops 0 tcp 3 sessions 1 requests 0 responses 0 rc 0
+amp.UDP.memcached.ntp.cldap.pcap 29462 drops 0 tcp 0 sessions 0 requests 0 responses 0 rc 0
+amp.UDP.snmp.src161.pcapng 4373 drops 0 tcp 0 sessions 0 requests 0 responses 0 rc 0
+ddostrace.20070804_134936.pcap.gz 166448 drops 0 tcp 44012 sessions 0 requests 0 responses 0 rc 0
+ddostrace.20070804_135436.pcap.gz 108674 drops 0 tcp 3283 sessions 0 requests 0 responses 0 rc 0
+ddostrace.20070804_135936.pcap.gz 133951 drops 0 tcp 17905 sessions 0 requests 0 responses 0 rc 0
+pkt.ICMP.largeempty.pcap 10000 drops 0 tcp 6 sessions 2 requests 0 responses 0 rc 0
+pkt.TCP.synflood.spoofed.pcap 37841 drops 0 tcp 37841 sessions 0 requests 0 responses 0 rc 0
+pkt.UDP.fragmented.pcap 19774 drops 0 tcp 0 sessions 0 requests 0 responses 0 rc 0
+TOTAL {"control_only_tcp": 140897, "flow_overflows": 19487, "frag_conflicts": 0, "frag_incomplete": 0, "http_ambiguous": 0, "http_event_overflow": 0, "http_events": 557, "ip_fragments_hold": 35978, "paired": 269, "pool_drops": 0, "requests": 286, "responses": 271, "session_overflows": 0, "sessions": 819, "sorted_track0": 615437, "sorted_track1": 615437, "source_records": 615437, "tcp_frag_completed": 0, "tcp_packets": 164065}
