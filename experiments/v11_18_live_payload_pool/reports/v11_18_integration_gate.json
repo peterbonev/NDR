@@ -1,0 +1,56 @@
+{
+  "classic_pcap": {
+    "captures": 15,
+    "http_pairs": 269,
+    "http_requests": 286,
+    "http_responses": 271,
+    "packets": 615437,
+    "same_as_v11_17": true,
+    "track0": 615437,
+    "track1": 615437
+  },
+  "live_memory_fixture": {
+    "concurrent_paced_test": "PASS",
+    "parity_reverse_direction": "PASS",
+    "parity_tcp_fragments": "PASS",
+    "parity_tcp_reorder": "PASS",
+    "saturated_pool_explicit_gap": "PASS"
+  },
+  "production_gates": {
+    "automatic_mitigation": "DISABLED",
+    "encrypted_protos": "NOT_IN_SCOPE",
+    "hyperroot_root_absorption": "NOT_IMPLEMENTED",
+    "live_AF_PACKET_L7": "BUILT_NOT_LIVE_TESTED",
+    "pcapng_binary": "NOT_IMPLEMENTED",
+    "physical_NIC": "DEFERRED",
+    "verified_attack_recall": "UNQUALIFIED"
+  },
+  "qualification": "OFFLINE_INTEGRATION_PASS_FOR_TESTED_CASES",
+  "real_subset": [
+    {
+      "capture": "CIC-DDoS-2019-WebDDoS.pcap",
+      "http_parity": true,
+      "memory_frame_peak": 3104,
+      "payload_reference_gaps": 0
+    },
+    {
+      "capture": "CIC-DDoS-2019-Benign.pcap",
+      "http_parity": false,
+      "memory_frame_peak": 4096,
+      "payload_reference_gaps": 19820
+    },
+    {
+      "capture": "CIC-DDoS-2019-DNS.pcap",
+      "http_parity": true,
+      "memory_frame_peak": 0,
+      "payload_reference_gaps": 0
+    }
+  ],
+  "tests": {
+    "control_enabled_build": "PASS",
+    "native_and_ubsan_frame_pool": "PASS",
+    "native_and_ubsan_inherited": "PASS",
+    "python_regressions": 134
+  },
+  "version": "V11.18"
+}
