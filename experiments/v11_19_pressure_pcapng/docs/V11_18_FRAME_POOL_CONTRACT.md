@@ -1,0 +1,12 @@
+# V11.18 frame-reference ownership contract
+
+- **Admission:** CAS `FREE -> WRITING`; fill frame; increment generation; initialize `refs=1`; release-publish `READY`. A frame token is valid only for the exact generation and index with a nonnegative offset within the immutable length.
+- **Read:** The caller must own an active lease, either via the in-flight PacketRecord or an acquired TCP/fragment retention lease. `hfx_ref_pread` verifies `READY`, generation, refcount and length, returning failure for stale/recycled/truncated data. It does not execute or decode the payload.
+- **Retention:** Before a TCP segment is saved in `future[]` or `last_delivered`, or an IP fragment is saved in `refs[]`, call `hfx_ref_hold`. On flush, completion, stream quarantine, session close/reuse, fragment expiration and teardown, release each matching lease exactly once.
+- **Retirement:** On packet completion by both sorted analysis tracks, drop the PacketRecord's initial lease. The final reference decrements to zero and publishes `FREE`. The next capture worker may reuse only a free slot, incrementing generation. Stale tokens never authorize a new block.
+- **Capacity:** Each fixed block holds at most 65536 captured bytes; default count 512, configurable to 4096. Unsupported size or saturation never turns into a guessed HTTP event. Increment explicit `reference_gaps` and quarantine any matching in-progress stream.
+- **Ordering:** The live clock is locally sampled at receive. Packet ID contains run nonce, UTC timestamp, endpoints, protocol, capture source and monotonic sequence. The 64-second time directory and two 10s/15s sort tracks remain independent from frame-byte storage.
+- **Alarms:** AttackTargetPool candidate/alarm mode determines whether to acquire normal payload or only a prefix. A reference gap (resource pressure) is not an attack signal. No automatic mitigation or proof promotion occurs in the packet workers.
+- **Failure:** No silent generation wrap. When a reference cannot be acquired or a read fails, mark the L7 evidence incomplete; metadata accounting continues. A teardown with unreleased frame leases is an error. Whole-system crash persistence remains separate from this volatile pool.
+
+**Threat model:** untrusted frame bytes and timestamps; arbitrarily repeated endpoint tuples, IP/TCP fragmentation, overlapping segments, and delayed readers. The pool provides memory safety with generation and leases; it does not claim full evasion-resistant TCP semantics or measured wire-speed capture.
