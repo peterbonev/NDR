@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "capture": "CIC-DDoS-2019-WebDDoS.pcap",
+      "metrics": {
+        "frag_complete": 0,
+        "http_pairs": 186,
+        "http_requests": 186,
+        "http_responses": 186,
+        "metadata_drops": 0,
+        "read_errors": 0,
+        "records": 3104,
+        "tcp_sessions": 232,
+        "tls_alpn_present": 0,
+        "tls_client_hellos": 0,
+        "tls_encrypted_records": 0,
+        "tls_server_hellos": 0,
+        "tls_sni_present": 0,
+        "track_packets": [
+          3104,
+          3104
+        ]
+      },
+      "native_direct_equal": true,
+      "packet_records": 3104
+    },
+    {
+      "capture": "CIC-DDoS-2019-DNS.pcap",
+      "metrics": {
+        "frag_complete": 0,
+        "http_pairs": 0,
+        "http_requests": 0,
+        "http_responses": 0,
+        "metadata_drops": 0,
+        "read_errors": 0,
+        "records": 5268,
+        "tcp_sessions": 0,
+        "tls_alpn_present": 0,
+        "tls_client_hellos": 0,
+        "tls_encrypted_records": 0,
+        "tls_server_hellos": 0,
+        "tls_sni_present": 0,
+        "track_packets": [
+          5268,
+          5268
+        ]
+      },
+      "native_direct_equal": true,
+      "packet_records": 5268
+    },
+    {
+      "capture": "CIC-DDoS-2019-Benign.pcap",
+      "metrics": {
+        "frag_complete": 0,
+        "http_pairs": 83,
+        "http_requests": 100,
+        "http_responses": 85,
+        "metadata_drops": 0,
+        "read_errors": 0,
+        "records": 27725,
+        "tcp_sessions": 582,
+        "tls_alpn_present": 350,
+        "tls_client_hellos": 196,
+        "tls_encrypted_records": 4276,
+        "tls_server_hellos": 196,
+        "tls_sni_present": 196,
+        "track_packets": [
+          27725,
+          27725
+        ]
+      },
+      "native_direct_equal": true,
+      "packet_records": 27725
+    }
+  ],
+  "independent_original_pcapng_source": false,
+  "status": "NATIVE_PCAPNG_REAL_PAYLOAD_PARITY_PASS",
+  "total_packets": 36097
+}

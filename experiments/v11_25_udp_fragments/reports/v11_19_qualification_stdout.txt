@@ -1,0 +1,1 @@
+{"status": "OFFLINE_INTEGRATION_PASS_FOR_TESTED_CASES", "python_unittests": 145, "classic_capture_packets": 615437, "pcapng_packet_parity": 36097, "repeated_pressure_runs": 100, "repeated_retirement_leaks": 0}

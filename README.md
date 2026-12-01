@@ -1,8 +1,8 @@
 # HF-X NDR — Passive Network Detection and Evidence Memory
 
-## Current canonical development checkpoint — V11.24 (2026-12-01)
+## Current canonical development checkpoint — V11.25 (2026-12-01)
 
-Use [`experiments/v11_24_flow_pressure/`](experiments/v11_24_flow_pressure/) for the latest integrated source tree. Historical directories are preserved, not competing branches. V11.24 includes V11.23 TLS segmentation hardening and all inherited changes. `make test_flow_pool` passes targeted local native and sanitizer tests; full engine integration and real corpus requalification remain HOLD. No physical NIC qualification or independently proven attack windows. See the [stage report](experiments/v11_24_flow_pressure/REPORT_V11_24.md). The older status and publication index below are historical.
+Use [`experiments/v11_25_udp_fragments/`](experiments/v11_25_udp_fragments/) for the latest cumulative source tree. Historical directories are preserved, not competing branches. V11.25 includes V11.23 TLS and V11.24 bounded flow-pool changes plus source-integrated UDP fragment structural reconstruction. `make test_udp_fragment` passes targeted native and sanitizer tests; full engine, synthetic PCAP tests and real corpus requalification remain HOLD. No checksum verification, independently proven attack windows or physical NIC qualification. See the [stage report](experiments/v11_25_udp_fragments/REPORT_V11_25.md). Older status and publication index entries are historical.
 
 CPU-first, C11-oriented network detection research. The current material includes V10 adversarial-PCAP evaluation, V11 Stage 1 attack-vector ontology, schema-9 SSM corpus planning, and V11.2 real-PCAP qualification reports.
 

@@ -1,0 +1,23 @@
+{
+  "build": "PASS",
+  "captures": 15,
+  "http_events": 557,
+  "http_pairs": 269,
+  "http_requests": 286,
+  "http_responses": 271,
+  "limits": [
+    "offline classic PCAP only",
+    "no live full-frame acquisition",
+    "no TLS/HTTP2/HTTP3",
+    "bounded per-shard session and flow pools",
+    "no authoritative HyperROOT absorption"
+  ],
+  "native_ubsan": "PASS",
+  "pool_drops": 0,
+  "proven_real_attacks": 0,
+  "python_tests_passed": 128,
+  "source_records": 615437,
+  "tcp_stateful_sessions": 819,
+  "track_0": 615437,
+  "track_1": 615437
+}
