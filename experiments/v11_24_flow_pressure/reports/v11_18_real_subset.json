@@ -1,0 +1,150 @@
+{
+  "capture_labels": "NOT_INDEPENDENTLY_QUALIFIED",
+  "qualification": "OFFLINE_PCAP_BACKED_MEMORY_REPLAY_NOT_PHYSICAL_NIC",
+  "results": [
+    {
+      "capture": "CIC-DDoS-2019-WebDDoS.pcap",
+      "file_reference": {
+        "elapsed_s": 0.018,
+        "l7_status": "NO_REFERENCE_GAPS_OBSERVED",
+        "memory_frame_pool": {},
+        "mode": "file",
+        "paired": 186,
+        "pool_drops": 0,
+        "read_errors": 0,
+        "records": 3104,
+        "reference_gaps": 0,
+        "requests": 186,
+        "responses": 186,
+        "sessions": 232,
+        "track_packets": [
+          3104,
+          3104
+        ]
+      },
+      "http_parity": true,
+      "in_memory": {
+        "elapsed_s": 0.038,
+        "l7_status": "NO_REFERENCE_GAPS_OBSERVED",
+        "memory_frame_pool": {
+          "admission_misses": 0,
+          "oversized": 0,
+          "peak_live": 3104,
+          "read_failures": 0,
+          "remaining_live": 0,
+          "slots": 4096,
+          "stored": 3104
+        },
+        "mode": "memory",
+        "paired": 186,
+        "pool_drops": 0,
+        "read_errors": 0,
+        "records": 3104,
+        "reference_gaps": 0,
+        "requests": 186,
+        "responses": 186,
+        "sessions": 232,
+        "track_packets": [
+          3104,
+          3104
+        ]
+      }
+    },
+    {
+      "capture": "CIC-DDoS-2019-Benign.pcap",
+      "file_reference": {
+        "elapsed_s": 0.121,
+        "l7_status": "PARTIAL_HOLD",
+        "memory_frame_pool": {},
+        "mode": "file",
+        "paired": 83,
+        "pool_drops": 0,
+        "read_errors": 0,
+        "records": 27725,
+        "reference_gaps": 0,
+        "requests": 100,
+        "responses": 85,
+        "sessions": 582,
+        "track_packets": [
+          27725,
+          27725
+        ]
+      },
+      "http_parity": false,
+      "in_memory": {
+        "elapsed_s": 0.901,
+        "l7_status": "PARTIAL_HOLD",
+        "memory_frame_pool": {
+          "admission_misses": 19820,
+          "oversized": 0,
+          "peak_live": 4096,
+          "read_failures": 0,
+          "remaining_live": 0,
+          "slots": 4096,
+          "stored": 4096
+        },
+        "mode": "memory",
+        "paired": 25,
+        "pool_drops": 0,
+        "read_errors": 0,
+        "records": 27725,
+        "reference_gaps": 19820,
+        "requests": 29,
+        "responses": 25,
+        "sessions": 118,
+        "track_packets": [
+          27725,
+          27725
+        ]
+      }
+    },
+    {
+      "capture": "CIC-DDoS-2019-DNS.pcap",
+      "file_reference": {
+        "elapsed_s": 0.039,
+        "l7_status": "NO_REFERENCE_GAPS_OBSERVED",
+        "memory_frame_pool": {},
+        "mode": "file",
+        "paired": 0,
+        "pool_drops": 0,
+        "read_errors": 0,
+        "records": 5268,
+        "reference_gaps": 0,
+        "requests": 0,
+        "responses": 0,
+        "sessions": 0,
+        "track_packets": [
+          5268,
+          5268
+        ]
+      },
+      "http_parity": true,
+      "in_memory": {
+        "elapsed_s": 0.034,
+        "l7_status": "NO_REFERENCE_GAPS_OBSERVED",
+        "memory_frame_pool": {
+          "admission_misses": 0,
+          "oversized": 0,
+          "peak_live": 0,
+          "read_failures": 0,
+          "remaining_live": 0,
+          "slots": 4096,
+          "stored": 0
+        },
+        "mode": "memory",
+        "paired": 0,
+        "pool_drops": 0,
+        "read_errors": 0,
+        "records": 5268,
+        "reference_gaps": 0,
+        "requests": 0,
+        "responses": 0,
+        "sessions": 0,
+        "track_packets": [
+          5268,
+          5268
+        ]
+      }
+    }
+  ]
+}
