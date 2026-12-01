@@ -51,11 +51,12 @@ def validate_report(v,root,journal):
     need(rb[:8]==b'HFXNR16\x01' and jb[:8]==b'HFXJ15\0\1' and rb[32:48]==jb[16:32],'JOURNAL_BINDING')
     return nr
 
-def run(a):
+def run(a, source_gate=None):
     # No extra engine arguments accepted: no iface, kernel replay or live mode.
     need(a.pcap.is_file(), 'CAPTURE_MISSING')
     with a.pcap.open('rb') as f: magic=f.read(4)
     need(magic in (b'\xd4\xc3\xb2\xa1',b'\xa1\xb2\xc3\xd4',b'\x4d\x3c\xb2\xa1',b'\xa1\xb2\x3c\x4d',b'\x0a\x0d\x0d\x0a'), 'NOT_PCAP')
+    source=source_gate.inventory(a.pcap) if source_gate else None
     private_file(a.issuer);private_directory(a.run_dir.parent);private_directory(a.evidence_dir)
     a.run_dir.mkdir(mode=0o700) # no reuse of an old engine report/export
     root=a.run_dir/'root.bin';journal=a.run_dir/'journal.bin';sock=a.run_dir/'control.sock'
@@ -69,6 +70,11 @@ def run(a):
     need(r.returncode==0,'ENGINE_EXIT_NONZERO')
     v=json.loads((a.run_dir/'engine.json').read_text())
     nr=validate_report(v,root,journal)
+    if source_gate:
+        need(source==source_gate.inventory(a.pcap), 'CAPTURE_CHANGED_DURING_RUN')
+        source_gate.check_report(v,source)
+        source_gate.check_export_boot(root,journal)
+        (a.run_dir/'source_inventory.json').write_text(json.dumps(source,sort_keys=True)+'\n')
     if nr==0:
         return {'status':'NO_ADMITTED_EVIDENCE','recorded':v['recorded'],'engine_seconds':elapsed,'native_publication':False,'independent_labels':'NOT_QUALIFIED'}
     cmd=[str(a.publisher.resolve()),str(a.catalog.resolve()),str(a.forest),str(a.device),str(a.inode),str(a.limit),str(a.initial_root),str(a.issuer.resolve()),str(a.evidence_dir.resolve()),str(a.owner),str(root.resolve()),str(journal.resolve())]
@@ -85,7 +91,7 @@ def run(a):
     need(source==nr and staged<=source and published<=verified and verified>=source,'PUBLISHER_COUNT_MISMATCH')
     return {'status':'HISTORICAL_PUBLICATION_PASS','recorded':v['recorded'],'engine_seconds':elapsed,'publication_seconds':time.monotonic()-start,'source_records':source,'staged':staged,'verified':verified,'published':published,'independent_labels':'NOT_QUALIFIED'}
 
-def main():
+def main(source_gate=None):
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('engine','pcap','run-dir','publisher','catalog','issuer','evidence-dir'):
         p.add_argument('--'+k,type=Path,required=True)
@@ -96,7 +102,7 @@ def main():
         p.add_argument('--'+k,type=int,default=d)
     a=p.parse_args()
     try:
-        print(json.dumps(run(a),sort_keys=True));return 0
+        print(json.dumps(run(a,source_gate),sort_keys=True));return 0
     except (Hold,OSError,ValueError,KeyError,TypeError,subprocess.TimeoutExpired) as e:
         print(json.dumps({'status':'HOLD','reason':str(e),'publication_may_have_committed':True},sort_keys=True));return 1
 if __name__=='__main__':raise SystemExit(main())
