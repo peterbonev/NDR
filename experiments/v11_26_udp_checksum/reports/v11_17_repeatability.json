@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "captures": 15,
+  "packets": 615437,
+  "compared_fields": "all_result_fields_except_runtime_seconds",
+  "all_counters_match": true
+}

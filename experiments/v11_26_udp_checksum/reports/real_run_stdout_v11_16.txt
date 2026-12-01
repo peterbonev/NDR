@@ -1,0 +1,16 @@
+PASS CIC-DDoS-2019-Benign.pcap 27725 alarms 0 headers 0
+PASS CIC-DDoS-2019-SynFlood.pcap 26316 alarms 0 headers 0
+PASS CIC-DDoS-2019-DNS.pcap 5268 alarms 0 headers 0
+PASS CIC-DDoS-2019-UDPLag.pcap 22501 alarms 0 headers 0
+PASS CIC-DDoS-2019-WebDDoS.pcap 3104 alarms 0 headers 0
+PASS pkt.TCP.synflood.spoofed.pcap 37841 alarms 1 headers 36029
+PASS amp.TCP.reflection.SYNACK.pcap 8000 alarms 1 headers 5564
+PASS amp.UDP.DNSANY.pcap 12000 alarms 2 headers 9820
+PASS amp.UDP.memcached.ntp.cldap.pcap 29462 alarms 4 headers 24292
+PASS amp.UDP.snmp.src161.pcapng 4373 alarms 1 headers 3079
+PASS pkt.ICMP.largeempty.pcap 10000 alarms 1 headers 8889
+PASS pkt.UDP.fragmented.pcap 19774 alarms 1 headers 1441
+PASS ddostrace.20070804_134936.pcap.gz 166448 alarms 0 headers 0
+PASS ddostrace.20070804_135436.pcap.gz 108674 alarms 0 headers 0
+PASS ddostrace.20070804_135936.pcap.gz 133951 alarms 0 headers 0
+TOTAL 615437 alarm episodes 11 PASS True
