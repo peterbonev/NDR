@@ -22,7 +22,7 @@ build/history_unit: tests/history_unit.c $(SRC) $(HDR)
 build/history_unit_ubsan: tests/history_unit.c $(SRC) $(HDR)
 	mkdir -p build
 	$(CC) $(CFLAGS) -O1 -fsanitize=undefined -fno-sanitize-recover=all tests/history_unit.c -lm -o $@
-test: test_frame_pool test_pressure test_retirement pcapng_converter test_ipc test_root test_claim test_mailbox test_proof all ubsan build/timewheel_unit build/timewheel_unit_ubsan build/history_unit build/history_unit_ubsan build/attack_index_unit build/attack_index_unit_ubsan build/target_recycle_unit build/target_recycle_unit_ubsan
+test: integration_build test_frame_pool test_pressure test_retirement pcapng_converter test_ipc test_root test_claim test_mailbox test_proof all ubsan build/timewheel_unit build/timewheel_unit_ubsan build/history_unit build/history_unit_ubsan build/attack_index_unit build/attack_index_unit_ubsan build/target_recycle_unit build/target_recycle_unit_ubsan
 	./build/attack_index_unit
 	./build/attack_index_unit_ubsan
 	./build/target_recycle_unit

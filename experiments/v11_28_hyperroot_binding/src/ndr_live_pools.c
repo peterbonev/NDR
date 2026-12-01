@@ -735,22 +735,25 @@ static int capture_pcap(Engine *e,const char *path,int worker){
     if(e->l7_memory && !scratch){fclose(f);return -1;}
     while(1){
         uint8_t ph[16];size_t rd=fread(ph,1,16,f);
-        if(!rd)break;
-        if(rd!=16){fprintf(stderr,"truncated PCAP record header %s\n",path);fclose(f);return -1;}
+        if(!rd){
+            if(ferror(f)){fprintf(stderr,"PCAP record header read error %s\n",path);free(scratch);fclose(f);return -1;}
+            break;
+        }
+        if(rd!=16){fprintf(stderr,"truncated PCAP record header %s\n",path);free(scratch);fclose(f);return -1;}
         uint32_t sec=rd32(ph,le),frac=rd32(ph+4,le),caplen=rd32(ph+8,le),wire=rd32(ph+12,le);
-        if(caplen>MAX_FRAME||!wire||caplen>wire){fprintf(stderr,"invalid PCAP caplen %s\n",path);fclose(f);return -1;}
-        if(frac>=(ns?1000000000u:1000000u)){fprintf(stderr,"invalid PCAP subsecond %s\n",path);fclose(f);return -1;}
+        if(caplen>MAX_FRAME||!wire||caplen>wire){fprintf(stderr,"invalid PCAP caplen %s\n",path);free(scratch);fclose(f);return -1;}
+        if(frac>=(ns?1000000000u:1000000u)){fprintf(stderr,"invalid PCAP subsecond %s\n",path);free(scratch);fclose(f);return -1;}
         uint64_t capture_ns=(uint64_t)sec*UINT64_C(1000000000)+(uint64_t)frac*(ns?1u:1000u);
         uint64_t utc=nsclock(CLOCK_REALTIME),mono=nsclock(CLOCK_MONOTONIC);
         off_t frame_off=ftello(f);
-        if(frame_off<0){fclose(f);return -1;}
+        if(frame_off<0){free(scratch);fclose(f);return -1;}
         uint32_t take=0;
         bool precise=pcap_precise_header(f,prefix,caplen,dlt,&take);
         if(!precise){
             /* Unsupported or malformed: preserve the old inspection prefix. */
             uint32_t fallback=caplen>PREFIX?PREFIX:caplen;
             if(take<fallback&&fread(prefix+take,1,fallback-take,f)!=fallback-take){
-                fprintf(stderr,"truncated PCAP packet %s\n",path);fclose(f);return -1;
+                fprintf(stderr,"truncated PCAP packet %s\n",path);free(scratch);fclose(f);return -1;
             }
             take=fallback;
         }
@@ -760,14 +763,14 @@ static int capture_pcap(Engine *e,const char *path,int worker){
             /* Preserve previous metadata parser prefix for normal processing. */
             uint32_t extended=caplen>PREFIX?PREFIX:caplen;
             if(take<extended&&fread(prefix+take,1,extended-take,f)!=extended-take){
-                fprintf(stderr,"truncated PCAP packet %s\n",path);fclose(f);return -1;
+                fprintf(stderr,"truncated PCAP packet %s\n",path);free(scratch);fclose(f);return -1;
             }
             take=extended;
         }
         uint32_t remain=caplen-take;
         off_t cursor=ftello(f);
         if(cursor<0 || (uint64_t)cursor>file_bytes || (uint64_t)remain>file_bytes-(uint64_t)cursor){
-            fprintf(stderr,"truncated PCAP record data %s\n",path);fclose(f);return -1;
+            fprintf(stderr,"truncated PCAP record data %s\n",path);free(scratch);fclose(f);return -1;
         }
         uint32_t fetched=take;
         uint8_t *full_frame=NULL;
@@ -779,13 +782,13 @@ static int capture_pcap(Engine *e,const char *path,int worker){
         }
         if(header_only){
             if(remain && fseeko(f,(off_t)remain,SEEK_CUR)){
-                fprintf(stderr,"seek failed %s\n",path);fclose(f);return -1;
+                fprintf(stderr,"seek failed %s\n",path);free(scratch);fclose(f);return -1;
             }
         }else{
             uint8_t discard[8192];
             while(remain){
                 uint32_t count=remain>sizeof discard?(uint32_t)sizeof discard:remain;
-                if(fread(discard,1,count,f)!=count){fprintf(stderr,"normal read failed %s\n",path);fclose(f);return -1;}
+                if(fread(discard,1,count,f)!=count){fprintf(stderr,"normal read failed %s\n",path);free(scratch);fclose(f);return -1;}
                 remain-=count;fetched+=count;
             }
         }
@@ -1036,7 +1039,7 @@ int main(int argc,char **argv){
     for(uint32_t i=0;i<e->cap;i++)if(atomic_load_explicit(&e->slots[i].state,memory_order_acquire)!=CAP_FREE)unrecycled++;
     uint64_t pkt[TRACKS]={0},wire[TRACKS]={0},syn[TRACKS]={0},bad[TRACKS]={0},sumcheck[TRACKS]={0};
     printf("{\"status\":\"%s\",\"pipeline\":\"lock_free_fixed_slot_pool\",\"capture_workers\":%d,\"sort_workers\":%u,\"analyze_workers\":%u,\"slots\":%u,",
-        (atomic_load(&e->session_skips)||unrecycled||atomic_load(&e->retire_errors))?"INCOMPLETE":"COMPLETE",ncap,2*e->n_shards,2*e->n_shards,e->cap);
+        (atomic_load(&e->session_skips)||atomic_load(&e->clock_failures)||unrecycled||atomic_load(&e->retire_errors))?"INCOMPLETE":"COMPLETE",ncap,2*e->n_shards,2*e->n_shards,e->cap);
     printf("\"pool_index\":\"sparse_64_second_time_wheel_with_fallback\",\"pool_bitmap_words_scanned\":%" PRIu64 ",",atomic_load(&e->bitmap_scans));
     printf("\"time_directory\":{\"seconds\":%u,\"assigned\":%" PRIu64 ",\"bucket_reuses\":%" PRIu64 ","
            "\"fallback_assignments\":%" PRIu64 ",\"slot_words_scanned\":%" PRIu64 ",\"summary_words_scanned\":%" PRIu64 "},",
@@ -1047,6 +1050,7 @@ int main(int argc,char **argv){
     printf("\"local_receive_timestamps\":true,\"packet_id_fields\":[\"run_nonce\",\"receive_utc_ns\",\"src_ip\",\"src_port\",\"dst_ip\",\"dst_port\",\"protocol\",\"capture_source\",\"capture_interface\",\"capture_section\",\"ingress_sequence\"],");
     printf("\"recorded\":%" PRIu64 ",\"pool_drops\":%" PRIu64 ",\"capture_errors\":%" PRIu64 ",\"invalid_network_headers\":%" PRIu64 ",\"source_snaplen_truncated_records\":%" PRIu64 ",\"prefix_skipped_bytes\":%" PRIu64 ",\"kernel_drops\":%" PRIu64 ",",
         atomic_load(&e->accepted),atomic_load(&e->dropped),atomic_load(&e->session_skips),atomic_load(&e->invalid),atomic_load(&e->pcap_truncated),atomic_load(&e->prefix_skipped_bytes),atomic_load(&e->live_loss_kernel));
+    printf("\"clock_failures\":%" PRIu64 ",",atomic_load(&e->clock_failures));
     printf("\"capture_formats\":{\"direct_native_pcapng_packets\":%" PRIu64 ",\"native_pcapng_sections\":%" PRIu64 ",\"opaque_blocks\":%" PRIu64 ",\"pcapng_full_block_validation\":true},",
            atomic_load(&e->native_pcapng_frames),atomic_load(&e->native_pcapng_sections),atomic_load(&e->native_pcapng_opaque));
     printf("\"immediate\":{\"packets\":%" PRIu64 ",\"bytes\":%" PRIu64 ",\"tcp_syn\":%" PRIu64 "},",
@@ -1238,7 +1242,7 @@ int main(int argc,char **argv){
     hfx_ai_report(&e->attack_index);
     hfx_history_report(&e->history);
     printf("}\n");
-    int rc=atomic_load(&e->session_skips)?1:0;
+    int rc=(atomic_load(&e->session_skips)||atomic_load(&e->clock_failures))?1:0;
     if(pkt[0]!=pkt[1]||pkt[0]!=atomic_load(&e->accepted)||atomic_load(&e->dropped)||unrecycled||atomic_load(&e->retire_errors))rc=1;
     for(unsigned i=0;i<e->n_shards;i++){
         free(e->occupied[i]);
