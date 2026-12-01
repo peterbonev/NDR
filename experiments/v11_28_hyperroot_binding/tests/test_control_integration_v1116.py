@@ -13,6 +13,14 @@ from inspect_root_export import inspect,Hold
 from ndr_control_cli import request_claim,submit
 
 class ControlIntegration(unittest.TestCase):
+    engine=HERE/'build/ndr_live_pools_control'
+    def capture_preflight(self,capture):
+        """Optional qualification hook; default regression behavior unchanged."""
+        return None
+    def closed_export(self,capture,source_before,root,journal,pub,report):
+        """Test-only hook after successful process exit and independent inspection."""
+        pass
+
     def test_synthetic_external_proof_transport_and_durable_root(self):
         with tempfile.TemporaryDirectory() as td:
             base=Path(td)
@@ -28,9 +36,10 @@ class ControlIntegration(unittest.TestCase):
             pub.write_bytes(pubkey);pub.chmod(0o600)
             # Keep source PCAP strictly local, not in publication.
             capture=base/'traffic.pcap';capture.write_bytes(pcaps([frame()]*4800))
+            source_before=self.capture_preflight(capture)
             sock=privdir/'proof.sock';claim=privdir/'claim.sock'
             journal=privdir/'evidence.bin';root=privdir/'root.bin'
-            cmd=[str(HERE/'build/ndr_live_pools_control'),'--pcap',str(capture),
+            cmd=[str(self.engine),'--pcap',str(capture),
                  '--slots','8192','--reorder-ms','0','--pace-us','600',
                  '--candidate-gates','--candidate-pps','10',
                  '--candidate-min-bytes','256','--candidate-peer-bits','1',
@@ -76,6 +85,7 @@ class ControlIntegration(unittest.TestCase):
                 proof=inspect(root,pubkey,journal)
                 self.assertEqual(proof['status'],'PASS')
                 self.assertEqual(proof['pattern_roots']['G02'],1)
+                self.closed_export(capture,source_before,root,journal,pub,obj)
                 # Negative controls: mismatched signer, journal and torn tail.
                 with self.assertRaises(Hold):inspect(root,b'\0'*32,journal)
                 orig=root.read_bytes()
