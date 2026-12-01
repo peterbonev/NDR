@@ -1,8 +1,8 @@
 # HF-X NDR — Passive Network Detection and Evidence Memory
 
-## Current canonical development checkpoint — V11.27 (2026-12-01)
+## Current canonical development checkpoint — V11.28 (2026-12-01)
 
-Use [`experiments/v11_27_dns_meta/`](experiments/v11_27_dns_meta/) for the latest cumulative source tree. Historical directories are preserved, not competing branches. V11.27 adds a bounded DNS parser and transaction correlation for fragmented and direct UDP/53. `make test_dns_meta` passes targeted native and sanitizer tests; full engine, synthetic PCAP tests and real corpus requalification remain HOLD. General HyperROOT integration, independently proven attack windows and physical NIC qualification remain pending. See the [stage report](experiments/v11_27_dns_meta/REPORT_V11_27.md). Older status and publication index entries are historical.
+Use [`experiments/v11_28_hyperroot_binding/`](experiments/v11_28_hyperroot_binding/) for the latest cumulative checkpoint. The NDR packet-path source is inherited unchanged from V11.27. V11.28 implements and tests the native identity-binding adapter in [the pinned HyperROOT upstream commit](https://github.com/peterbonev/hyperroot/commit/db88f1d66dbb5bd8d9ec18179b3aa7b5db1ccfab). Native unit and synthetic signed-fixture integration PASS; full NDR engine, general forest persistence and real corpus HOLD. See the [stage report](experiments/v11_28_hyperroot_binding/REPORT_V11_28.md). Historical directories and publication index entries are preserved.
 
 CPU-first, C11-oriented network detection research. The current material includes V10 adversarial-PCAP evaluation, V11 Stage 1 attack-vector ontology, schema-9 SSM corpus planning, and V11.2 real-PCAP qualification reports.
 

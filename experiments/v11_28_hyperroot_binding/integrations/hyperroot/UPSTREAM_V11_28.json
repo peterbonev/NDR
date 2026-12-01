@@ -1,0 +1,26 @@
+{
+  "stage": "V11.28",
+  "ndr_parent": "5bc9fd893d46a9c385286f3a7e656efffaf5eaf8",
+  "upstream": {
+    "repository": "peterbonev/hyperroot",
+    "commit": "db88f1d66dbb5bd8d9ec18179b3aa7b5db1ccfab",
+    "local_gate": "make test-ndr-binding",
+    "authoritative_files": [
+      "include/hr_ndr_binding.h",
+      "src/foundation/hr_ndr_binding.c",
+      "src/foundation/hr_ndr_evidence.c",
+      "tests/c/test_hr_ndr_binding.c",
+      "tests/py/test_hr_ndr_binding_v1128.py"
+    ]
+  },
+  "status": {
+    "native_unit": "PASS",
+    "signed_fixture_integration": "PASS",
+    "general_forest_persistence": "HOLD",
+    "full_ndr_engine": "HOLD",
+    "real_corpus": "HOLD",
+    "physical_nic": "DEFERRED"
+  },
+  "synthetic_records": 6,
+  "real_proven_attack_windows": 0
+}
