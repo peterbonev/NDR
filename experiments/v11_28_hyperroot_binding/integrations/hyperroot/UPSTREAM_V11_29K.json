@@ -1,0 +1,22 @@
+{
+  "stage": "V11.29K",
+  "upstream": {
+    "repository": "peterbonev/hyperroot",
+    "branch": "ndr-v11-29-reservation",
+    "commit": "2507b7ebbb98e1fd4dadf7531364b0a0569af14e",
+    "manifest": "UPSTREAM_V11_29K.blobs",
+    "qualification": "python3 tools/qualify_forest_v1129k.py"
+  },
+  "build": {
+    "script": "build_forest_v1129k.sh",
+    "local": "PASS",
+    "modified_upstream_header": "HOLD"
+  },
+  "status": {
+    "publication_recovery": "COMPONENT_PASS",
+    "canonical_forest": "HOLD",
+    "production_ndr_engine": "HOLD",
+    "independently_labeled_pcap": "HOLD",
+    "physical_nic": "DEFERRED"
+  }
+}
