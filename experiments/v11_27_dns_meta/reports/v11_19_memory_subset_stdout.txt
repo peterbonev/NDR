@@ -1,0 +1,1 @@
+{"captures": 3, "matched_http": [true, false, true], "memory_reference_gaps": [0, 19820, 0]}

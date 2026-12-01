@@ -1,8 +1,8 @@
 # HF-X NDR — Passive Network Detection and Evidence Memory
 
-## Current canonical development checkpoint — V11.26 (2026-12-01)
+## Current canonical development checkpoint — V11.27 (2026-12-01)
 
-Use [`experiments/v11_26_udp_checksum/`](experiments/v11_26_udp_checksum/) for the latest cumulative source tree. Historical directories are preserved, not competing branches. V11.26 includes V11.23–V11.25 and adds reference-stream UDP checksum validation and section-aware fragment provenance. `make test_udp_checksum` passes targeted native and sanitizer tests; full engine, synthetic PCAP tests and real corpus requalification remain HOLD. DNS correlation, independently proven attack windows and physical NIC qualification remain pending. See the [stage report](experiments/v11_26_udp_checksum/REPORT_V11_26.md). Older status and publication index entries are historical.
+Use [`experiments/v11_27_dns_meta/`](experiments/v11_27_dns_meta/) for the latest cumulative source tree. Historical directories are preserved, not competing branches. V11.27 adds a bounded DNS parser and transaction correlation for fragmented and direct UDP/53. `make test_dns_meta` passes targeted native and sanitizer tests; full engine, synthetic PCAP tests and real corpus requalification remain HOLD. General HyperROOT integration, independently proven attack windows and physical NIC qualification remain pending. See the [stage report](experiments/v11_27_dns_meta/REPORT_V11_27.md). Older status and publication index entries are historical.
 
 CPU-first, C11-oriented network detection research. The current material includes V10 adversarial-PCAP evaluation, V11 Stage 1 attack-vector ontology, schema-9 SSM corpus planning, and V11.2 real-PCAP qualification reports.
 

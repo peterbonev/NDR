@@ -1,0 +1,28 @@
+{
+  "classic_capture_packets": 615437,
+  "exclusion": "physical NIC, verified attack labels, upstream HyperROOT absorption",
+  "full_architecture_complete": false,
+  "http_pairs": 269,
+  "http_requests": 286,
+  "http_responses": 271,
+  "independent_attack_proof": "0 real incidents",
+  "memory_subset_gaps": [
+    0,
+    19820,
+    0
+  ],
+  "metadata_packet_pool_drops": 0,
+  "native_ubsan_frame_pressure_and_retirement": "PASS",
+  "pcapng_converter": "SHB_IDB_EPB_TIMESTAMPED_OFFLINE_CONVERTER_NOT_NATIVE_ENGINE",
+  "pcapng_packet_parity": 36097,
+  "pcapng_real_source": "classic PCAP repacked into synthetic PCAPNG; NOT independent PCAPNG corpus",
+  "physical_capture": "NOT_TESTED",
+  "python_unittests": 145,
+  "repeated_pressure_packet_observations": 2772500,
+  "repeated_pressure_runs": 100,
+  "repeated_retirement_leaks": 0,
+  "status": "OFFLINE_INTEGRATION_PASS_FOR_TESTED_CASES",
+  "tcp_sessions": 819,
+  "trusted_control_build": "PASS",
+  "version": "V11.19"
+}
