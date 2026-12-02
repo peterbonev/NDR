@@ -1,0 +1,53 @@
+{
+  "schema": "hfx.ndr.engine.overlay.v1",
+  "base_ref": "a8d9576c6798e38b1bad312d54c8e449c21872b0",
+  "files": [
+    {
+      "path": "src/ndr_live_pools.c",
+      "base_blob": "503a75e3a9ad62e4865f77a38cf2d94ad2955d53",
+      "result_blob": "6751144ee0bc2c3264374ea7f69ee6da42676e20",
+      "replacements": [
+        [
+          "#include \"ndr_attack_index.h\"",
+          "#include \"ndr_attack_index.h\"\n#include \"ndr_mode_policy.h\""
+        ],
+        [
+          "    Monitor monitor;\n    HfxAttackIndex attack_index;",
+          "    Monitor monitor;\n    HfxModeConfig mode;\n    HfxAttackIndex attack_index;"
+        ],
+        [
+          "        else if(!strcmp(argv[i],\"--iface\")&&i+1<argc)e->iface=argv[++i];",
+          "        else if(!strcmp(argv[i],\"--iface\")&&i+1<argc)e->iface=argv[++i];\n        else if(!strcmp(argv[i],\"--forensic-mode\")&&i+1<argc){\n            if(!hfx_mode_parse(&e->mode,argv[++i])){fprintf(stderr,\"invalid or duplicate forensic mode\\n\");return 2;}\n        }"
+        ],
+        [
+          "    if((e->l7_enabled && e->iface && !e->l7_memory) ||",
+          "    /* V11.30A: the experimental rate-only test path remains explicit.\n     * Operational multi-signal candidate detection is the normal default. */\n    if(!e->monitor.threshold_pps)e->monitor.candidate_gates=true;\n    bool legacy_authority=false;\n#ifdef HFX_CONTROL_ENABLED\n    legacy_authority=e->control_socket||e->control_pubkey||e->control_journal||e->control_root||\n                     e->claim_socket||e->runtime_key;\n#endif\n    /* Do not enable ON until full immutable capture and durable sealing are\n     * wired and qualified. Never silently fall back to OFF. */\n    HfxModeStart mode_start=hfx_mode_start(&e->mode,legacy_authority,false);\n    if(mode_start!=HFX_MODE_READY){\n        fprintf(stderr,\"NDR mode HOLD: %s\\n\",mode_start==HFX_MODE_FORENSIC_UNREADY?\n                \"forensic preservation subsystem not qualified\":\n                mode_start==HFX_MODE_AUTHORITY_DISABLED?\"legacy authority disabled in operational mode\":\"bad mode configuration\");\n        return 2;\n    }\n    if((e->l7_enabled && e->iface && !e->l7_memory) ||"
+        ],
+        [
+          "        bool header_only=monitor_before_read(&e->monitor,&peek,monitor_event_ns(&e->monitor,capture_ns,mono));",
+          "        HfxModePlan plan=hfx_mode_plan(e->mode.mode,\n            monitor_before_read(&e->monitor,&peek,monitor_event_ns(&e->monitor,capture_ns,mono)),false);\n        bool header_only=plan.header_analysis;"
+        ],
+        [
+          "        if(header_only){\n            if(remain && fseeko(f,(off_t)remain,SEEK_CUR)){",
+          "        if(plan.allow_payload_skip){\n            if(remain && fseeko(f,(off_t)remain,SEEK_CUR)){"
+        ],
+        [
+          "    bool headers=monitor_before_read(&e->monitor,&probe,monitor_event_ns(&e->monitor,capture_ns,mono));",
+          "    HfxModePlan plan=hfx_mode_plan(e->mode.mode,\n        monitor_before_read(&e->monitor,&probe,monitor_event_ns(&e->monitor,capture_ns,mono)),false);\n    bool headers=plan.header_analysis;"
+        ],
+        [
+          "        bool header_only=monitor_before_read(&e->monitor,&probe,mono);\n        size_t requested=(e->l7_memory&&!header_only)?HFX_FP_FRAME_BYTES:sizeof prefix;\n        uint8_t *data=(e->l7_memory&&!header_only)?frame:prefix;",
+          "        HfxModePlan plan=hfx_mode_plan(e->mode.mode,monitor_before_read(&e->monitor,&probe,mono),false);\n        bool header_only=plan.header_analysis;\n        size_t requested=(e->l7_memory&&!plan.allow_payload_skip)?HFX_FP_FRAME_BYTES:sizeof prefix;\n        uint8_t *data=(e->l7_memory&&!plan.allow_payload_skip)?frame:prefix;"
+        ],
+        [
+          "    printf(\"]},\\\"equal_track_count\\\":%s,\",pkt[0]==pkt[1]?\"true\":\"false\");",
+          "    printf(\"]},\\\"equal_track_count\\\":%s,\",pkt[0]==pkt[1]?\"true\":\"false\");\n    printf(\"\\\"operational_ndr\\\":{\\\"forensic_mode\\\":\\\"off\\\",\\\"detection_requires_signature\\\":false,\"\n           \"\\\"forensic_capture_ready\\\":false,\\\"candidate_is_confirmed_attack\\\":false,\"\n           \"\\\"operational_alarm_openings\\\":%\" PRIu64 \"},\",atomic_load(&e->monitor.transitions_open));"
+        ],
+        [
+          "    printf(\"\\\"proof_admission\\\":{\\\"mode\\\":\\\"DETACHED_ED25519_V11_13\\\",\\\"live_bridge\\\":\\\"DISABLED\\\",\\\"proven_attack_windows\\\":0,\\\"auto_mitigation\\\":false,\\\"source_ip_is_proof\\\":false},\");",
+          "    printf(\"\\\"proof_admission\\\":{\\\"mode\\\":\\\"OPTIONAL_FORENSIC_DISABLED\\\",\\\"live_bridge\\\":\\\"DISABLED\\\",\\\"proven_attack_windows\\\":0,\\\"auto_mitigation\\\":false,\\\"source_ip_is_proof\\\":false},\");"
+        ]
+      ]
+    }
+  ]
+}
