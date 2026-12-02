@@ -1,0 +1,10 @@
+MODE native
+PASS 65536 direct fast dispatches; zero forensic admissions, identical callback and context, unchanged bytes
+PASS forensic default, unready HOLD, ABI version/size gates, raw copy before base, pool-full and bad-input fallback preserve NDR result
+MODE ubsan
+PASS 65536 direct fast dispatches; zero forensic admissions, identical callback and context, unchanged bytes
+PASS forensic default, unready HOLD, ABI version/size gates, raw copy before base, pool-full and bad-input fallback preserve NDR result
+MODE asan
+PASS 65536 direct fast dispatches; zero forensic admissions, identical callback and context, unchanged bytes
+PASS forensic default, unready HOLD, ABI version/size gates, raw copy before base, pool-full and bad-input fallback preserve NDR result
+PASS standalone fast ABI, no forensic or crypto linkage
