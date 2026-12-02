@@ -1,0 +1,16 @@
+MODE native
+PASS real decorator + worker + journal: 256 frames, 4 producers, exact bytes and metadata, once per sequence; 256 direct FAST callbacks
+PASS real stalled fsync: 4 NDR callbacks, one frame durable, 2 scoped losses durable, 1 unlogged overflow, no premature ACK
+PASS real writer injected fsync failure: zero durable frame ACKs, 2 durable uncertainty records, NDR result unchanged
+MODE ubsan
+PASS real decorator + worker + journal: 256 frames, 4 producers, exact bytes and metadata, once per sequence; 256 direct FAST callbacks
+PASS real stalled fsync: 4 NDR callbacks, one frame durable, 2 scoped losses durable, 1 unlogged overflow, no premature ACK
+PASS real writer injected fsync failure: zero durable frame ACKs, 2 durable uncertainty records, NDR result unchanged
+MODE asan
+PASS real decorator + worker + journal: 256 frames, 4 producers, exact bytes and metadata, once per sequence; 256 direct FAST callbacks
+PASS real stalled fsync: 4 NDR callbacks, one frame durable, 2 scoped losses durable, 1 unlogged overflow, no premature ACK
+PASS real writer injected fsync failure: zero durable frame ACKs, 2 durable uncertainty records, NDR result unchanged
+MODE tsan
+PASS real decorator + worker + journal: 256 frames, 4 producers, exact bytes and metadata, once per sequence; 256 direct FAST callbacks
+PASS real stalled fsync: 4 NDR callbacks, one frame durable, 2 scoped losses durable, 1 unlogged overflow, no premature ACK
+PASS real writer injected fsync failure: zero durable frame ACKs, 2 durable uncertainty records, NDR result unchanged

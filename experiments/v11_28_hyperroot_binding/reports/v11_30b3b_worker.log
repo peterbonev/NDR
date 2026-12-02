@@ -1,0 +1,24 @@
+MODE native
+PASS 128 isolated wakeups and 1000 burst notifications; shutdown drains all 1128 frame work items
+PASS 4 concurrent producers, 4096 frame work items and 4096 scoped loss records, exact-once delivery
+PASS stalled cold consumer, bounded loss pool overflow, invalid scope rejected, ingress work continues
+PASS failed loss persistence, explicit overflow/invalid accounting, 1001 frame work items drained
+PASS one interrupted notification retried; injected wakeup failure is sticky; unconditional shutdown wake drains backlog
+MODE ubsan
+PASS 128 isolated wakeups and 1000 burst notifications; shutdown drains all 1128 frame work items
+PASS 4 concurrent producers, 4096 frame work items and 4096 scoped loss records, exact-once delivery
+PASS stalled cold consumer, bounded loss pool overflow, invalid scope rejected, ingress work continues
+PASS failed loss persistence, explicit overflow/invalid accounting, 1001 frame work items drained
+PASS one interrupted notification retried; injected wakeup failure is sticky; unconditional shutdown wake drains backlog
+MODE asan
+PASS 128 isolated wakeups and 1000 burst notifications; shutdown drains all 1128 frame work items
+PASS 4 concurrent producers, 4096 frame work items and 4096 scoped loss records, exact-once delivery
+PASS stalled cold consumer, bounded loss pool overflow, invalid scope rejected, ingress work continues
+PASS failed loss persistence, explicit overflow/invalid accounting, 1001 frame work items drained
+PASS one interrupted notification retried; injected wakeup failure is sticky; unconditional shutdown wake drains backlog
+MODE tsan
+PASS 128 isolated wakeups and 1000 burst notifications; shutdown drains all 1128 frame work items
+PASS 4 concurrent producers, 4096 frame work items and 4096 scoped loss records, exact-once delivery
+PASS stalled cold consumer, bounded loss pool overflow, invalid scope rejected, ingress work continues
+PASS failed loss persistence, explicit overflow/invalid accounting, 1001 frame work items drained
+PASS one interrupted notification retried; injected wakeup failure is sticky; unconditional shutdown wake drains backlog
