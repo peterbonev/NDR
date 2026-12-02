@@ -1,0 +1,96 @@
+{
+  "schema": "hfx.ndr.engine.overlay.v1",
+  "base_ref": "e0db2fb7bbc177b545adc28ff0decda23010e0c2",
+  "files": [
+    {
+      "path": "src/ndr_attack_index.h",
+      "base_blob": "abe787c46483a5b1757275c7b6a1032fb0e3dbd2",
+      "result_blob": "40f0132e61a8df0fcce3c25851de9bd84412b31e",
+      "replacements": [
+        [
+          "#include <sys/random.h>",
+          "#include <sys/random.h>\n#include \"ndr_incident_witness.h\""
+        ],
+        [
+          "    HfxTarget *targets;\n    HfxSource *sources;",
+          "    HfxTarget *targets;\n    HfxSource *sources;\n    HfxWitnessBank *witness; /* opt-in, single offline ingress writer */"
+        ],
+        [
+          "    if(!a||!a->targets||!active)return;\n    HfxTargetKey key;if(!hfx_ai_target_key(p,&key))return;\n    HfxTarget *t=hfx_ai_target_find_at(a,&key,true,event_ns);\n    if(!t)return;",
+          "    if(!a||!a->targets||!active)return;\n    HfxTargetKey key;if(!hfx_ai_target_key(p,&key)){if(a->witness)hfx_w_fail(a->witness);return;}\n    HfxTarget *t=hfx_ai_target_find_at(a,&key,true,event_ns);\n    if(!t){if(a->witness)hfx_w_fail(a->witness);return;}"
+        ],
+        [
+          "    atomic_fetch_or_explicit(&t->active_vectors,vector,memory_order_release);\n    if(first){",
+          "    if(a->witness){\n        HfxWitnessBank *b=a->witness;\n        if(vecid>=3)hfx_w_fail(b);\n        else{\n            uint64_t state=atomic_load_explicit(&t->episode_state[vecid],memory_order_acquire);\n            uint32_t slot=(uint32_t)(t-a->targets);\n            if(!(state&1u)||!(state>>1))hfx_w_fail(b);\n            else if(first){\n                HfxWitnessEndpoint ep={.ip_version=key.ip_version,.protocol=key.protocol,\n                    .kind=key.kind,.port=key.port};\n                memcpy(ep.ip,key.ip,16);\n                uint64_t id;\n                (void)hfx_w_open_bound(b,slot,vector,t->generation,state>>1,event_ns,&ep,&id);\n            }else (void)hfx_w_observe(b,slot,vector,t->generation,state>>1,event_ns);\n        }\n    }\n    atomic_fetch_or_explicit(&t->active_vectors,vector,memory_order_release);\n    if(first){"
+        ],
+        [
+          "                    &state,state&~UINT64_C(1),memory_order_acq_rel,memory_order_acquire))break;",
+          "                    &state,state&~UINT64_C(1),memory_order_acq_rel,memory_order_acquire)){\n                    if(a->witness)(void)hfx_w_close_reason(a->witness,(uint32_t)(t-a->targets),\n                        vector,t->generation,state>>1,HFX_W_QUIET);\n                    break;\n                }"
+        ],
+        [
+          "static void hfx_ai_report(const HfxAttackIndex *a){",
+          "/* Called only after the single ingress worker has joined. No new epochs. */\nstatic bool hfx_ai_witness_eof(HfxAttackIndex *a){\n    HfxWitnessBank *b=a->witness;\n    if(!hfx_w_ready(b))return false;\n    for(size_t i=0;i<b->used;i++){\n        HfxWitnessRecord *r=&b->records[i];\n        unsigned state=atomic_load_explicit(&r->state,memory_order_acquire);\n        if(state==HFX_W_CLOSED)continue;\n        if(state!=HFX_W_OPEN||r->target_slot>=HFX_TARGET_CAP)return hfx_w_fail(b);\n        HfxTarget *t=&a->targets[r->target_slot];unsigned vi=hfx_w_vector(r->vector);\n        if(vi>=3||!hfx_ai_target_pin(t))return hfx_w_fail(b);\n        bool match=t->generation==r->generation&&\n            atomic_load_explicit(&t->episode_state[vi],memory_order_acquire)==((r->epoch<<1)|1u)&&\n            (atomic_load_explicit(&t->active_vectors,memory_order_acquire)&r->vector)&&\n            t->key.ip_version==r->endpoint.ip_version&&t->key.protocol==r->endpoint.protocol&&\n            t->key.kind==r->endpoint.kind&&t->key.port==r->endpoint.port&&\n            !memcmp(t->key.ip,r->endpoint.ip,16);\n        hfx_ai_target_unpin(t);\n        if(!match||!hfx_w_close_reason(b,r->target_slot,r->vector,r->generation,r->epoch,HFX_W_EOF))\n            return hfx_w_fail(b);\n    }\n    return hfx_w_ready(b);\n}\n/* Diagnostic unsigned report, not a proof or persistent publication. */\nstatic void hfx_ai_witness_report(const HfxAttackIndex *a){\n    const HfxWitnessBank *b=a->witness;\n    if(!b)return;\n    printf(\"\\\"incident_witness\\\":{\\\"enabled\\\":true,\\\"status\\\":\\\"%s\\\",\\\"signed\\\":false,\\\"capture_sha256\\\":\\\"\",\n        hfx_w_ready(b)?\"COMPLETE_UNSIGNED\":\"HOLD\");\n    for(size_t j=0;j<32;j++)printf(\"%02x\",(unsigned)b->capture_sha[j]);\n    printf(\"\\\",\\\"records\\\":[\");\n    if(hfx_w_ready(b))for(size_t i=0;i<b->used;i++){\n        const HfxWitnessRecord *r=&b->records[i];HfxWitnessSnapshot s;\n        if(!hfx_w_read(b,(uint64_t)i+1u,r->target_slot,r->vector,r->generation,r->epoch,\n                       b->capture_sha,b->nonce,HFX_W_CLOSED,&s))break;\n        if(i)printf(\",\");\n        printf(\"{\\\"witness_id\\\":%\" PRIu64 \",\\\"target_slot\\\":%u,\\\"generation\\\":%\" PRIu64\n            \",\\\"epoch\\\":%\" PRIu64 \",\\\"vector\\\":%u,\\\"first_ns\\\":%\" PRIu64\n            \",\\\"last_ns\\\":%\" PRIu64 \",\\\"close_reason\\\":\\\"%s\\\",\\\"target\\\":{\\\"ip_version\\\":%u,\"\n            \"\\\"protocol\\\":%u,\\\"kind\\\":%u,\\\"port\\\":%u,\\\"ip_hex\\\":\\\"\",\n            s.id,(unsigned)s.target_slot,s.generation,s.epoch,(unsigned)s.vector,s.first_ns,s.last_ns,\n            s.close_reason==HFX_W_QUIET?\"QUIET\":\"EOF\",(unsigned)s.endpoint.ip_version,\n            (unsigned)s.endpoint.protocol,(unsigned)s.endpoint.kind,(unsigned)s.endpoint.port);\n        for(size_t j=0;j<16;j++)printf(\"%02x\",(unsigned)s.endpoint.ip[j]);\n        printf(\"\\\"}}\");\n    }\n    printf(\"]},\");\n}\nstatic void hfx_ai_report(const HfxAttackIndex *a){"
+        ]
+      ]
+    },
+    {
+      "path": "src/ndr_live_pools.c",
+      "base_blob": "503a75e3a9ad62e4865f77a38cf2d94ad2955d53",
+      "result_blob": "3532395db9365b0878aa5ee4033020827631c5bd",
+      "replacements": [
+        [
+          "#include \"ndr_attack_index.h\"",
+          "#include \"ndr_attack_index.h\"\n#include \"ndr_witness_source.h\""
+        ],
+        [
+          "    const char *capture_paths[MAX_CAPTURES];",
+          "    bool witness_enabled;\n    HfxWitnessSource witness_source;\n    HfxWitnessBank witness_bank;\n    uint64_t witness_last_event;\n    const char *capture_paths[MAX_CAPTURES];"
+        ],
+        [
+          "static int capture_pcap(Engine *e,const char *path,int worker){\n    FILE *f=fopen(path,\"rb\");if(!f){perror(path);return -1;}",
+          "static int capture_pcap(Engine *e,const char *path,int worker){\n    FILE *f=e->witness_enabled?hfx_ws_stream(&e->witness_source,path):fopen(path,\"rb\");\n    if(!f){perror(path);return -1;}"
+        ],
+        [
+          "    unsigned dlt=rd32(hdr+20,le);\n    struct stat st;",
+          "    unsigned dlt=rd32(hdr+20,le);\n    uint32_t witness_snap=rd32(hdr+16,le);\n    if(e->witness_enabled&&\n       ((le?(hdr[4]!=2||hdr[5]!=0||hdr[6]!=4||hdr[7]!=0):\n             (hdr[4]!=0||hdr[5]!=2||hdr[6]!=0||hdr[7]!=4))||\n        !witness_snap||witness_snap>MAX_FRAME||(dlt!=1&&dlt!=101&&dlt!=113&&dlt!=276))){\n        hfx_w_fail(&e->witness_bank);fclose(f);return -1;\n    }\n    struct stat st;"
+        ],
+        [
+          "        uint64_t capture_ns=(uint64_t)sec*UINT64_C(1000000000)+(uint64_t)frac*(ns?1u:1000u);\n        uint64_t utc=",
+          "        uint64_t capture_ns=(uint64_t)sec*UINT64_C(1000000000)+(uint64_t)frac*(ns?1u:1000u);\n        if(e->witness_enabled){\n            if(!capture_ns||capture_ns<e->witness_last_event||caplen!=wire||caplen>witness_snap){\n                hfx_w_fail(&e->witness_bank);free(scratch);fclose(f);return -1;\n            }\n            e->witness_last_event=capture_ns;\n        }\n        uint64_t utc="
+        ],
+        [
+          "        PacketRecord peek={0};(void)decode(prefix,take,dlt,&peek);\n        bool header_only=",
+          "        PacketRecord peek={0};(void)decode(prefix,take,dlt,&peek);\n        /* MonitorKey does not encode service-vs-protocol kind for G01 port 0. */\n        if(e->witness_enabled&&peek.have_ports&&!peek.dport&&!port_response_hint(peek.sport)){\n            hfx_w_fail(&e->witness_bank);free(scratch);fclose(f);return -1;\n        }\n        bool header_only="
+        ],
+        [
+          "    }else if(capture_is_pcapng(e->capture_paths[c->index]))",
+          "    }else if(e->witness_enabled)\n        rc=capture_pcap(e,e->capture_paths[c->index],c->index);\n    else if(capture_is_pcapng(e->capture_paths[c->index]))"
+        ],
+        [
+          "        else if(!strcmp(argv[i],\"--iface\")&&i+1<argc)e->iface=argv[++i];",
+          "        else if(!strcmp(argv[i],\"--iface\")&&i+1<argc)e->iface=argv[++i];\n        else if(!strcmp(argv[i],\"--incident-witness\"))e->witness_enabled=true;"
+        ],
+        [
+          "    /* A per-run nonce and ingestion sequence make packet IDs unambiguous in a run. */",
+          "    if(e->witness_enabled){\n        if(e->iface||e->n_inputs!=1||!e->monitor.candidate_gates||!e->sort_by_capture||\n           !e->monitor.rate_clock_capture||!e->history.capture_clock||(e->l7_enabled&&!e->l7_memory)){\n            fprintf(stderr,\"incident witness requires single classic PCAP, capture clocks and candidate gates; no external L7 file references\\n\");return 2;\n        }\n#ifdef HFX_CONTROL_ENABLED\n        if(e->control_socket||e->control_pubkey||e->control_journal||e->control_root||\n           e->claim_socket||e->runtime_key){\n            fprintf(stderr,\"R.2 witness mode denies legacy permit/claim sockets\\n\");return 2;\n        }\n#endif\n    }\n    /* A per-run nonce and ingestion sequence make packet IDs unambiguous in a run. */"
+        ],
+        [
+          "    if(e->monitor.candidate_gates)memcpy(e->attack_index.run_nonce,nonce,16);",
+          "    if(e->monitor.candidate_gates)memcpy(e->attack_index.run_nonce,nonce,16);\n    if(e->witness_enabled){\n        if(!hfx_ws_open(&e->witness_source,e->capture_paths[0])||\n           !hfx_w_init(&e->witness_bank,HFX_TARGET_CAP,NDR_MAX_EPISODES,e->witness_source.sha,nonce)){\n            hfx_ws_close(&e->witness_source);\n            fprintf(stderr,\"incident witness source/bank initialization failed\\n\");return 2;\n        }\n        e->attack_index.witness=&e->witness_bank;\n    }"
+        ],
+        [
+          "    for(int i=0;i<ncap;i++)pthread_join(capthread[i],NULL);\n    atomic_store_explicit(&e->capture_done,true,memory_order_release);",
+          "    for(int i=0;i<ncap;i++)pthread_join(capthread[i],NULL);\n    if(e->witness_enabled){\n        HfxWitnessBank *b=&e->witness_bank;\n        if(!hfx_ws_verify(&e->witness_source,e->capture_paths[0])||\n           !atomic_load(&e->accepted)||atomic_load(&e->session_skips)||atomic_load(&e->dropped)||\n           atomic_load(&e->clock_failures)||atomic_load(&e->pcap_truncated)||\n           atomic_load(&e->monitor.overflows)||atomic_load(&e->monitor.registration_races)||\n           atomic_load(&e->monitor.late_rate_records)||atomic_load(&e->monitor.episode_overflows)||\n           atomic_load(&e->monitor.episode_cursor)!=b->used||\n           atomic_load(&e->attack_index.candidate_openings)!=b->used||\n           !hfx_ai_witness_eof(&e->attack_index)){\n            hfx_w_fail(b);atomic_fetch_add(&e->session_skips,1);\n        }\n        hfx_ws_close(&e->witness_source);\n    }\n    atomic_store_explicit(&e->capture_done,true,memory_order_release);"
+        ],
+        [
+          "    hfx_ai_report(&e->attack_index);\n    hfx_history_report",
+          "    hfx_ai_witness_report(&e->attack_index);\n    hfx_ai_report(&e->attack_index);\n    hfx_history_report"
+        ],
+        [
+          "    hfx_ai_destroy(&e->attack_index);\n    if(e->l7_memory)",
+          "    if(e->witness_enabled)hfx_w_destroy(&e->witness_bank);\n    hfx_ai_destroy(&e->attack_index);\n    if(e->l7_memory)"
+        ]
+      ]
+    }
+  ]
+}

@@ -13,10 +13,16 @@
 #include <string.h>
 
 enum { HFX_W_EMPTY=0, HFX_W_OPEN=1, HFX_W_CLOSED=2 };
+enum { HFX_W_QUIET=1, HFX_W_EOF=2 };
+typedef struct {
+    uint8_t ip_version,protocol,kind,ip[16];
+    uint16_t port;
+} HfxWitnessEndpoint;
 typedef struct {
     atomic_uint state;
     uint32_t target_slot;
-    uint8_t vector;
+    uint8_t vector,close_reason;
+    HfxWitnessEndpoint endpoint;
     uint64_t generation, epoch, first_ns;
     atomic_uint_fast64_t last_ns;
 } HfxWitnessRecord;
@@ -31,7 +37,8 @@ typedef struct {
 typedef struct {
     uint64_t id, generation, epoch, first_ns, last_ns;
     uint32_t target_slot;
-    uint8_t vector, state, capture_sha[32], nonce[16];
+    uint8_t vector, state, close_reason, capture_sha[32], nonce[16];
+    HfxWitnessEndpoint endpoint;
 } HfxWitnessSnapshot;
 
 static inline bool hfx_w_nonzero(const uint8_t *p,size_t n){
@@ -77,8 +84,8 @@ static inline bool hfx_w_key(const HfxWitnessBank *b,uint32_t slot,uint8_t vecto
 }
 /* Single ingress writer only. A writer contract violation poisons the bank;
  * no subsequent claim can use an incomplete or ambiguous witness. */
-static inline bool hfx_w_open(HfxWitnessBank *b,uint32_t slot,uint8_t vector,
-                              uint64_t gen,uint64_t epoch,uint64_t ns,uint64_t *id){
+static inline bool hfx_w_open_bound(HfxWitnessBank *b,uint32_t slot,uint8_t vector,
+                              uint64_t gen,uint64_t epoch,uint64_t ns,const HfxWitnessEndpoint *endpoint,uint64_t *id){
     size_t ix;if(id)*id=0;
     if(!id||!hfx_w_key(b,slot,vector,&ix)||!gen||!epoch||!ns||ns==UINT64_MAX||
        b->used>=b->capacity)return hfx_w_fail(b);
@@ -93,10 +100,16 @@ static inline bool hfx_w_open(HfxWitnessBank *b,uint32_t slot,uint8_t vector,
     size_t n=b->used++;
     HfxWitnessRecord *r=&b->records[n];
     r->target_slot=slot;r->vector=vector;r->generation=gen;r->epoch=epoch;r->first_ns=ns;
+    if(endpoint)r->endpoint=*endpoint;
+    r->close_reason=0;
     atomic_store_explicit(&r->last_ns,ns,memory_order_seq_cst);
     atomic_store_explicit(&r->state,HFX_W_OPEN,memory_order_seq_cst);
     atomic_store_explicit(&b->latest[ix],(uint64_t)n+1u,memory_order_seq_cst);
     *id=(uint64_t)n+1u;return true;
+}
+static inline bool hfx_w_open(HfxWitnessBank *b,uint32_t slot,uint8_t vector,
+                              uint64_t gen,uint64_t epoch,uint64_t ns,uint64_t *id){
+    return hfx_w_open_bound(b,slot,vector,gen,epoch,ns,NULL,id);
 }
 static inline HfxWitnessRecord *hfx_w_writer_record(HfxWitnessBank *b,uint32_t slot,uint8_t vector,
                                                    uint64_t gen,uint64_t epoch){
@@ -115,11 +128,16 @@ static inline bool hfx_w_observe(HfxWitnessBank *b,uint32_t slot,uint8_t vector,
         return hfx_w_fail(b);
     atomic_store_explicit(&r->last_ns,ns,memory_order_seq_cst);return true;
 }
+static inline bool hfx_w_close_reason(HfxWitnessBank *b,uint32_t slot,uint8_t vector,
+                               uint64_t gen,uint64_t epoch,uint8_t reason){
+    HfxWitnessRecord *r=hfx_w_writer_record(b,slot,vector,gen,epoch);
+    if(!r||(reason!=HFX_W_QUIET&&reason!=HFX_W_EOF))return hfx_w_fail(b);
+    r->close_reason=reason;
+    atomic_store_explicit(&r->state,HFX_W_CLOSED,memory_order_seq_cst);return true;
+}
 static inline bool hfx_w_close(HfxWitnessBank *b,uint32_t slot,uint8_t vector,
                                uint64_t gen,uint64_t epoch){
-    HfxWitnessRecord *r=hfx_w_writer_record(b,slot,vector,gen,epoch);
-    if(!r)return hfx_w_fail(b);
-    atomic_store_explicit(&r->state,HFX_W_CLOSED,memory_order_seq_cst);return true;
+    return hfx_w_close_reason(b,slot,vector,gen,epoch,HFX_W_QUIET);
 }
 /* Reads are bounded. Immutable fields are read only after atomic publication;
  * no record is reused. An active snapshot must still be the latest OPEN record
@@ -141,6 +159,8 @@ static inline bool hfx_w_read(const HfxWitnessBank *b,uint64_t id,uint32_t slot,
        !hfx_w_ready(b))return false;
     out->id=id;out->target_slot=slot;out->vector=vector;out->generation=gen;out->epoch=epoch;
     out->first_ns=r->first_ns;out->last_ns=last;out->state=(uint8_t)want;
+    out->endpoint=r->endpoint;
+    if(want==HFX_W_CLOSED)out->close_reason=r->close_reason;
     memcpy(out->capture_sha,sha,32);memcpy(out->nonce,nonce,16);return true;
 }
 static inline bool hfx_w_read_active(const HfxWitnessBank *b,uint32_t slot,uint8_t vector,
