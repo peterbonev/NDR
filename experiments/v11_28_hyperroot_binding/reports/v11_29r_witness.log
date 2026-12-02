@@ -1,0 +1,12 @@
+MODE native
+PASS identity, half-open interval, two targets, two epochs, generation reuse, stale/wrong source and run denial
+PASS capacity exhaustion, nonmonotone timestamp, skipped epoch, double opening, overlapping endpoints fail closed
+PASS 20000 append-only epochs, concurrent reader accepted snapshots=547197, all closed lookups exact
+MODE ubsan
+PASS identity, half-open interval, two targets, two epochs, generation reuse, stale/wrong source and run denial
+PASS capacity exhaustion, nonmonotone timestamp, skipped epoch, double opening, overlapping endpoints fail closed
+PASS 20000 append-only epochs, concurrent reader accepted snapshots=97065, all closed lookups exact
+MODE asan
+PASS identity, half-open interval, two targets, two epochs, generation reuse, stale/wrong source and run denial
+PASS capacity exhaustion, nonmonotone timestamp, skipped epoch, double opening, overlapping endpoints fail closed
+PASS 20000 append-only epochs, concurrent reader accepted snapshots=43414, all closed lookups exact
