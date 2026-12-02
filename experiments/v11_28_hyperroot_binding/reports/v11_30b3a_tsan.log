@@ -1,0 +1,11 @@
+PASS 128 exact frames, 2 batch fsyncs, no early ACK, NDR leases independent, no duplicate records
+PASS concurrent acquisition and NDR completion during stalled forensic sync, exact persisted bytes
+PASS injected fsync failure, readable unacknowledged prefix, 3 durable uncertainty markers, NDR continues
+PASS simultaneous primary/secondary failure, 3 unlogged uncertainties, NDR continues
+PASS partial frame persisted unchanged, pool miss explicitly logged, no double-counted bytes, completeness denied
+PASS 128 exact frames, 2 batch fsyncs, no early ACK, NDR leases independent, no duplicate records
+PASS concurrent acquisition and NDR completion during stalled forensic sync, exact persisted bytes
+PASS injected fsync failure, readable unacknowledged prefix, 3 durable uncertainty markers, NDR continues
+PASS simultaneous primary/secondary failure, 3 unlogged uncertainties, NDR continues
+PASS partial frame persisted unchanged, pool miss explicitly logged, no double-counted bytes, completeness denied
+PASS real partial batch write, zero ACKs for entire batch, 2 durable failure markers, read-only recovery
