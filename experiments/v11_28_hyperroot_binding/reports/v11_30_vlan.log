@@ -1,0 +1,15 @@
+MODE native
+PASS 30 Ethernet/SLL/SLL2 depth/IP variants and all L2 truncation boundaries
+PASS all 4096 VID values; 65520 valid VID/PCP/DEI combinations; reserved VID rejected
+PASS QinQ order, >4 depth rejection, offload outer-tag equivalence, unknown TPID HOLD, VID0 distinct, non-IP and raw-IP handling; no byte changes
+PASS independent capture/section/interface namespace isolation; shared realm and live workers intentionally share namespace
+MODE ubsan
+PASS 30 Ethernet/SLL/SLL2 depth/IP variants and all L2 truncation boundaries
+PASS all 4096 VID values; 65520 valid VID/PCP/DEI combinations; reserved VID rejected
+PASS QinQ order, >4 depth rejection, offload outer-tag equivalence, unknown TPID HOLD, VID0 distinct, non-IP and raw-IP handling; no byte changes
+PASS independent capture/section/interface namespace isolation; shared realm and live workers intentionally share namespace
+MODE asan
+PASS 30 Ethernet/SLL/SLL2 depth/IP variants and all L2 truncation boundaries
+PASS all 4096 VID values; 65520 valid VID/PCP/DEI combinations; reserved VID rejected
+PASS QinQ order, >4 depth rejection, offload outer-tag equivalence, unknown TPID HOLD, VID0 distinct, non-IP and raw-IP handling; no byte changes
+PASS independent capture/section/interface namespace isolation; shared realm and live workers intentionally share namespace

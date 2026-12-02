@@ -1,0 +1,6 @@
+MODE native
+PASS Linux AUXDATA metadata: VID0 valid, missing TPID HOLD, untagged, missing/duplicate/truncated/malformed cmsg denied, original bytes unchanged
+MODE ubsan
+PASS Linux AUXDATA metadata: VID0 valid, missing TPID HOLD, untagged, missing/duplicate/truncated/malformed cmsg denied, original bytes unchanged
+MODE asan
+PASS Linux AUXDATA metadata: VID0 valid, missing TPID HOLD, untagged, missing/duplicate/truncated/malformed cmsg denied, original bytes unchanged
