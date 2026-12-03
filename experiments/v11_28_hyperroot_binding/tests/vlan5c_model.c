@@ -222,8 +222,44 @@ static void opening_race(void){
     }
     check_pool(&b);puts("PASS 200 concurrent double-open races; second VLAN unaffected");
 }
+static void *recycle_job(void *arg){
+    Bucket *b=arg;before_publish=stall_hook;Ref r;
+    Request q={.op=ADMIT,.key={9,100,200,4},.ns=TTL+2,.gap=TTL};
+    assert(transact(b,&q,&r)==FULL);return NULL;
+}
+static void stale_recycle(void){
+    Bucket b;init(&b);Ref a=admit(&b,1,1,false),z;
+    for(unsigned i=2;i<=WAYS;i++)admit(&b,i,TTL+10,false);
+    pthread_t th;assert(!pthread_barrier_init(&paused,NULL,2));
+    assert(!pthread_create(&th,NULL,recycle_job,&b));meet(&paused);
+    assert(action(&b,OBSERVE,a,TTL+2,0,&z)==OK);
+    meet(&paused);assert(!pthread_join(th,NULL));assert(!pthread_barrier_destroy(&paused));
+    assert(lookup(&b,a.slot).gen==a.gen&&value(&b,a.slot,LAST)==TTL+2);
+    check_pool(&b);puts("PASS stale recycle CAS loses to fresh observation; full bucket preserved");
+}
+static void cross_domain(void){
+    Bucket b;init(&b);Ref a=admit(&b,1,1,false),z;
+    Request q={.op=ADMIT,.key={1,100,201,4},.ns=1,.gap=TTL};Ref other;
+    assert(transact(&b,&q,&other)==OK&&a.slot!=other.slot);
+    assert(action(&b,OPEN,other,2,0,&z)==OK);other=z;
+    pthread_barrier_t bar;pthread_t t[2];
+    for(unsigned i=0;i<200;i++){
+        uint64_t now=10u+10u*i;
+        assert(!pthread_barrier_init(&bar,NULL,2));
+        Race j[2]={{&b,&bar,a,OPEN,now,STALE},{&b,&bar,other,RECOVER,now,STALE}};
+        for(unsigned k=0;k<2;k++)assert(!pthread_create(&t[k],NULL,race_worker,&j[k]));
+        for(unsigned k=0;k<2;k++)assert(!pthread_join(t[k],NULL));
+        assert(!pthread_barrier_destroy(&bar));
+        assert(j[0].result==OK&&j[1].result==OK);
+        Ref active=lookup(&b,a.slot),closed=lookup(&b,other.slot);
+        assert(active.active&&!closed.active&&active.epoch==a.epoch+1&&closed.epoch==other.epoch);
+        assert(action(&b,RECOVER,active,now+3,2,&a)==OK);
+        assert(action(&b,OPEN,closed,now+4,0,&other)==OK);
+    }
+    check_pool(&b);puts("PASS 200 simultaneous cross-VLAN open/recover races");
+}
 int main(int argc,char **argv){
     unsigned loops=argc>1?(unsigned)strtoul(argv[1],NULL,10):1000;assert(loops>0);
-    lifecycle();generation();alarm_race();opening_race();stall_progress();for(unsigned n=2;n<=WORKERS;n*=2)stress(n,loops);
+    lifecycle();generation();alarm_race();opening_race();stall_progress();stale_recycle();cross_domain();for(unsigned n=2;n<=WORKERS;n*=2)stress(n,loops);
     puts("PASS VLAN.5c reduced candidate");return 0;
 }
