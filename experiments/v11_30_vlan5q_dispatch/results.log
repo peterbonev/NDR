@@ -1,0 +1,8 @@
+gcc optimized
+PASS differential: 1331202 cases (1231200 structured, 100000 mutated, 2 null), accepted=121890 rejected=1209312 ports=7098; immutable bytes
+gcc ASan UBSan
+PASS differential: 1331202 cases (1231200 structured, 100000 mutated, 2 null), accepted=121890 rejected=1209312 ports=7098; immutable bytes
+clang optimized
+PASS differential: 1331202 cases (1231200 structured, 100000 mutated, 2 null), accepted=121890 rejected=1209312 ports=7098; immutable bytes
+clang ASan UBSan
+PASS differential: 1331202 cases (1231200 structured, 100000 mutated, 2 null), accepted=121890 rejected=1209312 ports=7098; immutable bytes
