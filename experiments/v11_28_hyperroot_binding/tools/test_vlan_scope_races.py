@@ -120,6 +120,37 @@ static void source_refresh(void){
     result("source refresh before recycle CAS preserved",n==1);
     hfx_ai_target_unpin(t);hfx_ai_destroy(&a);
 }
+static void source_duplicate(void){
+    HfxAttackIndex a={0};assert(hfx_ai_init(&a));
+    PacketRecord p=packet(4,NDR_G01,domain(0,0));HfxTargetKey tk;
+    assert(hfx_ai_target_key(&p,&tk));
+    HfxTarget *t=hfx_ai_target_find_at(&a,&tk,true,SEC);assert(t);
+    HfxSourceKey key={0};key.target_slot=(uint32_t)(t-a.targets);key.target_generation=t->generation;
+    key.ip_version=p.ip_version;key.protocol=p.protocol;key.source_port=p.sport;memcpy(key.ip,p.src,16);
+    unsigned bucket=(unsigned)(hfx_ai_source_hash(&key)%(HFX_SOURCE_CAP/HFX_SOURCE_WAYS));
+    uint16_t ports[3]={p.sport,0,0};unsigned count=1;
+    for(unsigned i=1;i<=UINT16_MAX&&count<3;i++){
+        key.source_port=(uint16_t)i;
+        if(i!=ports[0]&&hfx_ai_source_hash(&key)%(HFX_SOURCE_CAP/HFX_SOURCE_WAYS)==bucket)ports[count++]=(uint16_t)i;
+    }
+    assert(count==3);
+    hfx_ai_source_observe(&a,t,&p,SEC);
+    p.sport=ports[1];hfx_ai_source_observe(&a,t,&p,SEC);
+    /* Baseline source allocation picks the first eligible way. */
+    HfxSource *old=&a.sources[bucket*HFX_SOURCE_WAYS];assert(hfx_ai_pin(old));
+    assert(old->key.source_port==ports[0]);
+    p.sport=ports[2];SourceJob j={&a,t,p,SEC+HFX_SOURCE_TTL_NS+1};
+    pthread_t th;start(&th,source_job,&j);
+    hfx_ai_unpin(old);hfx_ai_source_observe(&a,t,&p,j.ns);
+    finish(th);key.source_port=ports[2];unsigned n=0;
+    for(unsigned i=0;i<HFX_SOURCE_CAP;i++){
+        HfxSource *x=&a.sources[i];
+        if(hfx_ai_pin(x)){n+=hfx_ai_source_equal(&x->key,&key);hfx_ai_unpin(x);}
+    }
+    printf("source duplicate witness: matches=%u\n",n);
+    result("one canonical source after competing recyclers",n==1);
+    hfx_ai_target_unpin(t);hfx_ai_destroy(&a);
+}
 static void *plain_target_job(void *arg){
     TargetJob *j=arg;HfxTarget *t=hfx_ai_target_find_at(j->a,&j->key,true,j->ns);
     if(t){hfx_ai_target_unpin(t);return (void*)j;}
@@ -175,7 +206,7 @@ static void monitor_refresh(void){
 }
 int main(void){
     int rc=vlan5_sequential_main();assert(!rc);
-    target_refresh();target_duplicate();source_refresh();generation_pin();alarm_mask();monitor_refresh();
+    target_refresh();target_duplicate();source_refresh();source_duplicate();generation_pin();alarm_mask();monitor_refresh();
     printf("VLAN.5b forced-interleaving failures=%u\n",failures);
     return failures?1:0;
 }
@@ -209,6 +240,50 @@ def main():
     edit(a,"    atomic_fetch_or_explicit(&t->active_vectors,vector,memory_order_release);","    race_hook(3);\n    atomic_fetch_or_explicit(&t->active_vectors,vector,memory_order_release);")
     edit(m,"    unsigned expected=NDR_MONITOR_HEADERS;\n","    race_hook(4);\n    unsigned expected=NDR_MONITOR_HEADERS;\n")
     if args.candidate:
+        # Reservations and cross-way inspection use SC ordering: two publishers
+        # must not both miss one another's BUSY reservation (store buffering).
+        edit(a,"&t->control,&exp,HFX_AT_BUSY,\n                memory_order_acq_rel,memory_order_acquire)",
+             "&t->control,&exp,HFX_AT_BUSY,\n                memory_order_seq_cst,memory_order_seq_cst)")
+        edit(a,"&s->control,&expected,HFX_AT_BUSY,memory_order_acq_rel,memory_order_relaxed)",
+             "&s->control,&expected,HFX_AT_BUSY,memory_order_seq_cst,memory_order_seq_cst)")
+        edit(a,"        /* Only the BUSY owner may read generation,",'''        /* Fail fast on a competing reservation or matching published key.
+         * No spin or owner wait; a busy retry/drop remains observable. */
+        bool conflict=(pass==1&&hfx_ai_target_equal(&t->key,key));
+        for(unsigned q=0;q<HFX_TARGET_WAYS&&!conflict;q++){
+            HfxTarget *other=&a->targets[first+q];
+            if(other==t)continue;
+            unsigned state=atomic_load_explicit(&other->control,memory_order_seq_cst);
+            if(state==HFX_AT_BUSY){conflict=true;break;}
+            if((state&3u)==HFX_AT_READY){
+                if(!hfx_ai_target_pin(other)){conflict=true;break;}
+                conflict=hfx_ai_target_equal(&other->key,key);
+                hfx_ai_target_unpin(other);
+            }
+        }
+        if(conflict){
+            atomic_store_explicit(&t->control,ctl,memory_order_release);
+            atomic_fetch_add_explicit(&a->target_busy,1,memory_order_relaxed);
+            return NULL;
+        }
+        /* Only the BUSY owner may read generation,''')
+        edit(a,"        /* While control is BUSY, no reader pins or writes can exist. */",'''        bool conflict=(ctl==HFX_AT_READY&&hfx_ai_source_equal(&s->key,&k));
+        for(unsigned q=0;q<HFX_SOURCE_WAYS&&!conflict;q++){
+            HfxSource *other=&a->sources[start+q];
+            if(other==s)continue;
+            unsigned state=atomic_load_explicit(&other->control,memory_order_seq_cst);
+            if(state==HFX_AT_BUSY){conflict=true;break;}
+            if((state&3u)==HFX_AT_READY){
+                if(!hfx_ai_pin(other)){conflict=true;break;}
+                conflict=hfx_ai_source_equal(&other->key,&k);
+                hfx_ai_unpin(other);
+            }
+        }
+        if(conflict){
+            atomic_store_explicit(&s->control,ctl,memory_order_release);
+            atomic_fetch_add_explicit(&a->source_busy,1,memory_order_relaxed);
+            return;
+        }
+        /* While control is BUSY, no reader pins or writes can exist. */''')
         # Revalidate only after exclusive ownership; don't change the frozen runtime.
         edit(a,"        if(t->generation==UINT64_MAX){",'''        if(pass==1){
             uint64_t fresh=atomic_load_explicit(&t->last_observed_ns,memory_order_acquire);
