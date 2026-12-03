@@ -1,0 +1,1 @@
+PASS modeled bitmap/heap/batch: 100000 records, 200000 reads, 57488 batches, 820972 pins, 1510 stale directory hits, 0 denied claims, 46378 full heap offers

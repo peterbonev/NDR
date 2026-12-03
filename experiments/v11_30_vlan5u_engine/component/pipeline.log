@@ -1,0 +1,8 @@
+gcc native
+PASS modeled bitmap/heap/batch: 100000 records, 200000 reads, 72580 batches, 3427206 pins, 854 stale directory hits, 0 denied claims, 18994 full heap offers
+gcc san
+PASS modeled bitmap/heap/batch: 100000 records, 200000 reads, 52906 batches, 846902 pins, 857 stale directory hits, 0 denied claims, 20735 full heap offers
+clang native
+PASS modeled bitmap/heap/batch: 100000 records, 200000 reads, 75047 batches, 3637945 pins, 462 stale directory hits, 0 denied claims, 15592 full heap offers
+clang san
+PASS modeled bitmap/heap/batch: 100000 records, 200000 reads, 54734 batches, 837038 pins, 786 stale directory hits, 0 denied claims, 34256 full heap offers

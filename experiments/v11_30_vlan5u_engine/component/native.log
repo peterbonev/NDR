@@ -1,0 +1,8 @@
+gcc native
+PASS heap oracle: 1048576 offers, 256 rounds; stale-token recycle: 100000 pairs; key=32 batch_ref=16
+gcc san
+PASS heap oracle: 1048576 offers, 256 rounds; stale-token recycle: 100000 pairs; key=32 batch_ref=16
+clang native
+PASS heap oracle: 1048576 offers, 256 rounds; stale-token recycle: 100000 pairs; key=32 batch_ref=16
+clang san
+PASS heap oracle: 1048576 offers, 256 rounds; stale-token recycle: 100000 pairs; key=32 batch_ref=16
