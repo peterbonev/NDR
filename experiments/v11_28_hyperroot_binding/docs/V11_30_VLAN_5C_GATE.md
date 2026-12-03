@@ -1,0 +1,19 @@
+# V11.30-VLAN.5c — versioned CAS concurrency candidate
+
+Reduced component PASS; production integration HOLD. Baseline 1041f6e815dfe9ab6d148e46673adeb110fabc39. Actual tested source at ec5f45b2673980620fe2c798cfa281d0783c6d85; Git blob d84349a5e28638f168329435ba6fdaf496f64c68 matches local compiled bytes.
+
+## Results
+Strict C11 -Wall -Wextra -Werror -pedantic -pthread; native O2, UBSan, ASan/UBSan, TSan all exit 0.
+Each build: 200 simultaneous observe/recover/reopen races; 200 double-open races; 200 simultaneous cross-domain open/recover races; 1000 commits with a competing worker paused before root CAS; forced stale recycler loses to a fresh observation; pin/recycle and source-generation isolation; exact timestamps; stale epoch/generation rejected. 2400 alarm races total in final builds, 4000 competing commits. Each native/UBSan/ASan build: 2,4,8,16,32 workers x 500 observations per worker = 31,000; TSan x 100 = 6200; total 99,200 observations, all accounted, one canonical target and source per stress case. These are synthetic reduced metadata scenarios, not actual packet replay or detection qualification.
+
+## Design and progress
+Each bucket has a versioned 64-bit SC root (56-bit version, 8-bit node index), 66 preallocated reusable snapshot nodes for <=32 non-reentrant callers. The single successful CAS publishes full state; failed CAS retries against new state. Exact timestamps, epoch, active, generation, pin count and count are in the same logical snapshot. Reader copies only atomic words and checks root again; versions never wrap, so a reused node cannot validate a stale read. Detachment/reuse happens only after a successful root CAS. No per-bucket owner lock; a stalled prepublication worker does not stop another from committing. This is system-wide progress evidence within the reduced bounded-worker contract, not per-worker wait-free latency or a complete formal proof. Exhaustion and full bucket are explicit. No network I/O, raw sockets or GitHub Actions.
+
+## Remaining production blockers / next VLAN.5d
+Direct git clone remains blocked by DNS. Frozen materialized engine not built, and existing attack-index / scope-monitor headers not replaced. This model has a synthetic four-word key, single bucket per pool in the harness, simplified source count, single alarm vector per slot, no packet or proof/report integration. It requires a caller-owned live pin; a pin token is not individually authenticated, so integration must ensure exactly one release per acquired pin and include bucket identity in handles. Separate alarm scopes must never be refreshed by a generic target admission; route observations through the epoch-fenced API. Source updates must hold the target generation pin through completion and validate the source generation, including retry/drop accounting. Preserve vector separation, exact VLAN namespace + ordered up to four TPID/VID tags + full IPv4/v6 addresses, protocol, ports/kind; use lossless key encoding, not hash-only identity. Production target TTL 617s and source TTL 60s must remain independent. Existing proof/report and incident accounting must consume authoritative state, without active-vector mirror or stale callbacks. Validate real monitor and capture modes; forensic bytes immutable, NDR fast path only as configured.
+
+Measured sizeof(Node)=648 and sizeof(Bucket)=42776, or 175210496 bytes (~167.1 MiB) for two 2048-bucket pools before real keys, monitor and payload. 80 SC word stores per attempted publication plus copies; unsuitable to assume line-rate without benchmarks. Optimize separate structural admission and per-scope state publication, validate reclamation and pin API, test bounded-worker contract and quiescent/reset/exhaustion. No blanket production promotion. VLAN.3d, VLAN.4/4b replay, VLAN.5 full engine, VLAN.6 and VLAN.7 remain HOLD.
+
+## Reproduce
+From experiment root: sh tools/test_vlan5c_model.sh
+No CI or live traffic.
