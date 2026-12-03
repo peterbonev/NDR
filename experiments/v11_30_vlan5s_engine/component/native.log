@@ -1,0 +1,16 @@
+gcc optimized replay
+PASS synthetic classic-PCAP decoder replay: 40000 records, 4 link types; full PacketRecord 208 bytes; metadata and bytes preserved
+gcc ASan/UBSan replay
+PASS synthetic classic-PCAP decoder replay: 40000 records, 4 link types; full PacketRecord 208 bytes; metadata and bytes preserved
+gcc optimized ownership
+PASS modeled publication: 100000 records, 200000 track reads, 32 slots recycled, watermark=100000
+gcc ASan/UBSan ownership
+PASS modeled publication: 100000 records, 200000 track reads, 32 slots recycled, watermark=100000
+clang optimized replay
+PASS synthetic classic-PCAP decoder replay: 40000 records, 4 link types; full PacketRecord 208 bytes; metadata and bytes preserved
+clang ASan/UBSan replay
+PASS synthetic classic-PCAP decoder replay: 40000 records, 4 link types; full PacketRecord 208 bytes; metadata and bytes preserved
+clang optimized ownership
+PASS modeled publication: 100000 records, 200000 track reads, 32 slots recycled, watermark=100000
+clang ASan/UBSan ownership
+PASS modeled publication: 100000 records, 200000 track reads, 32 slots recycled, watermark=100000
