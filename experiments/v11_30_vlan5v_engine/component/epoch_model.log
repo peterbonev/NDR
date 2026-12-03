@@ -1,0 +1,4 @@
+('active', 'writers', 'readers'): 35 interleavings, resets=1, unsafe=1
+witness: check_active -> publish_active -> publish_bits -> leave -> check_writers -> check_readers -> reset
+('writers', 'readers', 'active'): 35 interleavings, resets=0, unsafe=0
+PASS reduced SC admission model: active-last eliminates this counterexample

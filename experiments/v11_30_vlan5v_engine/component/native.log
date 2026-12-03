@@ -1,0 +1,24 @@
+gcc baseline native
+PASS forced epoch rollover, writer/reader exclusion, backward epoch rejection
+PASS extracted wheel: 60000 records 120000 reads 60000 release calls; wheel=23272 fallback=36728 reuses=2622 claim_denied=0
+gcc baseline sanitizer
+PASS forced epoch rollover, writer/reader exclusion, backward epoch rejection
+PASS extracted wheel: 60000 records 120000 reads 60000 release calls; wheel=12237 fallback=47763 reuses=1745 claim_denied=0
+gcc candidate native
+PASS forced epoch rollover, writer/reader exclusion, backward epoch rejection
+PASS extracted wheel: 60000 records 120000 reads 60000 release calls; wheel=21835 fallback=38165 reuses=2566 claim_denied=0
+gcc candidate sanitizer
+PASS forced epoch rollover, writer/reader exclusion, backward epoch rejection
+PASS extracted wheel: 60000 records 120000 reads 60000 release calls; wheel=8012 fallback=51988 reuses=1177 claim_denied=0
+clang baseline native
+PASS forced epoch rollover, writer/reader exclusion, backward epoch rejection
+PASS extracted wheel: 60000 records 120000 reads 60000 release calls; wheel=21634 fallback=38366 reuses=2583 claim_denied=0
+clang baseline sanitizer
+PASS forced epoch rollover, writer/reader exclusion, backward epoch rejection
+PASS extracted wheel: 60000 records 120000 reads 60000 release calls; wheel=11096 fallback=48904 reuses=1453 claim_denied=0
+clang candidate native
+PASS forced epoch rollover, writer/reader exclusion, backward epoch rejection
+PASS extracted wheel: 60000 records 120000 reads 60000 release calls; wheel=22873 fallback=37127 reuses=2693 claim_denied=0
+clang candidate sanitizer
+PASS forced epoch rollover, writer/reader exclusion, backward epoch rejection
+PASS extracted wheel: 60000 records 120000 reads 60000 release calls; wheel=12053 fallback=47947 reuses=1656 claim_denied=0

@@ -1,0 +1,3 @@
+PASS forced epoch rollover, writer/reader exclusion, backward epoch rejection
+PASS extracted wheel: 60000 records 120000 reads 60000 release calls; wheel=10525 fallback=49475 reuses=1293 claim_denied=0
+exit=0
