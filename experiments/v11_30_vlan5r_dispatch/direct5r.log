@@ -1,0 +1,16 @@
+PASS differential: 3993606 cases (3693600 structured, 300000 mutated comparisons, 6 null), accepted=365670 rejected=3627936 ports=21294; immutable bytes
+PASS differential: 3993606 cases (3693600 structured, 300000 mutated comparisons, 6 null), accepted=365670 rejected=3627936 ports=21294; immutable bytes
+PASS differential: 3993606 cases (3693600 structured, 300000 mutated comparisons, 6 null), accepted=365670 rejected=3627936 ports=21294; immutable bytes
+PASS differential: 3993606 cases (3693600 structured, 300000 mutated comparisons, 6 null), accepted=365670 rejected=3627936 ports=21294; immutable bytes
+trial=0 baseline_ns=16.981 canonical_ns=17.325 fast_ns=17.404 direct_ns=13.582 checksum=2775449600
+trial=1 baseline_ns=41.659 canonical_ns=16.988 fast_ns=16.559 direct_ns=13.559 checksum=2775449600
+trial=2 baseline_ns=17.343 canonical_ns=18.458 fast_ns=18.351 direct_ns=14.338 checksum=2775449600
+trial=3 baseline_ns=21.745 canonical_ns=19.508 fast_ns=18.224 direct_ns=14.733 checksum=2775449600
+trial=4 baseline_ns=17.898 canonical_ns=17.643 fast_ns=17.787 direct_ns=14.697 checksum=2775449600
+trial=5 baseline_ns=17.445 canonical_ns=18.125 fast_ns=17.382 direct_ns=14.153 checksum=2775449600
+trial=6 baseline_ns=18.039 canonical_ns=19.016 fast_ns=18.207 direct_ns=14.347 checksum=2775449600
+trial=7 baseline_ns=18.348 canonical_ns=17.829 fast_ns=17.129 direct_ns=14.212 checksum=2775449600
+trial=8 baseline_ns=17.508 canonical_ns=18.583 fast_ns=17.497 direct_ns=14.200 checksum=2775449600
+trial=9 baseline_ns=17.500 canonical_ns=17.768 fast_ns=17.194 direct_ns=13.851 checksum=2775449600
+trial=10 baseline_ns=17.586 canonical_ns=18.456 fast_ns=17.587 direct_ns=14.015 checksum=2775449600
+trial=11 baseline_ns=17.370 canonical_ns=17.720 fast_ns=17.365 direct_ns=15.086 checksum=2775449600
