@@ -1,0 +1,24 @@
+native
+PASS delayed absent prefix cannot reopen intervening closed epoch; fresh trigger succeeds
+PASS delayed existing inactive prefix cannot reopen intervening closed epoch; fresh trigger succeeds
+PASS unrelated bucket change conservatively suppresses absent trigger; next packet succeeds
+PASS delayed inactive prefix after target recycle cannot readmit or reopen old generation
+PASS 4000 concurrent monitor packets plus 2 prewarm, 2 VLANs, 8 workers; accounted=4000, suppressed triggers=0
+ubsan
+PASS delayed absent prefix cannot reopen intervening closed epoch; fresh trigger succeeds
+PASS delayed existing inactive prefix cannot reopen intervening closed epoch; fresh trigger succeeds
+PASS unrelated bucket change conservatively suppresses absent trigger; next packet succeeds
+PASS delayed inactive prefix after target recycle cannot readmit or reopen old generation
+PASS 4000 concurrent monitor packets plus 2 prewarm, 2 VLANs, 8 workers; accounted=4000, suppressed triggers=0
+asan
+PASS delayed absent prefix cannot reopen intervening closed epoch; fresh trigger succeeds
+PASS delayed existing inactive prefix cannot reopen intervening closed epoch; fresh trigger succeeds
+PASS unrelated bucket change conservatively suppresses absent trigger; next packet succeeds
+PASS delayed inactive prefix after target recycle cannot readmit or reopen old generation
+PASS 4000 concurrent monitor packets plus 2 prewarm, 2 VLANs, 8 workers; accounted=3999, suppressed triggers=1
+tsan
+PASS delayed absent prefix cannot reopen intervening closed epoch; fresh trigger succeeds
+PASS delayed existing inactive prefix cannot reopen intervening closed epoch; fresh trigger succeeds
+PASS unrelated bucket change conservatively suppresses absent trigger; next packet succeeds
+PASS delayed inactive prefix after target recycle cannot readmit or reopen old generation
+PASS 4000 concurrent monitor packets plus 2 prewarm, 2 VLANs, 8 workers; accounted=3996, suppressed triggers=4
