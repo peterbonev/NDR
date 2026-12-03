@@ -1,0 +1,8 @@
+gcc -O2 -fstrict-aliasing
+PASS wire layouts: 7360 checks
+gcc -O1 -fsanitize=address,undefined -fno-omit-frame-pointer
+PASS wire layouts: 7360 checks
+clang -O2 -fstrict-aliasing
+PASS wire layouts: 7360 checks
+clang -O1 -fsanitize=address,undefined -fno-omit-frame-pointer
+PASS wire layouts: 7360 checks
