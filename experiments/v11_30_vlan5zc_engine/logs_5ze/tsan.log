@@ -1,0 +1,4 @@
+PASS sorter trials=1024 offered=612717 selected=406070 stale=denied
+PASS frame retention frames=12000 independent readers=24000 byte reads=48000 stale/saturation/exhaustion=denied
+PASS flow domain, direction, late record, 16-way saturation and expired reuse
+PASS UDP checksum and boundary checks=31702
