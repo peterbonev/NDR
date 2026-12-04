@@ -1,0 +1,4 @@
+gcc native PASS native decoder: 9216 records; immutable frame bytes
+gcc asan-ubsan PASS native decoder: 9216 records; immutable frame bytes
+clang native PASS native decoder: 9216 records; immutable frame bytes
+clang asan-ubsan PASS native decoder: 9216 records; immutable frame bytes
