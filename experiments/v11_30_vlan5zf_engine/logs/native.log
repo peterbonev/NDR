@@ -1,0 +1,106 @@
+PASS verified 28 / 46 pinned source files available
+supported_versions oversized-vector: accepted=1 malformed=0 client_hellos=1
+fragment gap over TTL: reference=file completed=1 expired=0
+fragment gap over TTL: reference=pool completed=1 expired=0
+=== gcc native ===
+PASS DNS exact scope, duplicate, late, ambiguity, expiration
+PASS DNS parser checks=29016 TLS checks=31204
+PASS HTTP reference=file frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=file frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=file frames=2 request=1
+PASS fragmented TCP IPv6 reference=file frames=2 request=1
+PASS fragments IPv4 reference=file frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=file frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=file completed=0 expired=1
+PASS HTTP reference=pool frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=pool frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=pool frames=2 request=1
+PASS fragmented TCP IPv6 reference=pool frames=2 request=1
+PASS fragments IPv4 reference=pool frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=pool frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=pool completed=0 expired=1
+=== gcc ubsan ===
+PASS DNS exact scope, duplicate, late, ambiguity, expiration
+PASS DNS parser checks=29016 TLS checks=31204
+PASS HTTP reference=file frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=file frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=file frames=2 request=1
+PASS fragmented TCP IPv6 reference=file frames=2 request=1
+PASS fragments IPv4 reference=file frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=file frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=file completed=0 expired=1
+PASS HTTP reference=pool frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=pool frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=pool frames=2 request=1
+PASS fragmented TCP IPv6 reference=pool frames=2 request=1
+PASS fragments IPv4 reference=pool frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=pool frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=pool completed=0 expired=1
+=== gcc asan ===
+PASS DNS exact scope, duplicate, late, ambiguity, expiration
+PASS DNS parser checks=29016 TLS checks=31204
+PASS HTTP reference=file frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=file frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=file frames=2 request=1
+PASS fragmented TCP IPv6 reference=file frames=2 request=1
+PASS fragments IPv4 reference=file frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=file frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=file completed=0 expired=1
+PASS HTTP reference=pool frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=pool frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=pool frames=2 request=1
+PASS fragmented TCP IPv6 reference=pool frames=2 request=1
+PASS fragments IPv4 reference=pool frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=pool frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=pool completed=0 expired=1
+=== clang native ===
+PASS DNS exact scope, duplicate, late, ambiguity, expiration
+PASS DNS parser checks=29016 TLS checks=31204
+PASS HTTP reference=file frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=file frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=file frames=2 request=1
+PASS fragmented TCP IPv6 reference=file frames=2 request=1
+PASS fragments IPv4 reference=file frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=file frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=file completed=0 expired=1
+PASS HTTP reference=pool frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=pool frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=pool frames=2 request=1
+PASS fragmented TCP IPv6 reference=pool frames=2 request=1
+PASS fragments IPv4 reference=pool frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=pool frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=pool completed=0 expired=1
+=== clang ubsan ===
+PASS DNS exact scope, duplicate, late, ambiguity, expiration
+PASS DNS parser checks=29016 TLS checks=31204
+PASS HTTP reference=file frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=file frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=file frames=2 request=1
+PASS fragmented TCP IPv6 reference=file frames=2 request=1
+PASS fragments IPv4 reference=file frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=file frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=file completed=0 expired=1
+PASS HTTP reference=pool frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=pool frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=pool frames=2 request=1
+PASS fragmented TCP IPv6 reference=pool frames=2 request=1
+PASS fragments IPv4 reference=pool frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=pool frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=pool completed=0 expired=1
+=== clang asan ===
+PASS DNS exact scope, duplicate, late, ambiguity, expiration
+PASS DNS parser checks=29016 TLS checks=31204
+PASS HTTP reference=file frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=file frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=file frames=2 request=1
+PASS fragmented TCP IPv6 reference=file frames=2 request=1
+PASS fragments IPv4 reference=file frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=file frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=file completed=0 expired=1
+PASS HTTP reference=pool frames=11 request=2 response=1 pair=1 body=3
+PASS TLS stream reference=pool frames=3 client_hello=1 version13=1
+PASS fragmented TCP IPv4 reference=pool frames=2 request=1
+PASS fragmented TCP IPv6 reference=pool frames=2 request=1
+PASS fragments IPv4 reference=pool frames=10 completed=2 match=1 conflict=1
+PASS fragments IPv6 reference=pool frames=9 completed=2 match=1 conflict=1
+fragment gap over TTL: reference=pool completed=0 expired=1
