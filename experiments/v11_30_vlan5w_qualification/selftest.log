@@ -1,0 +1,2 @@
+FIXTURE {'records': 512, 'bytes': 32880, 'tagged': 300, 'syn': 256, 'ng': 0, 'checksum': 6992069192426833408} {'records': 512, 'bytes': 32880, 'tagged': 300, 'syn': 256, 'ng': 512, 'checksum': 6992069192426833408} {'records': 8192, 'bytes': 557008, 'tagged': 6552, 'syn': 4096, 'ng': 0, 'checksum': 17333917950990213120}
+PASS checker selftest: 15 rejected mock report mutations; NOT engine execution
