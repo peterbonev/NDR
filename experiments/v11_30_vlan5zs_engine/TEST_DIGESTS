@@ -1,0 +1,4 @@
+b7b5199df76d74d714464c7eef903cb10c837ae5 persistent_test.c
+7af7c7af4e843a8fc078b22cc69f6964abb1240c run_persistent.py
+a2f45ab7a7d25fca5c250f816b79fb7c13243650 disk_oracle.c
+2c62220f115393ea44c3fada5e1e087b4ada152a verify_disk.py
