@@ -1,0 +1,15 @@
+# V11.30-VLAN.5zl — concurrent component PASS; full engine HOLD
+
+Parent 4d43013edf2beedf45a13f5c7a4b5fd710a359f4. The 46 runtime source files remain identical to VLAN.5zj and VLAN.5zk. No runtime changes and no promotion to main. No GitHub Actions.
+
+## Newly executed local tests
+56/56 successful runs: GCC and Clang optimized, UBSan, ASan/UBSan, and GCC TSan (8 runs per compiler configuration). 1, 2, 4, 8 simultaneous capture producers, two independent analysis consumers, and one concurrent snapshot observer. Fixed pools of 17 slots (batch 7, isolated namespace) or 257 slots (batch 17, shared namespace). Classic PCAP test-only reader, actual pinned checked PCAPNG reader, strict decoder, admission, slot lease, sort keys, ingress ABI, run gate and history. Original synthetic 5zk fixtures unchanged.
+
+Matrix totals: 1,029,000 frame instances, 294,000 full-flow admissions, 2,058,000 independent track visits and batch-order checks, 15,610,021 observer pins, 42,811 finalizations by observer, 1,755,296 unsuccessful full-pool scans retried by harness. All final slot states FREE; no duplicate or missed track visits. Exact per-frame visited bitmap and independent snapshot ordering comparator. All 16 fixture SHA-256 values unchanged. Directed pin held past both track completions, stale-token rejection, claim/unclaim, forensic default fail-closed and explicit fast base-ABI selection. Gate negative probes reject malformed-IP marker, mismatched byte totals and track checksum disagreement; independent full-flow history byte gate denies wrong expected bytes.
+
+These are component integration tests, not the production engine. Producer retries and sched_yield are test-only backpressure; cannot infer loss-free production overload handling. Batch selection over scanned snapshots does not establish global watermark or time-wheel ordering. Gate receives harness totals; no claim of production report or complete L7/session/control qualification. ABI decorator mock does not implement forensic storage. Same synthetic captures repeated across configurations.
+
+## Source transfer
+20/46 local manifest paths byte-verified; 26 missing including ndr_live_pools.c. New exact recovered headers: ndr_sort_key.h, ndr_vlan_run_gate.h, ndr_ingress_abi.h. Local full-engine recovery failed before compilation; direct Git DNS unavailable; ProductOS start rejected due exhausted credits; previous Library archives lack authorized raw-byte materialization. No complete engine execution. Full-engine compiler matrix, historical PCAP regression, concurrent time wheel/watermarks, real labeled PCAP and forensic persistence remain HOLD. No live capture or transmission.
+
+The local qualification package contains the executed harness, runner, raw logs, fixture data, verified sources, and source recovery inventory. Test code is not independently published in this commit; its hashes are recorded in TEST_DIGESTS. To execute full engine, use the existing pinned source archive and runner; do not promote until runtime gates pass.
