@@ -1,2 +1,6 @@
-PASS 1M corpus: 1000 two-source commits, 7403704 completed reader lookups, 0 retry-limit returns, 0 mixed results; page high-water 3927 -> 3945, reusable 0 -> 18, active pages 3927
+distribution=0 PASS 1M corpus: 1000 two-source commits, 5910077 completed reader lookups, 0 retry-limit returns, 0 mixed results; page high-water 3931 -> 3945, reusable 4 -> 18, active pages 3927
+PASS 1M corpus recovery and all 64 updated keys
+distribution=1 PASS 1M corpus: 1000 two-source commits, 5917650 completed reader lookups, 0 retry-limit returns, 0 mixed results; page high-water 137399 -> 137416, reusable 42573 -> 42590, active pages 94826
+PASS 1M corpus recovery and all 64 updated keys
+distribution=2 PASS 1M corpus: 1000 two-source commits, 3485267 completed reader lookups, 0 retry-limit returns, 0 mixed results; page high-water 124709 -> 124727, reusable 30357 -> 30375, active pages 94352
 PASS 1M corpus recovery and all 64 updated keys

@@ -1,0 +1,4 @@
+D records=10000000 distribution=scattered build_s=5.341 hit_ns=526.0 miss_ns=197.1 peak_rss_KiB=1053696 hits=200000 misses=200000
+G records=10000000 distribution=scattered build_s=6.126 hit_ns=595.6 miss_ns=237.2 peak_rss_KiB=1099776 hits=200000 misses=200000
+D records=10000000 distribution=same-selector build_s=5.470 hit_ns=611.8 miss_ns=215.3 peak_rss_KiB=1053696 hits=200000 misses=200000
+G records=10000000 distribution=same-selector build_s=8.135 hit_ns=795.8 miss_ns=410.8 peak_rss_KiB=1099904 hits=200000 misses=200000

@@ -4,3 +4,5 @@ clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034f
 model name	: AMD EPYC 9V74 80-Core Processor
 4294967296
 400000 100000
+Comparison flags: -std=c11 -O3 -march=native -Wall -Wextra -Werror -pedantic
+Single-run sequentially executed processes; virtualized host, unpinned; no latency percentiles.

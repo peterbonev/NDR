@@ -1,15 +1,18 @@
-D records=100000 slots=524288 journal_bytes=8100128 build_s=0.047 hit_ns=123.3 miss_ns=48.1 replay_s=0.017 peak_rss_KiB=12648 hits=200000 misses=200000
-E records=100000 slots=524288 journal_bytes=8100128 build_s=0.068 hit_ns=554.2 miss_ns=85.1 replay_s=0.033 peak_rss_KiB=17804 hits=200000 misses=200000
-F records=100000 slots=524288 journal_bytes=8100128 build_s=0.023 hit_ns=57.3 miss_ns=11.7 replay_s=0.014 peak_rss_KiB=9472 hits=200000 misses=200000
-Fscalar records=100000 slots=524288 journal_bytes=8100128 build_s=0.020 hit_ns=50.0 miss_ns=11.4 replay_s=0.014 peak_rss_KiB=9472 hits=200000 misses=200000
-Fupdate records=100000 capacity=524288 journal_bytes=8114628 build_s=0.021 hit_ns=57.6 miss_ns=13.2 replay_s=0.014 incremental_us=245.4 peak_rss_KiB=9472 hits=200000 misses=200000
-D records=1000000 slots=4194304 journal_bytes=81000128 build_s=0.613 hit_ns=236.9 miss_ns=146.9 replay_s=0.263 peak_rss_KiB=112484 hits=200000 misses=200000
-E records=1000000 slots=4194304 journal_bytes=81000128 build_s=0.484 hit_ns=1580.5 miss_ns=110.9 replay_s=0.411 peak_rss_KiB=173440 hits=200000 misses=200000
-F records=1000000 slots=4194304 journal_bytes=81000128 build_s=0.185 hit_ns=210.4 miss_ns=11.6 replay_s=0.161 peak_rss_KiB=88192 hits=200000 misses=200000
-Fscalar records=1000000 slots=4194304 journal_bytes=81000128 build_s=0.185 hit_ns=204.7 miss_ns=12.6 replay_s=0.158 peak_rss_KiB=88192 hits=200000 misses=200000
-Fupdate records=1000000 capacity=4194304 journal_bytes=81014628 build_s=0.181 hit_ns=225.8 miss_ns=12.8 replay_s=0.159 incremental_us=239.4 peak_rss_KiB=88192 hits=200000 misses=200000
-D records=10000000 slots=33554432 journal_bytes=810000128 build_s=6.282 hit_ns=300.5 miss_ns=178.8 replay_s=2.900 peak_rss_KiB=1053696 hits=200000 misses=200000
-E records=10000000 slots=33554432 journal_bytes=810000128 build_s=6.978 hit_ns=3116.6 miss_ns=109.7 replay_s=4.815 peak_rss_KiB=1729024 hits=200000 misses=200000
-F records=10000000 slots=33554432 journal_bytes=810000128 build_s=2.142 hit_ns=255.1 miss_ns=12.1 replay_s=1.467 peak_rss_KiB=875008 hits=200000 misses=200000
-Fscalar records=10000000 slots=33554432 journal_bytes=810000128 build_s=1.686 hit_ns=260.6 miss_ns=11.3 replay_s=1.449 peak_rss_KiB=875008 hits=200000 misses=200000
-Fupdate records=10000000 capacity=33554432 journal_bytes=810014628 build_s=1.821 hit_ns=292.8 miss_ns=14.6 replay_s=1.469 incremental_us=261.0 peak_rss_KiB=875008 hits=200000 misses=200000
+D records=100000 slots=524288 journal_bytes=8100128 build_s=0.053 hit_ns=139.1 miss_ns=49.1 replay_s=0.022 peak_rss_KiB=12648 hits=200000 misses=200000
+F records=100000 slots=524288 journal_bytes=8100128 build_s=0.029 hit_ns=63.8 miss_ns=12.3 replay_s=0.014 peak_rss_KiB=9472 hits=200000 misses=200000
+G records=100000 slots=524288 journal_bytes=8100128 build_s=0.031 hit_ns=89.4 miss_ns=16.7 replay_s=0.017 peak_rss_KiB=9848 hits=200000 misses=200000
+D records=100000 distribution=scattered build_s=0.028 hit_ns=261.9 miss_ns=94.1 peak_rss_KiB=12544 hits=200000 misses=200000
+F records=100000 distribution=scattered build_s=0.339 hit_ns=161.6 miss_ns=102.7 peak_rss_KiB=118400 hits=200000 misses=200000
+G records=100000 distribution=scattered build_s=0.028 hit_ns=106.5 miss_ns=39.5 peak_rss_KiB=12544 hits=200000 misses=200000
+D records=100000 distribution=same-selector build_s=0.028 hit_ns=186.9 miss_ns=55.6 peak_rss_KiB=12544 hits=200000 misses=200000
+F records=100000 distribution=same-selector build_s=0.127 hit_ns=679.7 miss_ns=560.5 peak_rss_KiB=17920 hits=200000 misses=200000
+G records=100000 distribution=same-selector build_s=0.038 hit_ns=324.0 miss_ns=96.8 peak_rss_KiB=11136 hits=200000 misses=200000
+D records=1000000 slots=4194304 journal_bytes=81000128 build_s=0.546 hit_ns=391.7 miss_ns=154.1 replay_s=0.274 peak_rss_KiB=112492 hits=200000 misses=200000
+F records=1000000 slots=4194304 journal_bytes=81000128 build_s=0.201 hit_ns=223.4 miss_ns=12.4 replay_s=0.147 peak_rss_KiB=88192 hits=200000 misses=200000
+G records=1000000 slots=4194304 journal_bytes=81000128 build_s=0.225 hit_ns=494.1 miss_ns=16.4 replay_s=0.174 peak_rss_KiB=88184 hits=200000 misses=200000
+D records=1000000 distribution=scattered build_s=0.428 hit_ns=441.8 miss_ns=150.9 peak_rss_KiB=112384 hits=200000 misses=200000
+F records=1000000 distribution=scattered build_s=0.632 hit_ns=283.3 miss_ns=136.8 peak_rss_KiB=223744 hits=200000 misses=200000
+G records=1000000 distribution=scattered build_s=0.358 hit_ns=492.8 miss_ns=231.4 peak_rss_KiB=104576 hits=200000 misses=200000
+D records=1000000 distribution=same-selector build_s=0.443 hit_ns=389.7 miss_ns=146.2 peak_rss_KiB=112384 hits=200000 misses=200000
+F records=1000000 distribution=same-selector build_s=2.310 hit_ns=1656.2 miss_ns=1714.0 peak_rss_KiB=173568 hits=200000 misses=200000
+G records=1000000 distribution=same-selector build_s=0.485 hit_ns=589.9 miss_ns=162.4 peak_rss_KiB=103936 hits=200000 misses=200000

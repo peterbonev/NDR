@@ -34,4 +34,5 @@ void hr_reclaim_quiescent(hr_store *s);
 uint64_t hr_bytes(const hr_store *s);
 /* Writer-only diagnostic. No caller may concurrently begin/end/reclaim. */
 int hr_page_stats(const hr_store *s,uint32_t *allocated,uint32_t *reusable);
+int hr_page_classes(const hr_store *s,uint32_t high[4],uint32_t unused[4],uint64_t *reserved);
 #endif
