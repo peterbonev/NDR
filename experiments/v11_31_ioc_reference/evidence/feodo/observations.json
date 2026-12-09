@@ -1,0 +1,102 @@
+[
+  {
+    "eligible_at_build": false,
+    "expires": 1775260800,
+    "kind": "ip-port",
+    "malware": "QakBot",
+    "provider_status": "offline",
+    "record_sha256": "f49eae221aa837588a949d32d667adf881a55cef14f7940600a035fd72a6cfbe",
+    "source": "feodo-projection",
+    "source_record": {
+      "first_seen": "2026-03-04 14:28:39",
+      "ip_address": "27.133.154.218",
+      "last_online": "2026-03-05",
+      "malware": "QakBot",
+      "port": 443,
+      "status": "offline"
+    },
+    "source_url": "https://feodotracker.abuse.ch/downloads/ipblocklist.json",
+    "valid_from": 1772634519,
+    "value": "27.133.154.218:443"
+  },
+  {
+    "eligible_at_build": false,
+    "expires": 1774915200,
+    "kind": "ip-port",
+    "malware": "QakBot",
+    "provider_status": "offline",
+    "record_sha256": "cfdca303acb6ccc6bfab419b7a6b45e7a09c5950605956d0fd8574cfe6afe7ba",
+    "source": "feodo-projection",
+    "source_record": {
+      "first_seen": "2026-01-13 21:41:15",
+      "ip_address": "34.204.119.63",
+      "last_online": "2026-03-01",
+      "malware": "QakBot",
+      "port": 443,
+      "status": "offline"
+    },
+    "source_url": "https://feodotracker.abuse.ch/downloads/ipblocklist.json",
+    "valid_from": 1768340475,
+    "value": "34.204.119.63:443"
+  },
+  {
+    "eligible_at_build": false,
+    "expires": 1775865600,
+    "kind": "ip-port",
+    "malware": "QakBot",
+    "provider_status": "online",
+    "record_sha256": "9805c69e282bb5e8cc44e614aff4c21a974e43f545cde3ed231082dc23694efa",
+    "source": "feodo-projection",
+    "source_record": {
+      "first_seen": "2025-12-30 13:56:31",
+      "ip_address": "50.16.16.211",
+      "last_online": "2026-03-12",
+      "malware": "QakBot",
+      "port": 443,
+      "status": "online"
+    },
+    "source_url": "https://feodotracker.abuse.ch/downloads/ipblocklist.json",
+    "valid_from": 1767102991,
+    "value": "50.16.16.211:443"
+  },
+  {
+    "eligible_at_build": false,
+    "expires": 1775433600,
+    "kind": "ip-port",
+    "malware": "Emotet",
+    "provider_status": "offline",
+    "record_sha256": "b3eef22e855a4188bf683b974352a09150bac1db94352e7e22213c0d58fd477a",
+    "source": "feodo-projection",
+    "source_record": {
+      "first_seen": "2022-06-04 21:24:53",
+      "ip_address": "162.243.103.246",
+      "last_online": "2026-03-07",
+      "malware": "Emotet",
+      "port": 8080,
+      "status": "offline"
+    },
+    "source_url": "https://feodotracker.abuse.ch/downloads/ipblocklist.json",
+    "valid_from": 1654377893,
+    "value": "162.243.103.246:8080"
+  },
+  {
+    "eligible_at_build": false,
+    "expires": 1773964800,
+    "kind": "ip-port",
+    "malware": "QakBot",
+    "provider_status": "offline",
+    "record_sha256": "fb76a954b5aff41adf6b0ddf34e891628b001c631e601bbdd3739d26de7c8e6d",
+    "source": "feodo-projection",
+    "source_record": {
+      "first_seen": "2026-02-17 05:41:23",
+      "ip_address": "178.62.3.223",
+      "last_online": "2026-02-18",
+      "malware": "QakBot",
+      "port": 443,
+      "status": "offline"
+    },
+    "source_url": "https://feodotracker.abuse.ch/downloads/ipblocklist.json",
+    "valid_from": 1771306883,
+    "value": "178.62.3.223:443"
+  }
+]

@@ -1,0 +1,20 @@
+test_cap (__main__.Test.test_cap) ... ok
+test_conflict (__main__.Test.test_conflict) ... ok
+test_dedup (__main__.Test.test_dedup) ... ok
+test_expiry (__main__.Test.test_expiry) ... ok
+test_future (__main__.Test.test_future) ... ok
+test_inactive (__main__.Test.test_inactive) ... ok
+test_invalid (__main__.Test.test_invalid) ... ok
+test_invalid_interval (__main__.Test.test_invalid_interval) ... ok
+test_json_duplicate (__main__.Test.test_json_duplicate) ... ok
+test_kinds (__main__.Test.test_kinds) ... ok
+test_malformed_binary (__main__.Test.test_malformed_binary) ... ok
+test_miss (__main__.Test.test_miss) ... ok
+test_multiple_hits (__main__.Test.test_multiple_hits) ... ok
+test_order (__main__.Test.test_order) ... ok
+test_real_projection (__main__.Test.test_real_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.007s
+
+OK

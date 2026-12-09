@@ -1,0 +1,16 @@
+{
+  "active_records": 0,
+  "as_of_epoch": 1796803260,
+  "automatic_alarms": 0,
+  "duplicates": 0,
+  "expired_records": 5,
+  "format": "feodo",
+  "inactive_records": 5,
+  "index_sha256": "43e51f9ee33d10b83e6806d801d400e4156a10456ad497ab7462a3982e71c5e6",
+  "input_records": 5,
+  "input_sha256": "acf4b4ce16760570c1495be5c655f98818324f69b31722eeee1c0ae8bf23fb32",
+  "schema": "I40C-staging-v1",
+  "source": "feodo-projection",
+  "source_url": "https://feodotracker.abuse.ch/downloads/ipblocklist.json",
+  "unique_records": 5
+}
