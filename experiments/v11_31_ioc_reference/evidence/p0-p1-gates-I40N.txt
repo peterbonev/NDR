@@ -1,0 +1,8 @@
+I40M manifest: 110/110 passed before changes.
+Native NDR baseline: 95ec53d51bc09183977473b9aa2f353a199aab3c.
+Native TCP owner blob: 403c3d388c735811131d176836b39a0adba21378.
+Inspected lines 393-485: hfx_pending_conflict rejects differing bytes and holds partial overlaps; hfx_tcp_deliver compares last_delivered and trims already delivered bytes; hfx_read_payload reads selected bytes before hfx_tls_feed/hfx_http_feed. No persistent selected-span callback at this point. Full native owner integration not compiled.
+Repository capture inventory at 110c285238e4db52c533e0c30842084410286a62: one synthetic mixed.pcap (723 bytes).
+Official dataset: https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/
+Local curl -I --connect-timeout 4 --max-time 8: curl (6) Could not resolve host: mcfp.felk.cvut.cz.
+P1 real PCAP benchmark not executed; no false-positive/recall/throughput measurements claimed.
