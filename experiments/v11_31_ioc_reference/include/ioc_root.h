@@ -13,7 +13,11 @@ typedef struct { uint64_t generation; unsigned n; uint64_t offsets[HR_SOURCES]; 
 /* create=1 requires a new file, create=0 replays an existing journal.
  * capacities must match its boot record; zero disables a typed root. */
 hr_store *hr_open(const char *path,int create,size_t arena_bytes,const uint32_t caps[HR_TYPES]);
+/* Cold read-only replay of a trusted, quiescent journal up to an exact
+ * committed generation. Later suffix is not validated; never live authority. */
+hr_store *hr_open_history(const char *path,size_t arena_bytes,const uint32_t caps[HR_TYPES],uint64_t generation);
 void hr_close(hr_store *s);
+int hr_is_history(const hr_store *s);
 int hr_readonly(const hr_store *s);
 int hr_lockfree(const hr_store *s);
 int hr_begin(hr_store *s);

@@ -1,0 +1,39 @@
+PASS seven types, dual stack, atomic initial publication, expiry bounds
+PASS idempotence, conflicting revision, automatic abort
+PASS explicit abort
+PASS tombstone and stale revision rejection
+PASS concurrent publication: 637840 reader lookups, 0 mixed results; automatic retired-root collection
+PASS journal replay and generation reclamation
+PASS every final-transaction truncation boundary: 203
+PASS single-bit mutation at each final-transaction byte: 202
+ALL functional groups PASS
+PASS radix oracle: 16,384 multi-source edits, 20,480 model comparisons, 64 reader slots, exact prefix rejection, recovery
+PASS direct oracle: 16,384 edits, 18,432 model checks, shared IPv4/IPv6 selector, port collisions, sparse directories, exact negatives, expiry, recovery
+PASS direct oracle: 16,384 edits, 18,432 model checks, shared IPv4/IPv6 selector, port collisions, sparse directories, exact negatives, expiry, recovery
+class=0 active=4,0,0,0 reserved_page_bytes=4096
+class=1 active=3,1,0,0 reserved_page_bytes=14336
+class=2 active=3,0,1,0 reserved_page_bytes=50176
+class=3 active=3,0,0,1 reserved_page_bytes=182272
+class=3 active=3,0,1,1 reserved_page_bytes=182272
+PASS all promotion boundaries, abort isolation, dense full occupancy, variable-length keys and replay
+class=0 active=4,0,0,0 reserved_page_bytes=4096
+class=1 active=3,1,0,0 reserved_page_bytes=14336
+class=2 active=3,0,1,0 reserved_page_bytes=50176
+class=3 active=3,0,0,1 reserved_page_bytes=182272
+class=3 active=3,0,1,1 reserved_page_bytes=182272
+PASS all promotion boundaries, abort isolation, dense full occupancy, variable-length keys and replay
+Traceback (most recent call last):
+  File "/mnt/data/V11.31I40L/tools/bridge_test.py", line 11, in <module>
+    manifest=json.loads((P/'evidence/feodo_manifest.json').read_text()); raw=(P/'evidence/feodo_projection.json').read_bytes(); blob,records,m=build(raw,manifest['format'],manifest['source'],manifest['source_url'],manifest['as_of_epoch']);assert m==manifest and records==json.loads((P/'evidence/feodo_observations.json').read_text())
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/V11.31I40L/evidence/feodo_manifest.json'
+exit=1

@@ -8,7 +8,7 @@
 typedef struct {const uint8_t *frame;size_t frame_len;uint32_t payload_offset,payload_len;} nk_frame;
 typedef int (*nk_read_frame)(void *,const nj_span *,uint64_t session,unsigned direction,nk_frame *);
 typedef struct {uint64_t capture,event,session,utc_sec,bytes;unsigned direction;uint32_t count;const nj_span *spans;} nk_ledger;
-typedef enum {NK_HTTP_CLEAR=1,NK_OBJECT_HASH=2} nk_profile;
+typedef enum {NK_HTTP_CLEAR=1,NK_OBJECT_HASH=2,NK_DNS_QUERY=3,NK_TLS_CLIENT_HELLO=4} nk_profile;
 /* HTTP profile: exactly one complete cleartext request header (no body), strict
  * origin-form HTTP/1.1. Object profile: bytes of complete selected object.
  * Trusted owner must attest the boundary, completeness and parser context. */

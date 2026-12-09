@@ -1,5 +1,6 @@
 #define _POSIX_C_SOURCE 200809L
 #include "ndr_ioc_provenance.h"
+#include "ndr_ioc_wire_keys.h"
 #include <openssl/evp.h>
 #include <string.h>
 #include <stdint.h>
@@ -47,10 +48,11 @@ int nk_verify_bytes(const nj_object*o,const nk_ledger*l,nk_profile profile,nk_re
  const nj_candidate *v=o->candidate;uint8_t http[HTTP_LIMIT],key[HR_MAX_KEY];unsigned len=0;EVP_MD_CTX*m=NULL;int ok=1;
  if(profile==NK_HTTP_CLEAR){if(v->type!=4||o->bytes>HTTP_LIMIT)return 0;}
  else if(profile==NK_OBJECT_HASH){const EVP_MD*md=v->type==5?EVP_sha256():v->type==6?EVP_sha1():v->type==7?EVP_md5():NULL;if(!md)return 0;m=EVP_MD_CTX_new();ok=m&&EVP_DigestInit_ex(m,md,NULL)==1;}
+ else if(profile==NK_DNS_QUERY||profile==NK_TLS_CLIENT_HELLO){if(v->type!=3||o->bytes>(profile==NK_DNS_QUERY?271u:8192u))return 0;}
  else return 0;
  c.next=0;for(uint32_t i=0;ok&&i<o->count;i++){const nj_span*s=&o->spans[i];nk_frame f={0};ok=read_span(&c,o,s,&f);if(ok){const uint8_t*p=f.frame+s->packet_offset;if(m)ok=EVP_DigestUpdate(m,p,s->length)==1;else memcpy(http+s->stream_offset,p,s->length);}}
  if(ok&&m)ok=EVP_DigestFinal_ex(m,key,&len)==1;
- else if(ok)ok=http_key(http,(size_t)o->bytes,key,&len);
+ else if(ok){if(profile==NK_DNS_QUERY)ok=nl_dns_key(http,(size_t)o->bytes,key,&len);else if(profile==NK_TLS_CLIENT_HELLO)ok=nl_tls_key(http,(size_t)o->bytes,key,&len);else ok=http_key(http,(size_t)o->bytes,key,&len);}
  EVP_MD_CTX_free(m);return ok&&len==v->len&&!memcmp(key,v->key,len);
 }
 int nk_append_verified(int fd,const nj_object*o,const nk_ledger*l,nk_profile profile,nk_read_frame read,void*ctx,nj_binding*out){if(!out)return 0;*out=(nj_binding){0};if(!nk_verify_bytes(o,l,profile,read,ctx))return 0;check_ctx c={l,read,ctx,0};return nj_append_binding(fd,o,span_check,&c,out);}

@@ -8,7 +8,7 @@ class Hits(C.Structure):
 lib=C.CDLL(sys.argv[1]); v=C.c_void_p; u=C.c_uint; q=C.c_uint64
 for name,args,ret in [('hr_open',[C.c_char_p,C.c_int,C.c_size_t,C.POINTER(C.c_uint32)],v),('hr_close',[v],None),('hr_begin',[v],C.c_int),('hr_end',[v,C.c_int],C.c_int),('hr_add',[v,u,v,u,u,q,q,q,C.c_int,v],C.c_int),('hr_lookup',[v,u,v,u,q,C.POINTER(Hits)],C.c_int),('hr_readonly',[v],C.c_int),('hr_bytes',[v],q)]:
     f=getattr(lib,name);f.argtypes=args;f.restype=ret
-manifest=json.loads((P/'evidence/feodo_manifest.json').read_text()); raw=(P/'evidence/feodo_projection.json').read_bytes(); blob,records,m=build(raw,manifest['format'],manifest['source'],manifest['source_url'],manifest['as_of_epoch']);assert m==manifest and records==json.loads((P/'evidence/feodo_observations.json').read_text())
+manifest=json.loads((P/'evidence-inherited/feodo_manifest.json').read_text()); raw=(P/'evidence-inherited/feodo_projection.json').read_bytes(); blob,records,m=build(raw,manifest['format'],manifest['source'],manifest['source_url'],manifest['as_of_epoch']);assert m==manifest and records==json.loads((P/'evidence-inherited/feodo_observations.json').read_text())
 assert len(records)==5 and m['active_records']==0
 caps=(C.c_uint32*7)(0,64,0,0,0,0,0)
 with tempfile.TemporaryDirectory() as d:
