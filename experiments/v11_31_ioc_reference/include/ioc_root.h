@@ -29,6 +29,13 @@ int hr_lookup(hr_store *s,unsigned type,const void *key,unsigned len,uint64_t no
 int hr_reader_acquire(hr_store *s);
 void hr_reader_release(hr_store *s,unsigned id);
 int hr_lookup_reader(hr_store *s,unsigned id,unsigned type,const void *key,unsigned len,uint64_t now,hr_hits *out);
+/* One generation per bounded batch; caller owns registered slot and keys.
+ * Return 1 completed, 0 invalid arguments or pin failure. Per-item -1 invalid,
+ * 0 miss, 1 candidate. Inputs and outputs must not alias. */
+#define HR_BATCH_MAX 64u
+typedef struct { unsigned type; const void *key; unsigned len; uint64_t now; } hr_query;
+typedef struct { int result; hr_hits hits; } hr_batch_hit;
+int hr_lookup_batch(hr_store *s,unsigned id,const hr_query *q,hr_batch_hit *out,unsigned count);
 /* Writer-only opportunistic reclamation, no global reader quiescence needed. */
 void hr_reclaim_quiescent(hr_store *s);
 uint64_t hr_bytes(const hr_store *s);

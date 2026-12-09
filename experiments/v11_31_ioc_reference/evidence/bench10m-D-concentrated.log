@@ -1,0 +1,2 @@
+n=10000000 mode=2 miss=0 method=single avg_ns=677.7 p50_group_ns_per_item=450.0 p95=1732.5 p99=4696.8 checked=262144
+n=10000000 mode=2 miss=1 method=single avg_ns=236.9 p50_group_ns_per_item=169.2 p95=379.8 p99=1830.2 checked=262144

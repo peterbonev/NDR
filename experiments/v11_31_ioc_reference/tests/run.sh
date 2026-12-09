@@ -18,6 +18,10 @@ cc $CFLAGS -O2 -DHR_SCALAR -Iinclude src/ioc_root.c tests/adaptive.c -o "$D/adap
 (cd "$D"; ./adaptive-scalar)
 cc $CFLAGS -O2 -fPIC -shared -Iinclude src/ioc_root.c -o "$D/libioc.so"
 PYTHONDONTWRITEBYTECODE=1 python3 tools/bridge_test.py "$D/libioc.so"
+cc $CFLAGS -O2 -Iinclude src/ioc_root.c tests/batch.c -pthread -o "$D/batch"
+(cd "$D"; ./batch)
+cc $CFLAGS -O2 -DHR_SCALAR -Iinclude src/ioc_root.c tests/batch.c -pthread -o "$D/batch-scalar"
+(cd "$D"; ./batch-scalar)
 if command -v clang >/dev/null; then
  clang $CFLAGS -O1 -g -fsanitize=address,undefined -Iinclude src/ioc_root.c tests/test.c -pthread -o "$D/san"
  (cd "$D"; ./san)
@@ -27,6 +31,8 @@ if command -v clang >/dev/null; then
  (cd "$D"; ./direct-san)
  clang $CFLAGS -O1 -g -fsanitize=address,undefined -Iinclude src/ioc_root.c tests/adaptive.c -o "$D/adaptive-san"
  (cd "$D"; ./adaptive-san)
+ clang $CFLAGS -O1 -g -fsanitize=address,undefined -Iinclude src/ioc_root.c tests/batch.c -pthread -o "$D/batch-san"
+ (cd "$D"; ./batch-san)
 fi
 if [ "${1:-}" = --bench ]; then
  cc $CFLAGS -O3 -Iinclude src/ioc_root.c tests/bench.c -o "$D/bench"

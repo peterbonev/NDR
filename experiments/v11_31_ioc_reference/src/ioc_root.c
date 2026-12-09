@@ -18,13 +18,14 @@
 typedef struct { uint64_t refs; uint32_t next; uint16_t count,split; } page;
 _Static_assert(sizeof(page)==16,"page header");
 _Static_assert(sizeof(uintptr_t)<=sizeof(uint64_t),"pointer width");
+#define ROOT_LANES 9u
 #define BOOT 64u
 #define FRAME 32u
 #define REC 64u
 #define PREP 1u
 #define COMMIT 2u
 #define ABORT 3u
-typedef struct root {uint64_t generation; uint64_t trees[HR_TYPES][HR_SOURCES]; uint32_t count[HR_TYPES]; uint8_t sources[HR_TYPES];} root;
+typedef struct root {uint64_t generation; uint64_t trees[ROOT_LANES][HR_SOURCES]; uint32_t count[HR_TYPES]; uint8_t sources[ROOT_LANES];} root;
 typedef struct { _Alignas(64) _Atomic(uintptr_t) hazard; _Atomic(unsigned) claimed; } reader_slot;
 struct hr_store { int fd,ro,failed; uint8_t *arena; size_t cap,used,start; uint32_t caps[HR_TYPES]; uint64_t txid,n; _Atomic(uintptr_t) published; root *pending,*retired[HR_READERS+1]; unsigned nr; uint8_t **slabs[4]; uint32_t page_high[4], page_free[4]; reader_slot readers[HR_READERS]; };
 static uint64_t get64(const uint8_t *p){uint64_t x=0;for(unsigned i=0;i<8;i++)x|=(uint64_t)p[i]<<(8*i);return x;}
@@ -70,7 +71,8 @@ static uint64_t page_new(hr_store *s,unsigned c,unsigned split){uint32_t id;if(s
 static uint64_t *insert_slot(page *p,unsigned c,unsigned label){uint64_t *a=slots(p,c);unsigned at=p->count;if(c==3){at=label;}else if(c==2){uint64_t *bm=(uint64_t*)(void*)meta(p);unsigned w=label/64,b=label%64;uint64_t bit=UINT64_C(1)<<b;at=pop64(bm[w]&(bit-1));for(unsigned i=0;i<w;i++)at+=pop64(bm[i]);memmove(a+at+1,a+at,(p->count-at)*sizeof *a);bm[w]|=bit;}else meta(p)[at]=(uint8_t)label;p->count++;a[at]=0;return a+at;}
 static int exclusive(hr_store *s,uint64_t *v,unsigned c,unsigned split){if(!*v){*v=page_new(s,c,split);return *v!=0;}uint32_t id=pid(*v);unsigned oldc=cls(id);page *p=page_at(s,id);if(oldc==c&&p->refs==1)return 1;uint64_t next=page_new(s,c,p->split);if(!next)return 0;page *q=page_at(s,pid(next));if(oldc==c){q->count=p->count;memcpy(meta(q),meta(p),meta_size[c]+capacity[c]*sizeof(uint64_t));unsigned n=c==3?256:p->count;for(unsigned i=0;i<n;i++)entry_retain(s,slots(q,c)[i]);}else if(oldc<2){for(unsigned i=0;i<p->count;i++)*insert_slot(q,c,meta(p)[i])=entry_retain(s,slots(p,oldc)[i]);}else{uint64_t *bm=(uint64_t*)(void*)meta(p);unsigned i=0;for(unsigned w=0;w<4;w++){uint64_t bits=bm[w];while(bits){unsigned b=(unsigned)__builtin_ctzll(bits);*insert_slot(q,c,64*w+b)=entry_retain(s,slots(p,oldc)[i++]);bits&=bits-1;}}}entry_release(s,*v);*v=next;return 1;}
 static uint64_t *page_edit(hr_store *s,uint64_t *v,unsigned label,unsigned split){unsigned c=0;if(*v){uint32_t id=pid(*v);c=cls(id);page *p=page_at(s,id);int at=position(p,c,label);if((at<0||(c==3&&!slots(p,c)[at]))&&p->count==capacity[c]){if(c==3)return NULL;c++;}}if(!exclusive(s,v,c,split))return NULL;page *p=page_at(s,pid(*v));int at=position(p,c,label);if(at>=0&&(c!=3||slots(p,c)[at]))return slots(p,c)+at;return insert_slot(p,c,label);}
-static unsigned selector(unsigned t,const uint8_t *k,unsigned n){unsigned end=n-(t==2?2u:0u);return ((unsigned)k[end-3]<<16)|((unsigned)k[end-2]<<8)|k[end-1];}
+static unsigned lane(unsigned t,const uint8_t *k){return t<=2&&k[0]==6?t+6:t-1;}
+static unsigned selector(unsigned t,const uint8_t *k,unsigned n){(void)t;unsigned end=n;return ((unsigned)k[end-3]<<16)|((unsigned)k[end-2]<<8)|k[end-1];}
 static uint64_t dir_get(const hr_store *s,uint64_t v,unsigned idx){for(unsigned level=3;v&&level;){level--;v=page_get(s,v,(idx>>(8*level))&255u);}return v;}
 static uint64_t *dir_edit(hr_store *s,uint64_t *v,unsigned idx){for(unsigned level=3;level;){level--;v=page_edit(s,v,(idx>>(8*level))&255u,0);if(!v)return NULL;}return v;}
 /* Injective virtual key: length (two bytes) then canonical bytes. A secondary
@@ -80,9 +82,9 @@ static unsigned keybyte(const uint8_t *k,unsigned n,unsigned b){return b==0?n>>8
 static unsigned firstdiff(const uint8_t *a,unsigned an,const uint8_t *b,unsigned bn){if(an!=bn)return (an>>8)!=(bn>>8)?0:1;for(unsigned j=0;j<an;j++)if(a[j]!=b[j])return j+2;return UINT_MAX;}
 static uint64_t candidate(const hr_store *s,uint64_t v,const uint8_t *k,unsigned n){while(v&&!raw(v)){uint32_t id=pid(v);page *p=page_at(s,id);v=page_get_ptr(p,cls(id),keybyte(k,n,p->split));}return raw_off(v);}
 static int tree_edit(hr_store *s,uint64_t *v,const uint8_t *k,unsigned n,uint64_t off){while(*v&&!raw(*v)){page *p=page_at(s,pid(*v));unsigned split=p->split;v=page_edit(s,v,keybyte(k,n,split),split);if(!v)return 0;}uint64_t next=(off<<1)|1u;if(!*v){*v=next;return 1;}const uint8_t *q=s->arena+raw_off(*v);unsigned qn=keylen(q),diff=firstdiff(k,n,q+REC,qn);if(diff==UINT_MAX){*v=next;return 1;}uint64_t branch=page_new(s,0,diff);if(!branch)return 0;page *p=page_at(s,pid(branch));*insert_slot(p,0,keybyte(q+REC,qn,diff))=*v;*insert_slot(p,0,keybyte(k,n,diff))=next;*v=branch;return 1;}
-static void root_free(hr_store *s,root *r){if(r){for(unsigned t=0;t<HR_TYPES;t++)for(unsigned j=0;j<HR_SOURCES;j++)entry_release(s,r->trees[t][j]);free(r);}}
-static root *root_new(hr_store *s,const root *old){root *r=calloc(1,sizeof *r);if(!r)return NULL;if(old){memcpy(r->count,old->count,sizeof r->count);memcpy(r->sources,old->sources,sizeof r->sources);for(unsigned t=0;t<HR_TYPES;t++)for(unsigned j=0;j<HR_SOURCES;j++)r->trees[t][j]=entry_retain(s,old->trees[t][j]);}return r;}
-static int apply(hr_store *s,root *r,size_t off){const uint8_t *p=s->arena+off;unsigned src=get32(p)-1,t=p[5]-1,n=keylen(p);uint64_t *tree=&r->trees[t][src];unsigned idx=t<2?selector(t+1,p+REC,n):0;uint64_t v=t<2?dir_get(s,*tree,idx):*tree;uint64_t old=candidate(s,v,p+REC,n);int fresh=1;if(old){const uint8_t *q=s->arena+old;if(firstdiff(p+REC,n,q+REC,keylen(q))==UINT_MAX){fresh=0;uint64_t a=get64(p+8),b=get64(q+8);if(a<b)return 0;if(a==b)return !memcmp(p,q,REC+n)?2:0;}}if(fresh&&r->count[t]>=s->caps[t])return 0;if(t<2){tree=dir_edit(s,tree,idx);if(!tree)return 0;}if(!tree_edit(s,tree,p+REC,n,off))return 0;r->count[t]+=(unsigned)fresh;r->sources[t]|=(uint8_t)(1u<<src);return 1;}
+static void root_free(hr_store *s,root *r){if(r){for(unsigned t=0;t<ROOT_LANES;t++)for(unsigned j=0;j<HR_SOURCES;j++)entry_release(s,r->trees[t][j]);free(r);}}
+static root *root_new(hr_store *s,const root *old){root *r=calloc(1,sizeof *r);if(!r)return NULL;if(old){memcpy(r->count,old->count,sizeof r->count);memcpy(r->sources,old->sources,sizeof r->sources);for(unsigned t=0;t<ROOT_LANES;t++)for(unsigned j=0;j<HR_SOURCES;j++)r->trees[t][j]=entry_retain(s,old->trees[t][j]);}return r;}
+static int apply(hr_store *s,root *r,size_t off){const uint8_t *p=s->arena+off;unsigned src=get32(p)-1,t=p[5]-1,n=keylen(p);unsigned l=lane(t+1,p+REC);uint64_t *tree=&r->trees[l][src];unsigned idx=t<2?selector(t+1,p+REC,n):0;uint64_t v=t<2?dir_get(s,*tree,idx):*tree;uint64_t old=candidate(s,v,p+REC,n);int fresh=1;if(old){const uint8_t *q=s->arena+old;if(firstdiff(p+REC,n,q+REC,keylen(q))==UINT_MAX){fresh=0;uint64_t a=get64(p+8),b=get64(q+8);if(a<b)return 0;if(a==b)return !memcmp(p,q,REC+n)?2:0;}}if(fresh&&r->count[t]>=s->caps[t])return 0;if(t<2){tree=dir_edit(s,tree,idx);if(!tree)return 0;}if(!tree_edit(s,tree,p+REC,n,off))return 0;r->count[t]+=(unsigned)fresh;r->sources[l]|=(uint8_t)(1u<<src);return 1;}
 static int equal_key(const uint8_t *a,const uint8_t *b,unsigned n){
 #if defined(__SSE2__) && !defined(HR_SCALAR)
  if(n>=16){while(n>=16){__m128i x=_mm_loadu_si128((const __m128i *)(const void*)a),y=_mm_loadu_si128((const __m128i *)(const void*)b);if(_mm_movemask_epi8(_mm_cmpeq_epi8(x,y))!=65535)return 0;a+=16;b+=16;n-=16;}}
@@ -109,7 +111,39 @@ int hr_add(hr_store *s,unsigned t,const void *key,unsigned n,unsigned src,uint64
 int hr_end(hr_store *s,int commit){if(!s||!s->pending)return 0;int requested=commit;commit=commit&&!s->failed;size_t payload=s->used-s->start-FRAME;frame(s->arena+s->start,PREP,s->txid+1,s->n,payload);frame(s->arena+s->used,commit?COMMIT:ABORT,s->txid+1,s->n,terminal_checksum(s->arena+s->start,FRAME+payload,commit?COMMIT:ABORT));s->used+=FRAME;if(!writeall(s->fd,s->arena+s->start,s->used-s->start)||fdatasync(s->fd)){s->ro=1;root_free(s,s->pending);s->pending=NULL;return 0;}s->txid++;if(commit){s->pending->generation=s->txid;root *old=(root*)atomic_exchange(&s->published,(uintptr_t)s->pending);s->retired[s->nr++]=old;reclaim(s);}else root_free(s,s->pending);s->pending=NULL;return !requested||commit;}
 int hr_reader_acquire(hr_store *s){if(!s)return -1;for(unsigned j=0;j<HR_READERS;j++){unsigned expected=0;if(atomic_compare_exchange_strong(&s->readers[j].claimed,&expected,1))return (int)j;}return -1;}
 void hr_reader_release(hr_store *s,unsigned id){if(s&&id<HR_READERS){atomic_store(&s->readers[id].hazard,0);atomic_store(&s->readers[id].claimed,0);}}
-int hr_lookup_reader(hr_store *s,unsigned id,unsigned t,const void *key,unsigned n,uint64_t now,hr_hits *out){if(!out)return -1;*out=(hr_hits){0};if(!s||id>=HR_READERS||!atomic_load(&s->readers[id].claimed)||!keyok(t,key,n))return -1;uintptr_t v=0;unsigned tries=0;for(;tries<16;tries++){v=atomic_load(&s->published);atomic_store(&s->readers[id].hazard,v);if(v==atomic_load(&s->published))break;}if(tries==16){atomic_store(&s->readers[id].hazard,0);return -1;}const root *r=(const root*)v;out->generation=r->generation;unsigned mask=r->sources[t-1],idx=t<=2?selector(t,key,n):0;for(unsigned j=0;mask;j++,mask>>=1){if(!(mask&1u))continue;uint64_t e=t<=2?dir_get(s,r->trees[t-1][j],idx):r->trees[t-1][j];uint64_t off=candidate(s,e,key,n);if(off){const uint8_t *p=s->arena+off;if(keylen(p)==n&&equal_key(p+REC,key,n)&&p[4]&&get64(p+16)<=now&&now<get64(p+24))out->offsets[out->n++]=off;}}atomic_store(&s->readers[id].hazard,0);return out->n?1:0;}
+static const root *pin(hr_store *s,unsigned id){
+ if(!s||id>=HR_READERS||!atomic_load(&s->readers[id].claimed))return NULL;
+ for(unsigned tries=0;tries<16;tries++){uintptr_t v=atomic_load(&s->published);atomic_store(&s->readers[id].hazard,v);if(v==atomic_load(&s->published))return (const root*)v;}
+ atomic_store(&s->readers[id].hazard,0);return NULL;
+}
+static void unpin(hr_store *s,unsigned id){atomic_store(&s->readers[id].hazard,0);}
+static void match(const hr_store *s,uint64_t off,const void *key,unsigned n,uint64_t now,hr_hits *out){
+ if(off){const uint8_t *p=s->arena+off;if(keylen(p)==n&&p[4]&&get64(p+16)<=now&&now<get64(p+24)&&equal_key(p+REC,key,n))out->offsets[out->n++]=off;}
+}
+static void lookup_pinned(const hr_store *s,const root *r,unsigned t,const void *key,unsigned n,uint64_t now,hr_hits *out){
+ out->generation=r->generation;unsigned l=lane(t,key),mask=r->sources[l],idx=t<=2?selector(t,key,n):0;
+ while(mask){unsigned j=(unsigned)__builtin_ctz(mask);mask&=mask-1;uint64_t e=t<=2?dir_get(s,r->trees[l][j],idx):r->trees[l][j];match(s,candidate(s,e,key,n),key,n,now,out);}
+}
+int hr_lookup_reader(hr_store *s,unsigned id,unsigned t,const void *key,unsigned n,uint64_t now,hr_hits *out){if(!out)return -1;*out=(hr_hits){0};if(!keyok(t,key,n))return -1;const root *r=pin(s,id);if(!r)return -1;lookup_pinned(s,r,t,key,n,now,out);unpin(s,id);return out->n?1:0;}
+#define WAVE 8u
+static void wave(const hr_store *s,const root *r,const hr_query *q,hr_batch_hit *out,unsigned count){
+ unsigned lanes[WAVE]={0},indices[WAVE]={0},valid=0,sources=0;
+ for(unsigned i=0;i<count;i++){if(!keyok(q[i].type,q[i].key,q[i].len))continue;valid|=1u<<i;lanes[i]=lane(q[i].type,q[i].key);sources|=r->sources[lanes[i]];if(q[i].type<=2)indices[i]=selector(q[i].type,q[i].key,q[i].len);out[i].hits.generation=r->generation;out[i].result=0;}
+ while(sources){unsigned j=(unsigned)__builtin_ctz(sources);sources&=sources-1;uint64_t e[WAVE]={0};unsigned depth[WAVE]={0};unsigned pending=0;
+  for(unsigned i=0;i<count;i++)if((valid&(1u<<i))&&(r->sources[lanes[i]]&(1u<<j))){e[i]=r->trees[lanes[i]][j];depth[i]=q[i].type<=2?3:0;if(e[i])pending|=1u<<i;}
+  while(pending){for(unsigned bits=pending;bits;bits&=bits-1){unsigned i=(unsigned)__builtin_ctz(bits);if(raw(e[i]))__builtin_prefetch(s->arena+raw_off(e[i]),0,1);else __builtin_prefetch(page_at(s,pid(e[i])),0,1);}
+   for(unsigned bits=pending;bits;bits&=bits-1){unsigned i=(unsigned)__builtin_ctz(bits);if(raw(e[i])){match(s,raw_off(e[i]),q[i].key,q[i].len,q[i].now,&out[i].hits);pending&=~(1u<<i);continue;}uint32_t id=pid(e[i]);page *p=page_at(s,id);unsigned label=depth[i]?(indices[i]>>(8*--depth[i]))&255u:keybyte(q[i].key,q[i].len,p->split);e[i]=page_get_ptr(p,cls(id),label);if(!e[i])pending&=~(1u<<i);}
+  }
+ }
+ for(unsigned i=0;i<count;i++)if(valid&(1u<<i))out[i].result=out[i].hits.n?1:0;
+}
+int hr_lookup_batch(hr_store *s,unsigned id,const hr_query *q,hr_batch_hit *out,unsigned count){
+ if(!q||!out||!count||count>HR_BATCH_MAX)return 0;
+ for(unsigned i=0;i<count;i++)out[i]=(hr_batch_hit){.result=-1};
+ const root *r=pin(s,id);if(!r)return 0;
+ for(unsigned i=0;i<count;i+=WAVE){unsigned n=count-i;if(n>WAVE)n=WAVE;wave(s,r,q+i,out+i,n);}
+ unpin(s,id);return 1;
+}
 int hr_lookup(hr_store *s,unsigned t,const void *key,unsigned n,uint64_t now,hr_hits *out){int id=hr_reader_acquire(s);if(id<0){if(out)*out=(hr_hits){0};return -1;}int r=hr_lookup_reader(s,(unsigned)id,t,key,n,now,out);hr_reader_release(s,(unsigned)id);return r;}
 void hr_reclaim_quiescent(hr_store *s){if(s)reclaim(s);}
 uint64_t hr_bytes(const hr_store *s){return s?s->used:0;}

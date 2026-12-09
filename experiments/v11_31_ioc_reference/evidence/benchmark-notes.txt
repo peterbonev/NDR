@@ -1,0 +1,1 @@
+bench10m.log ends at stage=D for mode 2 because the combined invocation timed out; completed separate runs in bench10m-{D,H}-concentrated.log.

@@ -1,0 +1,33 @@
+stage=D
+n=100000 mode=0 miss=0 method=single avg_ns=102.6 p50_group_ns_per_item=73.5 p95=92.8 p99=1110.8 checked=262144
+n=100000 mode=0 miss=1 method=single avg_ns=50.7 p50_group_ns_per_item=44.5 p95=55.4 p99=78.0 checked=262144
+stage=G
+n=100000 mode=0 miss=0 method=single avg_ns=131.6 p50_group_ns_per_item=72.7 p95=125.6 p99=1076.4 checked=262144
+n=100000 mode=0 miss=1 method=single avg_ns=27.9 p50_group_ns_per_item=23.5 p95=25.1 p99=28.3 checked=262144
+stage=H
+n=100000 mode=0 miss=0 method=single avg_ns=161.0 p50_group_ns_per_item=74.5 p95=122.0 p99=1713.7 checked=262144
+n=100000 mode=0 miss=0 method=wave8 avg_ns=84.0 p50_group_ns_per_item=44.3 p95=50.4 p99=117.5 checked=262144
+n=100000 mode=0 miss=1 method=single avg_ns=44.2 p50_group_ns_per_item=22.5 p95=24.2 p99=32.0 checked=262144
+n=100000 mode=0 miss=1 method=wave8 avg_ns=17.9 p50_group_ns_per_item=12.7 p95=17.4 p99=23.0 checked=262144
+stage=D
+n=100000 mode=1 miss=0 method=single avg_ns=90.2 p50_group_ns_per_item=73.3 p95=88.0 p99=566.7 checked=262144
+n=100000 mode=1 miss=1 method=single avg_ns=52.8 p50_group_ns_per_item=44.5 p95=54.0 p99=76.4 checked=262144
+stage=G
+n=100000 mode=1 miss=0 method=single avg_ns=131.3 p50_group_ns_per_item=93.8 p95=118.2 p99=1183.2 checked=262144
+n=100000 mode=1 miss=1 method=single avg_ns=68.2 p50_group_ns_per_item=42.2 p95=53.0 p99=451.6 checked=262144
+stage=H
+n=100000 mode=1 miss=0 method=single avg_ns=163.4 p50_group_ns_per_item=102.3 p95=130.3 p99=1238.6 checked=262144
+n=100000 mode=1 miss=0 method=wave8 avg_ns=78.3 p50_group_ns_per_item=52.8 p95=58.2 p99=486.0 checked=262144
+n=100000 mode=1 miss=1 method=single avg_ns=100.1 p50_group_ns_per_item=43.0 p95=63.6 p99=1468.5 checked=262144
+n=100000 mode=1 miss=1 method=wave8 avg_ns=47.6 p50_group_ns_per_item=30.5 p95=44.9 p99=416.2 checked=262144
+stage=D
+n=100000 mode=2 miss=0 method=single avg_ns=119.5 p50_group_ns_per_item=80.4 p95=100.2 p99=1304.7 checked=262144
+n=100000 mode=2 miss=1 method=single avg_ns=61.7 p50_group_ns_per_item=46.3 p95=63.4 p99=466.3 checked=262144
+stage=G
+n=100000 mode=2 miss=0 method=single avg_ns=169.3 p50_group_ns_per_item=119.0 p95=164.8 p99=1528.7 checked=262144
+n=100000 mode=2 miss=1 method=single avg_ns=103.2 p50_group_ns_per_item=84.3 p95=94.0 p99=795.4 checked=262144
+stage=H
+n=100000 mode=2 miss=0 method=single avg_ns=203.1 p50_group_ns_per_item=145.2 p95=194.1 p99=1529.5 checked=262144
+n=100000 mode=2 miss=0 method=wave8 avg_ns=81.1 p50_group_ns_per_item=67.1 p95=70.9 p99=514.7 checked=262144
+n=100000 mode=2 miss=1 method=single avg_ns=130.8 p50_group_ns_per_item=91.2 p95=107.7 p99=1291.6 checked=262144
+n=100000 mode=2 miss=1 method=wave8 avg_ns=66.4 p50_group_ns_per_item=53.2 p95=57.5 p99=521.1 checked=262144
