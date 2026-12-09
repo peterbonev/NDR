@@ -3,11 +3,10 @@
 #include <stddef.h>
 #include <stdint.h>
 /* Standalone reference adapter, NOT the native HyperROOT ABI. One writer;
- * readers may run concurrently. Close/reclaim only after external quiescence. */
+ * readers may run concurrently. Close only after external quiescence. */
 #define HR_TYPES 7u
 #define HR_SOURCES 8u
-#define HR_PROBES 64u
-#define HR_GENERATIONS 8u
+#define HR_READERS 64u
 #define HR_MAX_KEY 512u
 typedef struct hr_store hr_store;
 typedef struct { uint64_t generation; unsigned n; uint64_t offsets[HR_SOURCES]; } hr_hits;
@@ -24,8 +23,13 @@ int hr_add(hr_store *s,unsigned type,const void *key,unsigned len,unsigned sourc
            uint64_t revision,uint64_t from,uint64_t until,int active,const uint8_t digest[32]);
 int hr_end(hr_store *s,int commit);
 /* -1 invalid, 0 miss, 1 candidate; offsets point to persistent observation records. */
-int hr_lookup(const hr_store *s,unsigned type,const void *key,unsigned len,uint64_t now,hr_hits *out);
-/* Only when no reader can hold a previous generation; caller enforces quiescence. */
+int hr_lookup(hr_store *s,unsigned type,const void *key,unsigned len,uint64_t now,hr_hits *out);
+/* Register once per packet worker. Each slot is exclusively owned by its caller.
+ * Release only after its lookup returns. No concurrent reuse or release. */
+int hr_reader_acquire(hr_store *s);
+void hr_reader_release(hr_store *s,unsigned id);
+int hr_lookup_reader(hr_store *s,unsigned id,unsigned type,const void *key,unsigned len,uint64_t now,hr_hits *out);
+/* Writer-only opportunistic reclamation, no global reader quiescence needed. */
 void hr_reclaim_quiescent(hr_store *s);
 uint64_t hr_bytes(const hr_store *s);
 #endif

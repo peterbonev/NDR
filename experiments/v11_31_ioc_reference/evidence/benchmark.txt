@@ -1,0 +1,3 @@
+records=100000 slots=524288 journal_bytes=8114628 build_s=0.070 hit_ns=791.8 miss_ns=86.2 replay_s=0.036 incremental_us=281.2 peak_rss_KiB=18060 hits=200000 misses=200000
+records=1000000 slots=4194304 journal_bytes=81014628 build_s=1.215 hit_ns=1804.8 miss_ns=111.2 replay_s=0.392 incremental_us=246.6 peak_rss_KiB=173560 hits=200000 misses=200000
+records=10000000 slots=33554432 journal_bytes=810014628 build_s=10.920 hit_ns=2595.6 miss_ns=102.4 replay_s=4.816 incremental_us=248.4 peak_rss_KiB=1729276 hits=200000 misses=200000
