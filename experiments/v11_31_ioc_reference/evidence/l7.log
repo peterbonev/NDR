@@ -1,0 +1,6 @@
+PASS strict DNS/SNI/HTTP key profile; mixed batch and expiry; post-revocation historical binding; exact two-span fixture; gap/overlap/foreign reference/direction rejection; 384 mutations + 384 truncations; immutable metadata append/reopen
+PASS strict DNS/SNI/HTTP key profile; mixed batch and expiry; post-revocation historical binding; exact two-span fixture; gap/overlap/foreign reference/direction rejection; 384 mutations + 384 truncations; immutable metadata append/reopen
+PASS native metadata fixture: compact READY/SKIP/HOLD mapping, common generation, DNS key and failed pin HOLD
+PASS native metadata fixture: compact READY/SKIP/HOLD mapping, common generation, DNS key and failed pin HOLD
+PASS independent retention gate fixture: exact directed endpoint, protocol, VLAN, capture, realm, expiry and authority
+PASS independent retention gate fixture: exact directed endpoint, protocol, VLAN, capture, realm, expiry and authority
