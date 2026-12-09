@@ -18,6 +18,8 @@ hr_store *hr_open(const char *path,int create,size_t arena_bytes,const uint32_t 
 hr_store *hr_open_history(const char *path,size_t arena_bytes,const uint32_t caps[HR_TYPES],uint64_t generation);
 void hr_close(hr_store *s);
 int hr_is_history(const hr_store *s);
+/* Immutable replayed prefix; borrowed until history store is closed. Cold only. */
+int hr_history_prefix(const hr_store *s,const uint8_t **data,size_t *size,uint64_t *generation);
 int hr_readonly(const hr_store *s);
 int hr_lockfree(const hr_store *s);
 int hr_begin(hr_store *s);

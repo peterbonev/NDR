@@ -1,0 +1,4 @@
+PASS HTTP + 3 object digest profiles; exact ledger/ref checks; duplicate Host rejected; 64 payload-byte mutations; 464 binding-byte mutations; 463 torn suffix lengths; committed prefix and visitor stop
+PASS native slab create/append/recover/read; two durable packet refs; HTTP independent re-derivation; metadata mismatches; payload bounds; forensic tamper rejection; actual FAST slab rejection; reopen verification
+PASS HTTP + 3 object digest profiles; exact ledger/ref checks; duplicate Host rejected; 64 payload-byte mutations; 464 binding-byte mutations; 463 torn suffix lengths; committed prefix and visitor stop
+PASS native slab create/append/recover/read; two durable packet refs; HTTP independent re-derivation; metadata mismatches; payload bounds; forensic tamper rejection; actual FAST slab rejection; reopen verification

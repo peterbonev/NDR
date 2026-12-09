@@ -107,6 +107,12 @@ hr_store *hr_open(const char *path,int create,size_t bytes,const uint32_t caps[H
 hr_store *hr_open_history(const char *path,size_t bytes,const uint32_t caps[HR_TYPES],uint64_t generation){return generation?open_internal(path,0,bytes,caps,generation):NULL;}
 void hr_close(hr_store *s){if(!s)return;if(s->fd>=0)close(s->fd);root_free(s,s->pending);root_free(s,current(s));for(unsigned i=0;i<s->nr;i++)root_free(s,s->retired[i]);for(unsigned c=0;c<4;c++)if(s->slabs[c]){for(unsigned i=0;i<MAX_SLABS;i++)free(s->slabs[c][i]);free(s->slabs[c]);}free(s->arena);free(s);}
 int hr_is_history(const hr_store *s){return s&&s->historical;}
+int hr_history_prefix(const hr_store *s,const uint8_t **data,size_t *size,uint64_t *generation){
+ if(!data||!size||!generation)return 0;
+ *data=NULL;*size=0;*generation=0;
+ if(!s||!s->historical)return 0;
+ *data=s->arena;*size=s->used;*generation=s->txid;return 1;
+}
 int hr_readonly(const hr_store *s){return !s||s->ro;}
 int hr_lockfree(const hr_store *s){return s&&atomic_is_lock_free(&s->published);}
 int hr_begin(hr_store *s){if(!s||s->ro||s->pending||s->txid==UINT64_MAX||s->cap-s->used<2*FRAME)return 0;reclaim(s);s->pending=root_new(s,current(s));if(!s->pending)return 0;s->start=s->used;s->used+=FRAME;s->n=0;s->failed=0;return 1;}
