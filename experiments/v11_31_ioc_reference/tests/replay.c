@@ -1,0 +1,14 @@
+#define _POSIX_C_SOURCE 200809L
+#include "ndr_ioc.h"
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <time.h>
+#include <unistd.h>
+static uint32_t le(const uint8_t *p){return (uint32_t)p[0]|((uint32_t)p[1]<<8)|((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);}
+static uint64_t ns(void){struct timespec t;assert(!clock_gettime(CLOCK_MONOTONIC,&t));return (uint64_t)t.tv_sec*1000000000u+(uint64_t)t.tv_nsec;}
+int main(int argc,char **argv){assert(argc==3);FILE *f=fopen(argv[1],"rb"),*labels=fopen(argv[2],"r");assert(f&&labels);uint8_t header[24];assert(fread(header,1,24,f)==24&&le(header)==0xa1b2c3d4&&le(header+20)==1);uint32_t snap=le(header+16);assert(snap&&snap<=65535);uint8_t frame[65535],copy[65535];ni_packet packet[16]={0};ni_status expected[16],parse[16];unsigned count=0;
+ while(fread(header,1,16,f)==16){assert(count<16);unsigned len=le(header+8);assert(len<=snap&&len<=le(header+12));long off=ftell(f);assert(off>=0&&fread(frame,1,len,f)==len);memcpy(copy,frame,len);packet[count].ref=(ni_ref){1,count+1,(uint64_t)off,0,0};packet[count].utc_sec=le(header);int rc=ni_ethernet(frame,len,&packet[count]);assert(!memcmp(frame,copy,len));parse[count]=rc<0?NI_HOLD:rc?NI_MISS:NI_SKIP;unsigned seq,label;assert(fscanf(labels,"%u %u",&seq,&label)==2&&seq==count+1&&label<=3);expected[count]=(ni_status)label;count++;}assert(feof(f)&&count==10);fclose(f);fclose(labels);
+ uint32_t caps[7]={64,64,0,0,0,0,0};unlink("replay.bin");hr_store *s=hr_open("replay.bin",1,1<<20,caps);assert(s&&hr_begin(s));uint8_t ip[]={4,192,0,2,1},ip6[]={6,0x20,1,0x0d,0xb8,0,0,0,0,0,0,0,0,0,0,0,1},ep[]={4,192,0,2,8,1,187},d[32]={1};assert(hr_add(s,1,ip,sizeof ip,1,1,10,20,1,d)&&hr_add(s,1,ip6,sizeof ip6,1,1,10,20,1,d)&&hr_add(s,2,ep,sizeof ep,1,1,10,20,1,d)&&hr_end(s,1));ni_worker w={0};assert(ni_open(&w,s));ni_result r[16];assert(ni_packets(&w,packet,r,count));unsigned totals[4]={0};for(unsigned i=0;i<count;i++){ni_status status=parse[i]==NI_MISS?r[i].status:parse[i];assert(status==expected[i]&&r[i].ref.sequence==i+1&&r[i].ref.frame_offset==packet[i].ref.frame_offset);totals[status]++;}printf("PASS synthetic PCAP %u frames: %u candidate, %u miss, %u malformed HOLD, %u non-IP skip; immutable frame bytes and offsets\n",count,totals[2],totals[1],totals[3],totals[0]);
+ unsigned rounds=100000;uint64_t start=ns(),sum=0;for(unsigned i=0;i<rounds;i++){assert(ni_packets(&w,packet,r,count));for(unsigned j=0;j<count;j++)sum+=r[j].status==NI_CANDIDATE;}uint64_t elapsed=ns()-start;assert(sum==(uint64_t)rounds*totals[2]);printf("Synthetic decoded-metadata repeated-batch only: %u frames, %.1f ns/frame, %.2f M frames/s, 3 IOC keys in store; excludes disk and decode\n",count*rounds,(double)elapsed/(count*rounds),1000.0*count*rounds/elapsed);ni_close(&w);hr_close(s);unlink("replay.bin");}
