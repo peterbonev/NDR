@@ -131,7 +131,7 @@ static void hfx_frag_emit_tcp(HfxL7Engine *e,HfxIpFragAsm *a,uint64_t stamp){
         uint32_t end=r.fragment_offset+r.length;
         if(end<=thl)continue;
         if(begin<thl)begin=thl;
-        HfxTcpFrame piece=base;
+        HfxTcpFrame piece=base;piece.fragmented=true; /* provenance requires fragment-aware catalog */
         piece.flags=(uint8_t)(base.flags&~(2u|1u|4u));
         piece.seq=base_seq+(begin-thl);piece.payload_offset=r.file_offset+(begin-r.fragment_offset);
         piece.payload_len=end-begin;

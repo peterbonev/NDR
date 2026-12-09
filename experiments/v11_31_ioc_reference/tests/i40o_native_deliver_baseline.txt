@@ -1,0 +1,30 @@
+static int32_t hfx_seq_delta(uint32_t a,uint32_t b){return (int32_t)(a-b);}
+static void hfx_tcp_deliver(HfxL7Engine *e,HfxTcpSession *s,int dir,HfxSegmentRef ref,HfxL7Stats *stats){
+    HfxTcpDirection *d=&s->dir[dir];int32_t delta=hfx_seq_delta(ref.seq,d->next_seq);
+    if(delta>=0){if(delta!=0)return;}
+    else{
+        uint32_t skip=(uint32_t)(-((int64_t)delta));
+        if(d->last_delivered.len){
+            HfxSegmentRef old=d->last_delivered;
+            int32_t shift=hfx_seq_delta(ref.seq,old.seq);
+            uint32_t os=shift>0?(uint32_t)shift:0;
+            uint32_t ns=shift<0?(uint32_t)(-((int64_t)shift)):0;
+            if(os<old.len && ns<ref.len){
+                uint32_t n=old.len-os;if(n>ref.len-ns)n=ref.len-ns;
+                if(!hfx_compare_refs(old,ref,os,ns,n)){
+                    stats->overlap_conflicts++;d->conflicts++;d->disabled=true;return;
+                }
+            }
+        }
+        if(skip>=ref.len){stats->retrans++;d->retrans++;return;}
+        stats->overlaps++;d->overlap++;ref.seq+=skip;ref.offset+=skip;ref.len-=skip;
+    }
+    if(hfx_read_payload(e,s,dir,ref,0,ref.len,stats)){
+        d->next_seq+=ref.len;d->delivered+=ref.len;
+        if(hfx_ref_hold(ref.fd,ref.offset)){
+            if(d->last_delivered.len)hfx_ref_drop(d->last_delivered.fd,d->last_delivered.offset);
+            d->last_delivered=ref;
+        }else{d->disabled=true;stats->read_errors++;}
+    }
+    else d->disabled=true;
+}

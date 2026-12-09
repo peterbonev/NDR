@@ -1,0 +1,72 @@
+{
+  "ndr_tcp_http.h": [
+    {
+      "old": "#include \"ndr_tls_meta.h\"",
+      "new": "#include \"ndr_tls_meta.h\"\n#include \"ndr_ioc_owner_span.h\""
+    },
+    {
+      "old": "    HfxTlsDirection tls;\n} HfxTcpDirection;",
+      "new": "    HfxTlsDirection tls;\n    HfxIocSpanCursor ioc_span;\n} HfxTcpDirection;"
+    },
+    {
+      "old": "#include \"ndr_l7_arena.h\"",
+      "new": "#include \"ndr_l7_arena.h\"\n/* Bind once after init, before any session IDs have been issued. Each shard\n * owns a separate sink and catalog. Consumers must wait for owner quiescence\n * and reject a failed observer epoch; SEAL is not an attack permit. */\nstatic inline bool hfx_l7_bind_ioc_span(HfxL7Engine *e,HfxIocSpanSink sink,void *ctx){\n    if(!e||!e->arena.base||e->next_session_id||e->ioc_span.sink||!sink)return false;\n    e->ioc_span=(HfxIocSpanObserver){sink,ctx,false};return true;\n}\nstatic inline void hfx_l7_ioc_hold(HfxL7Engine *e,HfxTcpSession *s,int dir){\n    hfx_ioc_span_hold(&e->ioc_span,&s->dir[dir].ioc_span,s->id,(unsigned)dir);\n}\nstatic inline void hfx_l7_ioc_seal(HfxL7Engine *e,HfxTcpSession *s,int dir,bool forced){\n    HfxTcpDirection *d=&s->dir[dir];\n    hfx_ioc_span_seal(&e->ioc_span,&d->ioc_span,s->id,(unsigned)dir,\n        forced||s->midstream||d->disabled||d->future_n||d->fin_pending||d->rst_seen);\n}"
+    },
+    {
+      "old": "    for(unsigned i=0;i<HFX_L7_SESSIONS;i++)if(sessions[i].used)hfx_l7_release_session(&sessions[i]);",
+      "new": "    for(unsigned i=0;i<HFX_L7_SESSIONS;i++)if(sessions[i].used){\n        for(int dir=0;dir<2;dir++)hfx_l7_ioc_seal(e,&sessions[i],dir,true);\n        hfx_l7_release_session(&sessions[i]);\n    }"
+    },
+    {
+      "old": "        uint32_t skip=(uint32_t)(-((int64_t)delta));\n        if(d->last_delivered.len){",
+      "new": "        uint32_t skip=(uint32_t)(-((int64_t)delta));\n        if(e->ioc_span.sink&&!hfx_ioc_span_overlap_proven(skip,d->last_delivered.seq,d->last_delivered.len,d->next_seq))\n            hfx_l7_ioc_hold(e,s,dir);\n        if(d->last_delivered.len){"
+    },
+    {
+      "old": "stats->overlap_conflicts++;d->conflicts++;d->disabled=true;return;",
+      "new": "stats->overlap_conflicts++;d->conflicts++;d->disabled=true;hfx_l7_ioc_hold(e,s,dir);return;"
+    },
+    {
+      "old": "    if(hfx_read_payload(e,s,dir,ref,0,ref.len,stats)){\n        d->next_seq+=ref.len;d->delivered+=ref.len;\n        if(hfx_ref_hold(ref.fd,ref.offset)){\n            if(d->last_delivered.len)hfx_ref_drop(d->last_delivered.fd,d->last_delivered.offset);\n            d->last_delivered=ref;\n        }else{d->disabled=true;stats->read_errors++;}\n    }\n    else d->disabled=true;",
+      "new": "    const uint64_t before=d->delivered;\n    if(hfx_read_payload(e,s,dir,ref,0,ref.len,stats)){\n        d->next_seq+=ref.len;d->delivered+=ref.len;\n        if(hfx_ref_hold(ref.fd,ref.offset)){\n            /* Exact trimmed range, only after complete delivery and successful\n             * retention. The sink must synchronously map or retain the ref. */\n            if(s->midstream||d->disabled)hfx_l7_ioc_hold(e,s,dir);\n            hfx_ioc_span_selected(&e->ioc_span,&d->ioc_span,s->id,(unsigned)dir,\n                before,ref.seq,ref.fd,ref.offset,ref.len);\n            if(d->last_delivered.len)hfx_ref_drop(d->last_delivered.fd,d->last_delivered.offset);\n            d->last_delivered=ref;\n        }else{d->disabled=true;stats->read_errors++;hfx_l7_ioc_hold(e,s,dir);}\n    }\n    else {d->disabled=true;hfx_l7_ioc_hold(e,s,dir);}"
+    },
+    {
+      "old": "    if(!s->closed){s->closed=true;e->stats.sessions_closed++;hfx_l7_release_session(s);}",
+      "new": "    if(!s->closed){\n        for(int dir=0;dir<2;dir++)hfx_l7_ioc_seal(e,s,dir,false);\n        s->closed=true;e->stats.sessions_closed++;hfx_l7_release_session(s);\n    }"
+    },
+    {
+      "old": "            s->dir[dir].disabled=true;s->dir[dir].http.state=HFX_HTTP_BAD;",
+      "new": "            s->dir[dir].disabled=true;s->dir[dir].http.state=HFX_HTTP_BAD;\n            hfx_l7_ioc_hold(e,s,dir);"
+    },
+    {
+      "old": "    if(d->disabled)return;\n    e->stats.payload_packets++;",
+      "new": "    if(d->disabled)return;\n    if(p.fragmented)hfx_l7_ioc_hold(e,s,dir); /* fragment provenance HOLD until catalog can resolve pieces */\n    e->stats.payload_packets++;"
+    },
+    {
+      "old": "e->stats.pending_overflow++;d->disabled=true;return;}",
+      "new": "e->stats.pending_overflow++;d->disabled=true;hfx_l7_ioc_hold(e,s,dir);return;}"
+    },
+    {
+      "old": "if(pending==2){d->disabled=true;return;}",
+      "new": "if(pending==2){d->disabled=true;hfx_l7_ioc_hold(e,s,dir);return;}"
+    },
+    {
+      "old": "if(!hfx_ref_hold(ref.fd,ref.offset)){e->stats.read_errors++;d->disabled=true;return;}",
+      "new": "if(!hfx_ref_hold(ref.fd,ref.offset)){e->stats.read_errors++;d->disabled=true;hfx_l7_ioc_hold(e,s,dir);return;}"
+    },
+    {
+      "old": "            if(d->future_n||d->fin_pending||d->disabled)e->stats.unfinished_tcp_streams++;",
+      "new": "            hfx_l7_ioc_seal(e,s,dir,false);\n            if(d->future_n||d->fin_pending||d->disabled)e->stats.unfinished_tcp_streams++;"
+    }
+  ],
+  "ndr_l7_arena.h": [
+    {
+      "old": "    HfxL7Stats stats;\n} HfxL7Engine;",
+      "new": "    HfxL7Stats stats;\n    HfxIocSpanObserver ioc_span;\n} HfxL7Engine;"
+    }
+  ],
+  "ndr_ip_frag.h": [
+    {
+      "old": "        HfxTcpFrame piece=base;",
+      "new": "        HfxTcpFrame piece=base;piece.fragmented=true; /* provenance requires fragment-aware catalog */"
+    }
+  ]
+}

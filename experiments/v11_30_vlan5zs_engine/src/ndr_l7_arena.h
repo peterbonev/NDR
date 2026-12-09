@@ -16,6 +16,7 @@ typedef struct {
     uint32_t event_used;
     uint64_t next_flow_id,next_session_id;
     HfxL7Stats stats;
+    HfxIocSpanObserver ioc_span;
 } HfxL7Engine;
 static inline bool hfx_l7_layout(HfxL7Layout *l){
     if(!l)return false;

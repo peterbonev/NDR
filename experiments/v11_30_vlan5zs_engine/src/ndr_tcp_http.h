@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include "ndr_frame_pool.h"
 #include "ndr_tls_meta.h"
+#include "ndr_ioc_owner_span.h"
 
 #define HFX_L7_SESSIONS 1024u
 #include "ndr_flow_pool.h"
@@ -63,6 +64,7 @@ typedef struct {
     uint64_t delivered,retrans,overlap,gaps,conflicts,read_errors;
     HfxHttpParser http;
     HfxTlsDirection tls;
+    HfxIocSpanCursor ioc_span;
 } HfxTcpDirection;
 
 
@@ -112,6 +114,21 @@ typedef struct {
     HfxIpFragmentRef refs[HFX_IP_FRAG_REFS];
 } HfxIpFragAsm;
 #include "ndr_l7_arena.h"
+/* Bind once after init, before any session IDs have been issued. Each shard
+ * owns a separate sink and catalog. Consumers must wait for owner quiescence
+ * and reject a failed observer epoch; SEAL is not an attack permit. */
+static inline bool hfx_l7_bind_ioc_span(HfxL7Engine *e,HfxIocSpanSink sink,void *ctx){
+    if(!e||!e->arena.base||e->next_session_id||e->ioc_span.sink||!sink)return false;
+    e->ioc_span=(HfxIocSpanObserver){sink,ctx,false};return true;
+}
+static inline void hfx_l7_ioc_hold(HfxL7Engine *e,HfxTcpSession *s,int dir){
+    hfx_ioc_span_hold(&e->ioc_span,&s->dir[dir].ioc_span,s->id,(unsigned)dir);
+}
+static inline void hfx_l7_ioc_seal(HfxL7Engine *e,HfxTcpSession *s,int dir,bool forced){
+    HfxTcpDirection *d=&s->dir[dir];
+    hfx_ioc_span_seal(&e->ioc_span,&d->ioc_span,s->id,(unsigned)dir,
+        forced||s->midstream||d->disabled||d->future_n||d->fin_pending||d->rst_seen);
+}
 
 static uint16_t hfx_u16(const uint8_t *p){return (uint16_t)((uint16_t)p[0]*256u+p[1]);}
 static uint32_t hfx_u32(const uint8_t *p){return ((uint32_t)p[0]<<24)|((uint32_t)p[1]<<16)|((uint32_t)p[2]<<8)|p[3];}
@@ -141,7 +158,10 @@ static void hfx_l7_destroy(HfxL7Engine *e){
     if(!e||!e->arena.base)return;
     HfxTcpSession *sessions=hfx_l7_sessions(e);
     HfxIpFragAsm *fragments=hfx_l7_fragments(e);
-    for(unsigned i=0;i<HFX_L7_SESSIONS;i++)if(sessions[i].used)hfx_l7_release_session(&sessions[i]);
+    for(unsigned i=0;i<HFX_L7_SESSIONS;i++)if(sessions[i].used){
+        for(int dir=0;dir<2;dir++)hfx_l7_ioc_seal(e,&sessions[i],dir,true);
+        hfx_l7_release_session(&sessions[i]);
+    }
     for(unsigned i=0;i<HFX_IP_FRAG_ASMS;i++)if(fragments[i].used)
         for(unsigned j=0;j<fragments[i].ref_count;j++)
             hfx_ref_drop(fragments[i].refs[j].fd,fragments[i].refs[j].file_offset);
@@ -448,6 +468,8 @@ static void hfx_tcp_deliver(HfxL7Engine *e,HfxTcpSession *s,int dir,HfxSegmentRe
     if(delta>=0){if(delta!=0)return;}
     else{
         uint32_t skip=(uint32_t)(-((int64_t)delta));
+        if(e->ioc_span.sink&&!hfx_ioc_span_overlap_proven(skip,d->last_delivered.seq,d->last_delivered.len,d->next_seq))
+            hfx_l7_ioc_hold(e,s,dir);
         if(d->last_delivered.len){
             HfxSegmentRef old=d->last_delivered;
             int32_t shift=hfx_seq_delta(ref.seq,old.seq);
@@ -456,21 +478,27 @@ static void hfx_tcp_deliver(HfxL7Engine *e,HfxTcpSession *s,int dir,HfxSegmentRe
             if(os<old.len && ns<ref.len){
                 uint32_t n=old.len-os;if(n>ref.len-ns)n=ref.len-ns;
                 if(!hfx_compare_refs(old,ref,os,ns,n)){
-                    stats->overlap_conflicts++;d->conflicts++;d->disabled=true;return;
+                    stats->overlap_conflicts++;d->conflicts++;d->disabled=true;hfx_l7_ioc_hold(e,s,dir);return;
                 }
             }
         }
         if(skip>=ref.len){stats->retrans++;d->retrans++;return;}
         stats->overlaps++;d->overlap++;ref.seq+=skip;ref.offset+=skip;ref.len-=skip;
     }
+    const uint64_t before=d->delivered;
     if(hfx_read_payload(e,s,dir,ref,0,ref.len,stats)){
         d->next_seq+=ref.len;d->delivered+=ref.len;
         if(hfx_ref_hold(ref.fd,ref.offset)){
+            /* Exact trimmed range, only after complete delivery and successful
+             * retention. The sink must synchronously map or retain the ref. */
+            if(s->midstream||d->disabled)hfx_l7_ioc_hold(e,s,dir);
+            hfx_ioc_span_selected(&e->ioc_span,&d->ioc_span,s->id,(unsigned)dir,
+                before,ref.seq,ref.fd,ref.offset,ref.len);
             if(d->last_delivered.len)hfx_ref_drop(d->last_delivered.fd,d->last_delivered.offset);
             d->last_delivered=ref;
-        }else{d->disabled=true;stats->read_errors++;}
+        }else{d->disabled=true;stats->read_errors++;hfx_l7_ioc_hold(e,s,dir);}
     }
-    else d->disabled=true;
+    else {d->disabled=true;hfx_l7_ioc_hold(e,s,dir);}
 }
 static void hfx_tcp_flush(HfxL7Engine *e,HfxTcpSession *s,int dir,HfxL7Stats *stats){
     HfxTcpDirection *d=&s->dir[dir];
@@ -492,7 +520,10 @@ static void hfx_l7_maybe_fin(HfxTcpSession *s,int dir){
     }
 }
 static void hfx_l7_finish(HfxL7Engine *e,HfxTcpSession *s){
-    if(!s->closed){s->closed=true;e->stats.sessions_closed++;hfx_l7_release_session(s);}
+    if(!s->closed){
+        for(int dir=0;dir<2;dir++)hfx_l7_ioc_seal(e,s,dir,false);
+        s->closed=true;e->stats.sessions_closed++;hfx_l7_release_session(s);
+    }
 }
 static HfxTcpSession *hfx_l7_session(HfxL7Engine *e,const HfxSessionKey *key,uint64_t stamp,bool syn,uint32_t seq,int dir){
     uint64_t h=hfx_key_hash(key);size_t start=(size_t)(h%(HFX_L7_SESSIONS/HFX_L7_WAYS))*HFX_L7_WAYS;
@@ -536,6 +567,7 @@ static void hfx_l7_reference_gap(HfxL7Engine *e,uint8_t version,const uint8_t sr
         HfxTcpSession *s=&hfx_l7_sessions(e)[start+i];
         if(s->used&&!s->closed&&hfx_session_key_equal(&s->key,&k)){
             s->dir[dir].disabled=true;s->dir[dir].http.state=HFX_HTTP_BAD;
+            hfx_l7_ioc_hold(e,s,dir);
             hfx_l7_release_direction(&s->dir[dir]);
             if(attack)e->stats.attack_gaps++;
             return;
@@ -613,15 +645,16 @@ static void hfx_l7_accept_tcp(HfxL7Engine *e,HfxTcpFrame p,int fd,uint64_t stamp
         if(d->fin_seen&&s->dir[1-dir].fin_seen)hfx_l7_finish(e,s);
         return;}
     if(d->disabled)return;
+    if(p.fragmented)hfx_l7_ioc_hold(e,s,dir); /* fragment provenance HOLD until catalog can resolve pieces */
     e->stats.payload_packets++;
     HfxSegmentRef ref={.offset=p.payload_offset,.len=p.payload_len,.seq=p.seq+(syn?1u:0u),.fd=fd};
     int32_t delta=hfx_seq_delta(ref.seq,d->next_seq);
     if(delta>0){
-        if((uint32_t)delta>HFX_L7_MAX_FUTURE||d->future_n>=HFX_L7_GAPS){e->stats.pending_overflow++;d->disabled=true;return;}
+        if((uint32_t)delta>HFX_L7_MAX_FUTURE||d->future_n>=HFX_L7_GAPS){e->stats.pending_overflow++;d->disabled=true;hfx_l7_ioc_hold(e,s,dir);return;}
         int pending=hfx_pending_conflict(d,ref,&e->stats);
         if(pending==1)return;
-        if(pending==2){d->disabled=true;return;}
-        if(!hfx_ref_hold(ref.fd,ref.offset)){e->stats.read_errors++;d->disabled=true;return;}
+        if(pending==2){d->disabled=true;hfx_l7_ioc_hold(e,s,dir);return;}
+        if(!hfx_ref_hold(ref.fd,ref.offset)){e->stats.read_errors++;d->disabled=true;hfx_l7_ioc_hold(e,s,dir);return;}
         d->future[d->future_n++]=ref;d->gaps++;e->stats.stream_gaps++;return;
     }
     hfx_tcp_deliver(e,s,dir,ref,&e->stats);hfx_tcp_flush(e,s,dir,&e->stats);
@@ -634,6 +667,7 @@ static void hfx_l7_stream_finish(HfxL7Engine *e){
         HfxTcpSession *s=&hfx_l7_sessions(e)[i];if(!s->used)continue;
         for(int dir=0;dir<2;dir++){
             HfxTcpDirection *d=&s->dir[dir];
+            hfx_l7_ioc_seal(e,s,dir,false);
             if(d->future_n||d->fin_pending||d->disabled)e->stats.unfinished_tcp_streams++;
             if(s->l7_protocol==2u)hfx_tls_finish(&d->tls,&e->stats.tls);
             if(d->http.used || d->http.state==HFX_HTTP_FIXED || d->http.state==HFX_HTTP_CHUNK_SIZE ||
