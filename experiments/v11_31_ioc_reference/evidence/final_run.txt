@@ -1,0 +1,22 @@
+PASS seven types, dual stack, atomic initial publication, expiry bounds
+PASS idempotence, conflicting revision, automatic abort
+PASS explicit abort
+PASS tombstone and stale revision rejection
+PASS concurrent publication: 300733 reader lookups, 0 mixed results; bounded retired roots
+PASS journal replay and generation reclamation
+PASS every final-transaction truncation boundary: 203
+PASS single-bit mutation at each final-transaction byte: 202
+ALL functional groups PASS
+PASS I40C source projection: 5 historical records, 5 evidence digests verified, 0 candidates after replay, 483 journal bytes
+PASS seven types, dual stack, atomic initial publication, expiry bounds
+PASS idempotence, conflicting revision, automatic abort
+PASS explicit abort
+PASS tombstone and stale revision rejection
+PASS concurrent publication: 63641 reader lookups, 0 mixed results; bounded retired roots
+PASS journal replay and generation reclamation
+PASS every final-transaction truncation boundary: 203
+PASS single-bit mutation at each final-transaction byte: 202
+ALL functional groups PASS
+records=100000 slots=524288 journal_bytes=8100128 build_s=0.060 hit_ns=122.9 miss_ns=42.4 replay_s=0.018 peak_rss_KiB=12652 hits=200000 misses=200000
+records=1000000 slots=4194304 journal_bytes=81000128 build_s=0.540 hit_ns=256.0 miss_ns=155.6 replay_s=0.309 peak_rss_KiB=112468 hits=200000 misses=200000
+records=10000000 slots=33554432 journal_bytes=810000128 build_s=4.265 hit_ns=291.9 miss_ns=167.4 replay_s=2.653 peak_rss_KiB=1053696 hits=200000 misses=200000

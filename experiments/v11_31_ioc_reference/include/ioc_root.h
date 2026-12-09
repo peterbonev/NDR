@@ -1,0 +1,31 @@
+#ifndef HFX_IOC_ROOT_H
+#define HFX_IOC_ROOT_H
+#include <stddef.h>
+#include <stdint.h>
+/* Standalone reference adapter, NOT the native HyperROOT ABI. One writer;
+ * readers may run concurrently. Close/reclaim only after external quiescence. */
+#define HR_TYPES 7u
+#define HR_SOURCES 8u
+#define HR_PROBES 64u
+#define HR_GENERATIONS 8u
+#define HR_MAX_KEY 512u
+typedef struct hr_store hr_store;
+typedef struct { uint64_t generation; unsigned n; uint64_t offsets[HR_SOURCES]; } hr_hits;
+/* create=1 requires a new file, create=0 replays an existing journal.
+ * capacities must match its boot record; zero disables a typed root. */
+hr_store *hr_open(const char *path,int create,size_t arena_bytes,const uint32_t caps[HR_TYPES]);
+void hr_close(hr_store *s);
+int hr_readonly(const hr_store *s);
+int hr_lockfree(const hr_store *s);
+int hr_begin(hr_store *s);
+/* source 1..8; revision strictly increasing per (type,key,source), exact
+ * repeated revision is a no-op; active=0 is an explicit tombstone. */
+int hr_add(hr_store *s,unsigned type,const void *key,unsigned len,unsigned source,
+           uint64_t revision,uint64_t from,uint64_t until,int active,const uint8_t digest[32]);
+int hr_end(hr_store *s,int commit);
+/* -1 invalid, 0 miss, 1 candidate; offsets point to persistent observation records. */
+int hr_lookup(const hr_store *s,unsigned type,const void *key,unsigned len,uint64_t now,hr_hits *out);
+/* Only when no reader can hold a previous generation; caller enforces quiescence. */
+void hr_reclaim_quiescent(hr_store *s);
+uint64_t hr_bytes(const hr_store *s);
+#endif

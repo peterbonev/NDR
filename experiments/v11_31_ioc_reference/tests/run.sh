@@ -1,8 +1,18 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-trap 'rm -f tests/libioc.so tests/native_san' EXIT
-cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -fPIC -shared -Iinclude src/ioc_filter.c -o tests/libioc.so
-python3 tests/test_ingest.py
-cc -std=c11 -O1 -g -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude src/ioc_filter.c tests/test_native.c -o tests/native_san
-./tests/native_san
+D=$(mktemp -d); trap 'rm -rf "$D"' EXIT HUP INT TERM
+ROOT=$(pwd)
+CFLAGS='-std=c11 -Wall -Wextra -Werror -pedantic'
+cc $CFLAGS -O2 -Iinclude src/ioc_root.c tests/test.c -pthread -o "$D/test"
+(cd "$D"; ./test)
+cc $CFLAGS -O2 -fPIC -shared -Iinclude src/ioc_root.c -o "$D/libioc.so"
+PYTHONDONTWRITEBYTECODE=1 python3 tools/bridge_test.py "$D/libioc.so"
+if command -v clang >/dev/null; then
+ clang $CFLAGS -O1 -g -fsanitize=address,undefined -Iinclude src/ioc_root.c tests/test.c -pthread -o "$D/san"
+ (cd "$D"; ./san)
+fi
+if [ "${1:-}" = --bench ]; then
+ cc $CFLAGS -O3 -Iinclude src/ioc_root.c tests/bench.c -o "$D/bench"
+ (cd "$D"; for n in 100000 1000000 10000000; do ./bench "$n"; done)
+fi
