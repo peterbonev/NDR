@@ -32,4 +32,6 @@ int hr_lookup_reader(hr_store *s,unsigned id,unsigned type,const void *key,unsig
 /* Writer-only opportunistic reclamation, no global reader quiescence needed. */
 void hr_reclaim_quiescent(hr_store *s);
 uint64_t hr_bytes(const hr_store *s);
+/* Writer-only diagnostic. No caller may concurrently begin/end/reclaim. */
+int hr_page_stats(const hr_store *s,uint32_t *allocated,uint32_t *reusable);
 #endif

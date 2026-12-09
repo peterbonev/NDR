@@ -1,0 +1,2 @@
+PASS 1M corpus: 1000 two-source commits, 7403704 completed reader lookups, 0 retry-limit returns, 0 mixed results; page high-water 3927 -> 3945, reusable 0 -> 18, active pages 3927
+PASS 1M corpus recovery and all 64 updated keys
