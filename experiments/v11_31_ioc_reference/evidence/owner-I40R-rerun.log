@@ -1,0 +1,12 @@
+--- normal ---
+PASS selected trimmed ranges, exact retransmission suppression, wrap, older overlap HOLD, seal and late-data poisoning
+PASS conflicting overlap HOLD before native return
+PASS read and retention failure HOLD without selected record
+PASS missing source map and bounded pool overflow poison epoch
+PASS midstream/incomplete HOLD, disabled observer preserves native delivery
+--- san ---
+PASS selected trimmed ranges, exact retransmission suppression, wrap, older overlap HOLD, seal and late-data poisoning
+PASS conflicting overlap HOLD before native return
+PASS read and retention failure HOLD without selected record
+PASS missing source map and bounded pool overflow poison epoch
+PASS midstream/incomplete HOLD, disabled observer preserves native delivery

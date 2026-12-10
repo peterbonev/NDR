@@ -1,0 +1,36 @@
+{
+  "ndr_live_pools.c": [
+    {
+      "old": "#include \"ndr_retention.h\"\n",
+      "new": "#include \"ndr_retention.h\"\n#ifdef HFX_IOC_OFFLINE_ENABLED\n#include \"ndr_ioc_offline_worker.h\"\n#endif\n"
+    },
+    {
+      "old": "    HfxL7Engine l7[MAX_SHARDS];\n",
+      "new": "    HfxL7Engine l7[MAX_SHARDS];\n#ifdef HFX_IOC_OFFLINE_ENABLED\n    hr_store *ioc_store;\n    NrScreen ioc_screen[MAX_SHARDS];\n    const char *ioc_journal;\n    uint32_t ioc_generation,ioc_capacity,ioc_arena_bytes;\n#endif\n"
+    },
+    {
+      "old": "            account(a,&s->r,nb_endpoint(&s->verdict,ref.token));\n",
+      "new": "            account(a,&s->r,nb_endpoint(&s->verdict,ref.token));\n#ifdef HFX_IOC_OFFLINE_ENABLED\n            if(w->track==0&&e->ioc_store){\n                const PacketRecord *p=&s->r;\n                uint64_t capture=p->source_capture<e->n_inputs?(uint64_t)p->source_capture+1u:0;\n                nr_feed(&e->ioc_screen[w->shard],p,nb_endpoint(&s->verdict,ref.token),capture);\n            }\n#endif\n"
+    },
+    {
+      "old": "        a->batches++;\n        b->n=0;atomic_store_explicit(&b->state,BATCH_FREE,memory_order_release);\n    }\n    return NULL;\n}",
+      "new": "#ifdef HFX_IOC_OFFLINE_ENABLED\n        if(w->track==0&&e->ioc_store)nr_flush(&e->ioc_screen[w->shard]);\n#endif\n        a->batches++;\n        b->n=0;atomic_store_explicit(&b->state,BATCH_FREE,memory_order_release);\n    }\n#ifdef HFX_IOC_OFFLINE_ENABLED\n    if(w->track==0&&e->ioc_store)nr_screen_close(&e->ioc_screen[w->shard]);\n#endif\n    return NULL;\n}"
+    },
+    {
+      "old": "        else if(!strcmp(argv[i],\"--l7\"))e->l7_enabled=true;\n",
+      "new": "#ifdef HFX_IOC_OFFLINE_ENABLED\n        else if(!strcmp(argv[i],\"--ioc-journal\")&&i+1<argc)e->ioc_journal=argv[++i];\n        else if(!strcmp(argv[i],\"--ioc-generation\")&&i+1<argc){if(!uint_arg(argv[++i],&e->ioc_generation))return 2;}\n        else if(!strcmp(argv[i],\"--ioc-capacity\")&&i+1<argc){if(!uint_arg(argv[++i],&e->ioc_capacity))return 2;}\n        else if(!strcmp(argv[i],\"--ioc-arena-bytes\")&&i+1<argc){if(!uint_arg(argv[++i],&e->ioc_arena_bytes))return 2;}\n#endif\n        else if(!strcmp(argv[i],\"--l7\"))e->l7_enabled=true;\n"
+    },
+    {
+      "old": "    if(e->iface){fprintf(stderr,\"HOLD: VLAN.5i candidate is offline only\\n\");return 2;}\n",
+      "new": "    if(e->iface){fprintf(stderr,\"HOLD: VLAN.5i candidate is offline only\\n\");return 2;}\n#ifdef HFX_IOC_OFFLINE_ENABLED\n    if(e->ioc_journal||e->ioc_generation||e->ioc_capacity||e->ioc_arena_bytes){\n        if(!e->ioc_journal||!*e->ioc_journal||!e->ioc_generation||!e->ioc_capacity||!e->ioc_arena_bytes||e->retention_records||e->retention_bytes){\n            fprintf(stderr,\"IOC offline screen requires journal, generation, uniform capacity, arena bytes and disabled legacy retention\\n\");return 2;\n        }\n    }\n#endif\n"
+    },
+    {
+      "old": "    const int ncap=e->iface?e->capture_workers:(int)e->n_inputs;\n",
+      "new": "#ifdef HFX_IOC_OFFLINE_ENABLED\n    if(e->ioc_journal){\n        uint32_t caps[HR_TYPES];for(unsigned i=0;i<HR_TYPES;i++)caps[i]=e->ioc_capacity;\n        e->ioc_store=hr_open_history(e->ioc_journal,e->ioc_arena_bytes,caps,e->ioc_generation);\n        if(!e->ioc_store){fprintf(stderr,\"IOC historical journal replay HOLD\\n\");return 2;}\n        for(unsigned sh=0;sh<e->n_shards;sh++)if(!nr_screen_open(&e->ioc_screen[sh],e->ioc_store,e->ioc_generation)){\n            for(unsigned k=0;k<sh;k++)nr_screen_close(&e->ioc_screen[k]);\n            hr_close(e->ioc_store);fprintf(stderr,\"IOC worker registration HOLD\\n\");return 2;\n        }\n    }\n#endif\n    const int ncap=e->iface?e->capture_workers:(int)e->n_inputs;\n"
+    },
+    {
+      "old": "    hfx_history_report(&e->history);\n    printf(\"}\\n\");\n    int rc=completion_failures?1:0;\n",
+      "new": "#ifdef HFX_IOC_OFFLINE_ENABLED\n    bool ioc_failed=false;\n    if(e->ioc_store){\n        uint64_t total[4]={0};\n        for(unsigned sh=0;sh<e->n_shards;sh++){\n            const NrScreen *z=&e->ioc_screen[sh];if(z->errors||z->used||z->reader.store)ioc_failed=true;\n            for(unsigned j=0;j<4;j++)if(UINT64_MAX-total[j]<z->count[j])ioc_failed=true;else total[j]+=z->count[j];\n        }\n        uint64_t screened=0;for(unsigned j=0;j<4;j++)if(UINT64_MAX-screened<total[j])ioc_failed=true;else screened+=total[j];\n        if(screened!=pkt[0])ioc_failed=true;\n        printf(\"\\\"ioc_screen\\\":{\\\"historical_generation\\\":%u,\\\"skip\\\":%\" PRIu64 \",\\\"miss\\\":%\" PRIu64 \",\\\"candidate\\\":%\" PRIu64 \",\\\"hold\\\":%\" PRIu64 \",\\\"screened\\\":%\" PRIu64 \",\\\"failed\\\":%s,\\\"authority\\\":false},\",e->ioc_generation,total[NI_SKIP],total[NI_MISS],total[NI_CANDIDATE],total[NI_HOLD],screened,ioc_failed?\"true\":\"false\");\n        hr_close(e->ioc_store);e->ioc_store=NULL;\n    }\n#endif\n    hfx_history_report(&e->history);\n    printf(\"}\\n\");\n    int rc=completion_failures?1:0;\n#ifdef HFX_IOC_OFFLINE_ENABLED\n    if(ioc_failed)rc=1;\n#endif\n"
+    }
+  ]
+}

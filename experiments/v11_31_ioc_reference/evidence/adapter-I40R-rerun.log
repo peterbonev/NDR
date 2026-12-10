@@ -1,0 +1,10 @@
+PASS adapter all batch sizes 1..16, endpoint direction, fragment gating, expiry, timestamp HOLD, L7 5 types, DNS canonicalization, failed pin HOLD; 1145472 concurrent packet checks / 200 updates
+PASS adapter all batch sizes 1..16, endpoint direction, fragment gating, expiry, timestamp HOLD, L7 5 types, DNS canonicalization, failed pin HOLD; 265296 concurrent packet checks / 200 updates
+PASS synthetic PCAP 10 frames: 4 candidate, 4 miss, 1 malformed HOLD, 1 non-IP skip; immutable frame bytes and offsets
+Synthetic decoded-metadata repeated-batch only: 1000000 frames, 120.7 ns/frame, 8.28 M frames/s, 3 IOC keys in store; excludes disk and decode
+PASS synthetic PCAP 10 frames: 4 candidate, 4 miss, 1 malformed HOLD, 1 non-IP skip; immutable frame bytes and offsets
+Synthetic decoded-metadata repeated-batch only: 1000000 frames, 445.4 ns/frame, 2.25 M frames/s, 3 IOC keys in store; excludes disk and decode
+PASS native metadata contract fixture: clocks, capture scope, offline stable offsets, live ephemeral offsets withheld, VLAN HOLD/SKIP, DNS profile
+PASS native metadata contract fixture: clocks, capture scope, offline stable offsets, live ephemeral offsets withheld, VLAN HOLD/SKIP, DNS profile
+PASS 50,000 deterministic mutated/truncated Ethernet frames; no input mutation or stale metadata on rejection
+PASS 50,000 deterministic mutated/truncated Ethernet frames; no input mutation or stale metadata on rejection

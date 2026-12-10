@@ -1,0 +1,8 @@
+Baseline NDR: 7d409e1e9408ebf929c7fe1a1ec360f56af0fb11 (I40Q), branch v11.31-ioc-offline-candidate.
+Native src/ndr_live_pools.c blob f2c7bc7f0f0df1453e7ad06121187f6df7a31f10.
+Native source subtree contains 456657 bytes including gate and manifest; accessible as individual UTF-8 files through GitHub connector, not as a local checkout.
+Local git ls-remote: fatal: unable to access 'https://github.com/peterbonev/NDR.git/': Could not resolve host: github.com.
+Library recovery located I39-batch-group-incremental-evidence, V11.30-VLAN.5zr, V11.30-VLAN.5zm and I40A/B ZIPs. Both file-ID and canonical Library ID raw-byte materialization denied: This Project file does not have an authorized raw-byte materialization path. No older source restored.
+Native main at baseline: mode != HFX_INGRESS_FAST => HOLD forensic-default engine binding not yet qualified; iface => HOLD offline only. Both gates unchanged by I40R. Existing retention admits all captured bytes before packet-slot admission; I40R optional IOC screen rejects any configured legacy retention. It does NOT claim filtered native retention integration.
+Actual PacketRecord Git blob verified: f817df3fb588b89b4c5b595434a350f38e6c6f13. VLAN types copied from native declarations, not compiled full native decoder.
+Full native build cannot run until actual checkout is available. tests/build_native_i40r.sh provides explicit local compile/smoke procedure; shell syntax and fixture journal generator checked, full script not executed. No raw socket or live capture, no GitHub Actions, no automated alarm action.
