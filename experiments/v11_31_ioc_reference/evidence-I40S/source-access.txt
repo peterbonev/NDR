@@ -1,0 +1,11 @@
+I40S source access — 2026-12-10
+Native baseline: peterbonev/NDR 5952aa3f7edd84794e2af13abc439d8c99318627, candidate branch. I40R package manifest verified before copying.
+Local git DNS: getent hosts github.com returned no address. GitHub codeload archive unavailable via container downloader (private repository connector access only). No complete native build executed.
+IoT-23v2 official dataset index: https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/
+Benign scenario CTU-Honeypot-Capture-4-1, publisher count 21664 packets:
+https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-Honeypot-Capture-4-1/pcap/2018-10-25-14-06-32-192.168.1.132.pcap
+Labels: https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-Honeypot-Capture-4-1/2018-10-25-14-06-32-192.168.1.132-zeek-conn.log.labeled
+Malware scenario CTU-IoT-Malware-Capture-8-1, publisher count 23623 packets:
+https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-IoT-Malware-Capture-8-1/pcap/2018-07-31-15-15-09-192.168.100.113.pcap
+Labels: https://mcfp.felk.cvut.cz/publicDatasets/IoT-23-Dataset-v2/CTU-IoT-Malware-Capture-8-1/2018-07-31-15-15-09-192.168.100.113-zeek-conn-log.labeled
+Both official PCAP binary URLs failed web fetch and container download. Benign label header and text were accessible via web, but no raw PCAPs or complete label datasets were downloaded into runtime. No real traffic results or corpus coverage claims. Dataset v2 publisher describes it as unfinished.
