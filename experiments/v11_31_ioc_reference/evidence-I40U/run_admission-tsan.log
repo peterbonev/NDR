@@ -1,0 +1,8 @@
+PASS native authority ABI fixture: exact source claim, target slot/generation/episode/vector/permit, revoked/closed/missing/unpin faults
+PASS exact authority, run/epoch/expiry/revocation, stale replay and deletion with exhausted arena
+PASS six IPv4/IPv6 VLAN profiles, 474 truncations, payload checksum and foreign interface rejection
+PASS six UDP IPv4/IPv6 VLAN profiles; absent checksum, wrong UDP length and payload corruption rejected
+PASS actual native pool/slab/index export: no admission, unrelated endpoint and deleted node deny; only exact flow persists
+PASS 200 concurrent admission rounds, 1600 writers, one winner per round
+PASS deletion during independent resolution forces HOLD, no stale permit returned
+EXIT 0

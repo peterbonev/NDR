@@ -1,0 +1,47 @@
+PASS seven types, dual stack, atomic initial publication, expiry bounds
+PASS idempotence, conflicting revision, automatic abort
+PASS explicit abort
+PASS tombstone and stale revision rejection
+PASS concurrent publication: 1049356 reader lookups, 0 mixed results; automatic retired-root collection
+PASS journal replay and generation reclamation
+PASS every final-transaction truncation boundary: 203
+PASS single-bit mutation at each final-transaction byte: 202
+ALL functional groups PASS
+PASS radix oracle: 16,384 multi-source edits, 20,480 model comparisons, 64 reader slots, exact prefix rejection, recovery
+PASS direct oracle: 16,384 edits, 18,432 model checks, shared IPv4/IPv6 selector, port collisions, sparse directories, exact negatives, expiry, recovery
+PASS direct oracle: 16,384 edits, 18,432 model checks, shared IPv4/IPv6 selector, port collisions, sparse directories, exact negatives, expiry, recovery
+class=0 active=4,0,0,0 reserved_page_bytes=4096
+class=1 active=3,1,0,0 reserved_page_bytes=14336
+class=2 active=3,0,1,0 reserved_page_bytes=50176
+class=3 active=3,0,0,1 reserved_page_bytes=182272
+class=3 active=3,0,1,1 reserved_page_bytes=182272
+PASS all promotion boundaries, abort isolation, dense full occupancy, variable-length keys and replay
+class=0 active=4,0,0,0 reserved_page_bytes=4096
+class=1 active=3,1,0,0 reserved_page_bytes=14336
+class=2 active=3,0,1,0 reserved_page_bytes=50176
+class=3 active=3,0,0,1 reserved_page_bytes=182272
+class=3 active=3,0,1,1 reserved_page_bytes=182272
+PASS all promotion boundaries, abort isolation, dense full occupancy, variable-length keys and replay
+PASS I40C source projection: 5 historical records, 5 evidence digests verified, 0 candidates after replay, 483 journal bytes
+PASS mixed batch sizes 1..64, nine lanes, invalid/miss/expiry, two-source atomic generation, 4677824 concurrent item checks, 0 pin retries
+PASS mixed batch sizes 1..64, nine lanes, invalid/miss/expiry, two-source atomic generation, 6912896 concurrent item checks, 0 pin retries
+PASS seven types, dual stack, atomic initial publication, expiry bounds
+PASS idempotence, conflicting revision, automatic abort
+PASS explicit abort
+PASS tombstone and stale revision rejection
+PASS concurrent publication: 585505 reader lookups, 0 mixed results; automatic retired-root collection
+PASS journal replay and generation reclamation
+PASS every final-transaction truncation boundary: 203
+PASS single-bit mutation at each final-transaction byte: 202
+ALL functional groups PASS
+PASS radix oracle: 16,384 multi-source edits, 20,480 model comparisons, 64 reader slots, exact prefix rejection, recovery
+PASS direct oracle: 16,384 edits, 18,432 model checks, shared IPv4/IPv6 selector, port collisions, sparse directories, exact negatives, expiry, recovery
+class=0 active=4,0,0,0 reserved_page_bytes=4096
+class=1 active=3,1,0,0 reserved_page_bytes=14336
+class=2 active=3,0,1,0 reserved_page_bytes=50176
+class=3 active=3,0,0,1 reserved_page_bytes=182272
+class=3 active=3,0,1,1 reserved_page_bytes=182272
+PASS all promotion boundaries, abort isolation, dense full occupancy, variable-length keys and replay
+PASS mixed batch sizes 1..64, nine lanes, invalid/miss/expiry, two-source atomic generation, 1063552 concurrent item checks, 0 pin retries
+
+EXIT 0

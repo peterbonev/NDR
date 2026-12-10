@@ -1,0 +1,8 @@
+PASS IPv4 VLAN 0: four L3 candidates, native delivery trim/wrap/retransmission, two authorized packets persisted, unrelated candidate denied, exact HTTP URL and historical attestation verified, zero leases
+PASS IPv4 VLAN 2: four L3 candidates, native delivery trim/wrap/retransmission, two authorized packets persisted, unrelated candidate denied, exact HTTP URL and historical attestation verified, zero leases
+PASS IPv6 VLAN 0: four L3 candidates, native delivery trim/wrap/retransmission, two authorized packets persisted, unrelated candidate denied, exact HTTP URL and historical attestation verified, zero leases
+PASS IPv6 VLAN 2: four L3 candidates, native delivery trim/wrap/retransmission, two authorized packets persisted, unrelated candidate denied, exact HTTP URL and historical attestation verified, zero leases
+PASS IPv4 VLAN 0: four L3 candidates, native delivery trim/wrap/retransmission, two authorized packets persisted, unrelated candidate denied, exact HTTP URL and historical attestation verified, zero leases
+PASS IPv4 VLAN 2: four L3 candidates, native delivery trim/wrap/retransmission, two authorized packets persisted, unrelated candidate denied, exact HTTP URL and historical attestation verified, zero leases
+PASS IPv6 VLAN 0: four L3 candidates, native delivery trim/wrap/retransmission, two authorized packets persisted, unrelated candidate denied, exact HTTP URL and historical attestation verified, zero leases
+PASS IPv6 VLAN 2: four L3 candidates, native delivery trim/wrap/retransmission, two authorized packets persisted, unrelated candidate denied, exact HTTP URL and historical attestation verified, zero leases

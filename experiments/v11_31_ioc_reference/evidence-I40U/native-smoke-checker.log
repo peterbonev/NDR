@@ -1,0 +1,6 @@
+MODE normal
+PASS reference split: seven clean records (4 candidates, 3 misses), one separate malformed HOLD; source and journal unchanged
+PASS smoke report checker: 4 positive oracle reports, 46 negative report/refusal/JSON cases; not a native execution
+MODE sanitizer
+PASS reference split: seven clean records (4 candidates, 3 misses), one separate malformed HOLD; source and journal unchanged
+PASS smoke report checker: 4 positive oracle reports, 46 negative report/refusal/JSON cases; not a native execution

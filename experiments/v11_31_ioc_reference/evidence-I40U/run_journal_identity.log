@@ -1,0 +1,2 @@
+PASS historical prefix identity: distinct journal with identical offsets rejected; profile, binding, namespace, 160 mutations and 160 truncations rejected
+PASS historical prefix identity: distinct journal with identical offsets rejected; profile, binding, namespace, 160 mutations and 160 truncations rejected

@@ -1,0 +1,16 @@
+{
+  "baseline_commit": "db751ca4d89b23d9e0e906713c4fcb58cd765069",
+  "baseline_reference_tree": "95b39ee26b3021ffc4612727c718798597f45ba3",
+  "local_reference_tree_matches": true,
+  "baseline_reference_files": 210,
+  "baseline_native_source_files": 58,
+  "native_main_before": "19bf44710d2e9886fbc5eedec2e571b5568a6abf",
+  "native_main_after": "c468bfb74387ce56e2b83a0572b4b9fe2bd390f6",
+  "exact_patch_anchors": 2,
+  "unfiltered_append_removed_from_native_main": true,
+  "legacy_retention_startup_disabled": true,
+  "forensic_default_hold_preserved": true,
+  "offline_only_hold_preserved": true,
+  "native_build": "NOT_EXECUTED_NO_CHECKOUT",
+  "real_pcap": "NOT_EXECUTED_NO_BINARY_DATASET"
+}

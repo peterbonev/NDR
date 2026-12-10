@@ -1,0 +1,12 @@
+{
+  "ndr_live_pools.c": [
+    {
+      "old": "    /* Evidence retention is independent of analysis-slot admission. */\n    if(e->retention_records){\n        HfxRetRecord evidence={.mono=mono,.utc=utc,.original=orig_ns,.source_offset=frame_offset,\n            .section=section_id,.wire=wire,.cap=caplen,.dlt=dlt,.iface=interface_id};\n        HfxSlabRef retained;\n        (void)hfx_ret_append(&e->retention[capture_id],&e->slabs,evidence,bytes,&retained);\n    }\n",
+      "new": "    /* I40U: no unfiltered capture retention. Only a future independently\n     * authorized exact-flow export owner may admit persistent evidence. */\n"
+    },
+    {
+      "old": "    if(!!e->retention_records!=!!e->retention_bytes){fprintf(stderr,\"retention requires both per-lane capacity limits\\n\");return 2;}\n",
+      "new": "    if(e->retention_records||e->retention_bytes){fprintf(stderr,\"HOLD: legacy unfiltered retention disabled; exact-flow authority required\\n\");return 2;}\n"
+    }
+  ]
+}

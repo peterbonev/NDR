@@ -1,0 +1,21 @@
+{
+  "checkpoint": "I40U_AUDIT_REFERENCE_REGRESSION_PASS_NATIVE_REAL_PCAP_P2_HOLD",
+  "p2_entry": "DENIED",
+  "gates": [
+    {"id":"artifact_integrity","level":"reference","status":"PASS","evidence":"archive-audit.json, native-source-audit.json, i40t-manifest.log"},
+    {"id":"ioc_store","level":"reference","status":"PASS","evidence":"store.log"},
+    {"id":"combined_forensic_chain","level":"controlled_dependencies","status":"PASS","evidence":"offline-chain.log"},
+    {"id":"persistent_catalog_and_admission","level":"native_modules_fixture_authority","status":"PASS","evidence":"run_catalog.log, admission.log, run_admission-tsan.log"},
+    {"id":"legacy_unfiltered_retention_removal","level":"native_source_only","status":"PASS","evidence":"native-source-audit.json; runtime negative tests still pending"},
+    {"id":"native_smoke_checker","level":"synthetic_oracle","status":"PASS","evidence":"native-smoke-checker.log"},
+    {"id":"native_complete_build","priority":"P0","status":"HOLD","reason":"Complete checkout unavailable; local DNS fails; remote workspace credits exhausted"},
+    {"id":"production_owner_and_catalog","priority":"P0","status":"HOLD","reason":"Worker provenance observer registration, durable object boundaries, lease/epoch rotation, offline and fragment catalog not qualified"},
+    {"id":"production_exact_source_issuer_and_atomic_export","priority":"P0","status":"HOLD","reason":"Independent production issuer absent; revocation/export coordination and durable authorization recovery unresolved"},
+    {"id":"native_hyperroot_absorption","priority":"P0","status":"HOLD","reason":"No verified live IOC mutation/native identity allocation and persistence ABI"},
+    {"id":"forensic_default_runtime","priority":"P0","status":"HOLD","reason":"Default forensic mode is refused rather than silently downgraded; fast-only native candidate"},
+    {"id":"real_pcap_native_service_accuracy","priority":"P1","status":"HOLD","reason":"No real binary captures or integrated native output; 1/5/60s service-window labels and thresholds not qualified"},
+    {"id":"native_integrated_performance","priority":"P1","status":"HOLD","reason":"I40T throughput synthetic reference only; native latency, memory, drops and workload qualification absent"}
+  ],
+  "physical_nic": "DEFERRED_LOCAL",
+  "github_actions": "NOT_USED"
+}

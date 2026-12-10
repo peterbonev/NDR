@@ -1,0 +1,164 @@
+[
+  {
+    "stage": "C",
+    "file": "V11.31I40C-ioc-ingestion-staging.zip",
+    "bytes": 15315,
+    "git_blob": "1f1280e9e4cb952e5bd4ad8f3d3a1f9eb69e4ab6",
+    "sha256": "c4d20066ff6e6edc4f80e65e804ed2fea9668864d08808af505222a8b4be086a",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "D",
+    "file": "V11.31I40D-ioc-root-reference.zip",
+    "bytes": 21288,
+    "git_blob": "26173c438f0bf34ba551b1917a99227949e76187",
+    "sha256": "4067eb1b5d76ab6d46dd2b251fcbac493860ef3bfc6b53d73253e9b861edb9e6",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "E",
+    "file": "V11.31I40E-incremental-ioc-reference.zip",
+    "bytes": 23746,
+    "git_blob": "55c3fdf0d1a9577e614cc14302cd93cf4ae20e1a",
+    "sha256": "5699b5e668e937dd8ca6be57eff0cd7a0a010724be6cc7c9860143e3a4ea2461",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "F",
+    "file": "V11.31I40F-direct-ioc-reference.zip",
+    "bytes": 32987,
+    "git_blob": "3f5717243777ee872924ff887a4756775dd903fa",
+    "sha256": "52eb87d785cd4a22ce6b6547e453b370fd8b9c725bb39c3e018f4c881d908d5e",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "G",
+    "file": "V11.31I40G-adaptive-ioc-reference.zip",
+    "bytes": 36822,
+    "git_blob": "c0464cf4873f3ce21339429eb95191a688f76d91",
+    "sha256": "9228162b01b5bbe77987b6151b05979d2d344558d419939d2bfab789b1fc08f8",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "H",
+    "file": "V11.31I40H-batch-ioc-reference.zip",
+    "bytes": 47810,
+    "git_blob": "0dc209b184f6c9fe7fc20f0b1096afba15815900",
+    "sha256": "5b55664eff09062554cc95c01bdce1f4fa2d5155ac74a95612afc5b0d95e6f63",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "I",
+    "file": "V11.31I40I-packet-ioc-adapter.zip",
+    "bytes": 65781,
+    "git_blob": "9d4d78137c6577beec786f2fc920c7315724a07d",
+    "sha256": "f607100505304084940856b9a8b53bcf62b2ca5cb135500404c63d7587ceb196",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "J",
+    "file": "V11.31I40J-l7-binding-reference.zip",
+    "bytes": 82600,
+    "git_blob": "8a62810b94bb251fea4657ac8113ea9cc5406802",
+    "sha256": "d9fa000d6f502ea71727f2e66ed48f8a6c132698de8577874fa3c418862eb3ef",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "K",
+    "file": "V11.31I40K-native-provenance.zip",
+    "bytes": 104349,
+    "git_blob": "fcc6eae25fb23fef8dcf103b3013376d86ac4aa9",
+    "sha256": "d796811bfa4370c47a9327656e9b14c9cb9ff095a243606c53f42ba1b0bb2b3d",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "L",
+    "file": "V11.31I40L-history-wire-tcp-reference.zip",
+    "bytes": 120540,
+    "git_blob": "6697bda51f6da382f10c86a1fa2feaf35cc113b9",
+    "sha256": "a0f8ba63fee98736dfdd81215dac91d2193a3d51217396948d9389936dc455d1",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "M",
+    "file": "V11.31I40M-journal-identity-reference.zip",
+    "bytes": 127290,
+    "git_blob": "e6dfd3917acd21f5c4785422df8e5d3f99c287f4",
+    "sha256": "012624eb62082c381b559be8efbaced7a27afec062d0e3b9ddd481e4ab8a6086",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "N",
+    "file": "V11.31I40N-span-commit-reference.zip",
+    "bytes": 142628,
+    "git_blob": "eb98e6c5f11bccdabd6d5be084311639984a3435",
+    "sha256": "0be62bc4e4efa7078b2da6e2e37983eb96ee0228030dbf38078f9aba52b56716",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "O",
+    "file": "V11.31I40O-native-owner-hook-candidate.zip",
+    "bytes": 154701,
+    "git_blob": "6d63c2926668700e535f0cc9e2dc066fe70cee20",
+    "sha256": "26f86933b03e17efd368c146830dfbb4796df779b4766973bb853ddc8cbe88bf",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "P",
+    "file": "V11.31I40P-native-catalog-index-reference.zip",
+    "bytes": 176159,
+    "git_blob": "4c6294878c97603f80ef6c3c5ab1e7872d4cbe40",
+    "sha256": "dff510ca0e00398f5c78d9166adbf97939ea316912fd082127374f4b77d283ad",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "Q",
+    "file": "V11.31I40Q-atomic-flow-admission-reference.zip",
+    "bytes": 192560,
+    "git_blob": "b7cfef2a971d36bd875ad72bd92941393e7a9cb3",
+    "sha256": "8aca8f90207b3cad354f3f4497fa6a0a4982ef8b7f2da95ea75397011e66b76d",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "R",
+    "file": "V11.31I40R-offline-chain-native-screen-candidate.zip",
+    "bytes": 212686,
+    "git_blob": "2e25d07ef1a21105dc846c92c9a586e5866ee580",
+    "sha256": "85baa4f99fb12fb975b0ff52d09fb55b6bb17d349f4fae80947aff892eedd7a6",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "S",
+    "file": "V11.31I40S-labeled-replay-evaluator.zip",
+    "bytes": 227213,
+    "git_blob": "c585f8736196cb38d17d7d41b76565ca27e92366",
+    "sha256": "c59be389c7751054d7bac1f3879c4184ed8db73a5c316662b3efd174f4c29617",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  },
+  {
+    "stage": "T",
+    "file": "V11.31I40T-indexed-eval-throughput-reference.zip",
+    "bytes": 260138,
+    "git_blob": "02288b46a04acfd721aeccf1f3bb2a489a81ccd6",
+    "sha256": "6340737d154d279eae0008040b543bb7b88a10bfc2dcb6cba7e52d335860906c",
+    "zip_integrity": "PASS",
+    "remote_blob_match": true
+  }
+]

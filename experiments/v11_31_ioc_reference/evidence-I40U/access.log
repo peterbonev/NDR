@@ -1,0 +1,5 @@
+fatal: unable to access 'https://github.com/peterbonev/NDR.git/': Could not resolve host: github.com
+git exit=128
+dataset DNS exit=2
+ProductOS workspace execution refused: cycle credits exhausted (connector response).
+Complete native checkout missing locally; prior Library raw materialization denied.

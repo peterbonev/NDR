@@ -1,0 +1,29 @@
+# V11.31I40T — Indexed evaluation and synthetic screening performance
+
+Checkpoint: `I40T_INDEX_BENCH_PASS_NATIVE_REAL_PCAP_HOLD`.
+
+## Implementation
+- `tools/i40t_metrics.py`: retains I40S labels, conservation, abstentions, time tolerance and fixed flow-window semantics. For each sorted interval prefix store the two largest interval ends and the label of the maximum. Binary search over starts limits candidates; the second-largest end determines ambiguity (including identical duplicate intervals). Query O(log m) for m intervals of a tuple, preprocessing O(m log m) including sorting, O(m) auxiliary memory. Window aggregates use a six-bit mask rather than two sets. No loss of unknown, HOLD or mixed-label precedence. In-memory evaluator, not native service windows.
+- `tools/i40t_screen.c`: configurable 1..16-packet batch width; output CSV schema unchanged. Lookup-call latency histogram uses 100 ns bins through 99,999 ns, with bin 1000 denoting >=100 us. Quantiles are nearest-rank batch-call intervals, not individual packet latency or batching dwell time. Wall replay excludes journal open/recovery, includes PCAP reading, reference decoding, result validation, CSV formatting and output. No runtime network, retention or authority changes.
+- `tools/i40t_run.py`: cold publication runner for the new screen and evaluator; default width 8 for reference experiments only. Native worker remains width 16; no runtime tuning or native source changes in this stage. Input hashes checked before and after the run. No native service-alarm or production qualification.
+
+## Executed tests
+`sh tests/run_i40t.sh` passed GCC normal and Clang ASan/UBSan builds. Per build: 100,090 randomized and edge-case interval comparisons against a brute force oracle, 1,884 exhaustive short window combinations, complete inherited I40S successful-case report equality (plus failure paths), 16 batch widths byte-identical predictions, invalid widths rejected, and cold publication at 1/4/8/16. PCAP and IOC bytes unchanged on tested paths. New screen/evaluator suites only, not full store or native-engine sanitizer reruns.
+
+## Performance evidence
+Same virtual AMD EPYC 9V74 host, four-CPU cgroup quota and 4 GiB memory limit. Unpinned processes, three repetitions per setting (width order reversed on second). Timings are descriptive, not universal bounds. See `evidence-I40T/summary.json` and raw logs. Synthetic only.
+
+- Interval/window metadata microbenchmark: 3,000 intervals on one tuple, 30,000 queries, 150,000 window groups. Linear lookup median 5.1512 s, indexed lookup 0.03818 s (134.9x for this high-reuse stress case); index construction 0.000542 s. Window processing 0.5732 -> 0.1612 s (3.56x). Peak process RSS 189,884 -> 112,268 KiB (-40.9%) across combined metadata test, not standalone index memory. Checksums and counts identical across all six runs. For mostly unique flow tuples, index metadata may cost more than linear scan; no general memory reduction claim.
+- Replay: repeat ten synthetic PCAP frames 100,000 times (1M packet records, 3 IOC keys, repeated timestamps/order; no true traffic distributions). All 12 runs conserved 400k candidates, 400k misses, 100k HOLD and 100k skipped. Median widths 1/4/8/16 replay rate 1.278/1.449/1.463/1.467 Mpacket/s; lookup mean 135.1/101.6/98.2/102.0 ns/packet. Output formatted and discarded to /dev/null, not real disk publication. Width 8 median p99 batch bin 11 = [1100,1199] ns; width 16 bin 25 = [2500,2599] ns. No dwell or queue time, NIC or production path included.
+- Worker: shared historical IOC reference store, 262,144 metadata observations per reader, four independent pre-generated query arrays, 50% source-IP hits and 50% misses, four evaluated keys per packet. Synthetic IPv6 documentation-prefix keys with scattered or shared low-24-bit suffix. 1/2/4 readers, width 1/4/8/16, three repetitions, 100k scattered corpus with SIMD/scalar and 1M scattered/concentrated SIMD corpus. 88,080,384 total checked metadata classifications (352,321,536 individual key evaluations); asserts status, generation, source match, key count and sequence. One million scattered four-reader median throughput width 1/4/8/16 = 8.622/11.078/12.970/12.547 Mpacket/s; concentrated = 7.808/10.604/11.132/10.544. Width 8 best observed four-reader median in both large profiles. Peak RSS 187,120/186,484 KiB includes construction/recovery and four metadata arrays. At 100k scattered, four-reader width 8 scalar 15.976 vs SIMD 17.897 Mpacket/s; width 1 scalar 13.852 vs SIMD 13.279, so no universal SIMD gain; compiler native flags permit optimization in both builds. HR_SCALAR disables explicit SIMD paths only. No added AVX2/AVX512 lookup implementation, no hardware counter attribution, no mixed concurrent writer measurement in this benchmark. Read-only store tests do not establish native worker/engine concurrency. No production NDR throughput or traffic accuracy claims.
+
+## Reproduction
+```
+sh tests/run_i40t.sh
+sh tests/run_i40t_bench.sh /tmp/i40t-bench
+python3 tools/i40t_summary.py /tmp/i40t-bench
+```
+For real-data reference evaluation use `tools/i40t_run.py --batch-width 8` and the I40S argument schema, with the I40T screen binary. The existing native build smoke script remains `tests/build_native_i40r.sh`.
+
+## Gates and limitations
+Current local DNS checks still fail for GitHub and official IoT-23 host. No native full checkout or new real PCAPs available. Previous forensic-default native gate remains unchanged. Native HyperROOT mutation, production exact-source issuer, full native build, real traffic and independently labeled service-window detection all remain HOLD. P2 entry denied. Width 8 is a benchmark candidate, not an adopted production policy. No GitHub Actions. A first summary extraction attempt failed due to a Python regex-group indexing typo after tests had passed; corrected and rerun successfully in `tools/i40t_summary.py`; raw measurement logs unchanged.

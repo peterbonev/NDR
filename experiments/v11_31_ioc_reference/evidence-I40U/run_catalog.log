@@ -1,0 +1,10 @@
+PASS durable catalog identity, 160/160 mutations, 159/159 torn suffixes and duplicate durable ref rejection
+PASS native frame pool lease dedup, unselected recycling, authorization, forensic export, sealed clipped spans and independent historical attestation
+PASS durable slab orphan excluded without committed catalog record
+PASS stale generations, bounds, caplen mismatch, capacity failure and no leaked leases
+PASS four independent catalogs, 40000 frame lifetimes, 80000 selected-span maps, zero live leases at join
+PASS durable catalog identity, 160/160 mutations, 159/159 torn suffixes and duplicate durable ref rejection
+PASS native frame pool lease dedup, unselected recycling, authorization, forensic export, sealed clipped spans and independent historical attestation
+PASS durable slab orphan excluded without committed catalog record
+PASS stale generations, bounds, caplen mismatch, capacity failure and no leaked leases
+PASS four independent catalogs, 40000 frame lifetimes, 80000 selected-span maps, zero live leases at join

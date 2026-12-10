@@ -294,13 +294,8 @@ static void ingest_section(Engine *e,const uint8_t *bytes,size_t n,uint32_t capl
     /* Full-read experiment: never authorize prefix skipping. */
     if(header_only||n!=caplen||actual_read_bytes!=caplen){monitor_cancel(&e->monitor,(unsigned)capture_id);atomic_fetch_add(&e->session_skips,1);return;}
     if(!utc||!mono){monitor_cancel(&e->monitor,(unsigned)capture_id);atomic_fetch_add(&e->clock_failures,1);return;}
-    /* Evidence retention is independent of analysis-slot admission. */
-    if(e->retention_records){
-        HfxRetRecord evidence={.mono=mono,.utc=utc,.original=orig_ns,.source_offset=frame_offset,
-            .section=section_id,.wire=wire,.cap=caplen,.dlt=dlt,.iface=interface_id};
-        HfxSlabRef retained;
-        (void)hfx_ret_append(&e->retention[capture_id],&e->slabs,evidence,bytes,&retained);
-    }
+    /* I40U: no unfiltered capture retention. Only a future independently
+     * authorized exact-flow export owner may admit persistent evidence. */
     NdrSlotToken token={0};int ix=reserve_slot(e,&token);
     if(ix<0){monitor_cancel(&e->monitor,(unsigned)capture_id);atomic_fetch_add(&e->dropped,1);return;}
     Slot *s=&hfx_packet_slots(&e->packet)[ix];PacketRecord *p=&s->r;memset(p,0,sizeof *p);
@@ -777,7 +772,7 @@ int main(int argc,char **argv){
         else if(!strcmp(argv[i],"--capture-workers")&&i+1<argc){uint32_t v;if(!uint_arg(argv[++i],&v))return 2;e->capture_workers=(int)v;}
         else {fprintf(stderr,"unknown argument: %s\n",argv[i]);return 2;}
     }
-    if(!!e->retention_records!=!!e->retention_bytes){fprintf(stderr,"retention requires both per-lane capacity limits\n");return 2;}
+    if(e->retention_records||e->retention_bytes){fprintf(stderr,"HOLD: legacy unfiltered retention disabled; exact-flow authority required\n");return 2;}
     if(mode.mode!=HFX_INGRESS_FAST){fprintf(stderr,"HOLD: forensic-default engine binding not yet qualified; explicit --mode fast only\n");return 2;}
     if(e->iface){fprintf(stderr,"HOLD: VLAN.5i candidate is offline only\n");return 2;}
 #ifdef HFX_IOC_OFFLINE_ENABLED
