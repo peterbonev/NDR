@@ -1,0 +1,421 @@
+{
+  "index": {
+    "index": {
+      "build_s": 0.0005421569999839448,
+      "peak_rss_kib": 112268,
+      "query_s": 0.038183341000006976,
+      "window_s": 0.1612073290000069
+    },
+    "linear": {
+      "build_s": 3.034000002344328e-06,
+      "peak_rss_kib": 189884,
+      "query_s": 5.15120411800001,
+      "window_s": 0.5732399919999978
+    }
+  },
+  "replay": {
+    "1": {
+      "lookup_ns_per_packet": 135.093721,
+      "p50_bin": 1,
+      "p95_bin": 1,
+      "p99_bin": 2,
+      "pps": 1277586.1185668907
+    },
+    "4": {
+      "lookup_ns_per_packet": 101.615978,
+      "p50_bin": 4,
+      "p95_bin": 4,
+      "p99_bin": 4,
+      "pps": 1449106.2285202788
+    },
+    "8": {
+      "lookup_ns_per_packet": 98.217699,
+      "p50_bin": 6,
+      "p95_bin": 8,
+      "p99_bin": 11,
+      "pps": 1462562.1608845785
+    },
+    "16": {
+      "lookup_ns_per_packet": 102.044511,
+      "p50_bin": 14,
+      "p95_bin": 15,
+      "p99_bin": 25,
+      "pps": 1466559.8799889411
+    }
+  },
+  "worker": {
+    "worker-100k-scalar": {
+      "1": {
+        "1": {
+          "mean_lookup_ns_per_packet": 279.9,
+          "p50_bin": 2.0,
+          "p95_bin": 5.0,
+          "p99_bin": 6.0,
+          "throughput_pps": 3231838.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 209.9,
+          "p50_bin": 29.0,
+          "p95_bin": 39.0,
+          "p99_bin": 63.0,
+          "throughput_pps": 4702144.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 217.5,
+          "p50_bin": 7.0,
+          "p95_bin": 11.0,
+          "p99_bin": 12.0,
+          "throughput_pps": 4446171.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 225.6,
+          "p50_bin": 16.0,
+          "p95_bin": 20.0,
+          "p99_bin": 24.0,
+          "throughput_pps": 4349133.0
+        }
+      },
+      "2": {
+        "1": {
+          "mean_lookup_ns_per_packet": 261.6,
+          "p50_bin": 2.0,
+          "p95_bin": 4.0,
+          "p99_bin": 5.0,
+          "throughput_pps": 6343216.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 192.6,
+          "p50_bin": 26.0,
+          "p95_bin": 34.0,
+          "p99_bin": 42.0,
+          "throughput_pps": 9783035.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 181.2,
+          "p50_bin": 6.0,
+          "p95_bin": 9.0,
+          "p99_bin": 11.0,
+          "throughput_pps": 10246846.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 209.8,
+          "p50_bin": 14.0,
+          "p95_bin": 20.0,
+          "p99_bin": 23.0,
+          "throughput_pps": 8797099.0
+        }
+      },
+      "4": {
+        "1": {
+          "mean_lookup_ns_per_packet": 228.3,
+          "p50_bin": 1.0,
+          "p95_bin": 3.0,
+          "p99_bin": 4.0,
+          "throughput_pps": 13851608.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 196.2,
+          "p50_bin": 25.0,
+          "p95_bin": 38.0,
+          "p99_bin": 44.0,
+          "throughput_pps": 15292010.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 213.0,
+          "p50_bin": 7.0,
+          "p95_bin": 10.0,
+          "p99_bin": 12.0,
+          "throughput_pps": 15550337.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 205.4,
+          "p50_bin": 13.0,
+          "p95_bin": 20.0,
+          "p99_bin": 23.0,
+          "throughput_pps": 15975795.0
+        }
+      },
+      "peak_rss_kib": 95460
+    },
+    "worker-100k-simd": {
+      "1": {
+        "1": {
+          "mean_lookup_ns_per_packet": 283.9,
+          "p50_bin": 1.0,
+          "p95_bin": 4.0,
+          "p99_bin": 6.0,
+          "throughput_pps": 3180630.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 179.0,
+          "p50_bin": 26.0,
+          "p95_bin": 32.0,
+          "p99_bin": 39.0,
+          "throughput_pps": 5512322.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 187.4,
+          "p50_bin": 6.0,
+          "p95_bin": 10.0,
+          "p99_bin": 11.0,
+          "throughput_pps": 5130449.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 181.3,
+          "p50_bin": 13.0,
+          "p95_bin": 18.0,
+          "p99_bin": 20.0,
+          "throughput_pps": 5390756.0
+        }
+      },
+      "2": {
+        "1": {
+          "mean_lookup_ns_per_packet": 234.5,
+          "p50_bin": 1.0,
+          "p95_bin": 4.0,
+          "p99_bin": 5.0,
+          "throughput_pps": 7078765.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 167.8,
+          "p50_bin": 23.0,
+          "p95_bin": 29.0,
+          "p99_bin": 41.0,
+          "throughput_pps": 11312089.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 163.0,
+          "p50_bin": 5.0,
+          "p95_bin": 9.0,
+          "p99_bin": 10.0,
+          "throughput_pps": 11129989.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 230.5,
+          "p50_bin": 17.0,
+          "p95_bin": 21.0,
+          "p99_bin": 24.0,
+          "throughput_pps": 8466823.0
+        }
+      },
+      "4": {
+        "1": {
+          "mean_lookup_ns_per_packet": 241.2,
+          "p50_bin": 2.0,
+          "p95_bin": 3.0,
+          "p99_bin": 4.0,
+          "throughput_pps": 13279087.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 167.4,
+          "p50_bin": 22.0,
+          "p95_bin": 31.0,
+          "p99_bin": 39.0,
+          "throughput_pps": 20202557.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 164.1,
+          "p50_bin": 5.0,
+          "p95_bin": 7.0,
+          "p99_bin": 9.0,
+          "throughput_pps": 19351998.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 187.8,
+          "p50_bin": 11.0,
+          "p95_bin": 17.0,
+          "p99_bin": 19.0,
+          "throughput_pps": 17896720.0
+        }
+      },
+      "peak_rss_kib": 95460
+    },
+    "worker-1m-concentrated": {
+      "1": {
+        "1": {
+          "mean_lookup_ns_per_packet": 491.3,
+          "p50_bin": 4.0,
+          "p95_bin": 7.0,
+          "p99_bin": 9.0,
+          "throughput_pps": 1909357.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 346.7,
+          "p50_bin": 50.0,
+          "p95_bin": 58.0,
+          "p99_bin": 68.0,
+          "throughput_pps": 2862880.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 337.5,
+          "p50_bin": 12.0,
+          "p95_bin": 16.0,
+          "p99_bin": 18.0,
+          "throughput_pps": 2897629.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 359.4,
+          "p50_bin": 25.0,
+          "p95_bin": 31.0,
+          "p99_bin": 37.0,
+          "throughput_pps": 2749751.0
+        }
+      },
+      "2": {
+        "1": {
+          "mean_lookup_ns_per_packet": 480.1,
+          "p50_bin": 4.0,
+          "p95_bin": 7.0,
+          "p99_bin": 9.0,
+          "throughput_pps": 3824794.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 324.8,
+          "p50_bin": 46.0,
+          "p95_bin": 54.0,
+          "p99_bin": 81.0,
+          "throughput_pps": 6003538.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 351.9,
+          "p50_bin": 12.0,
+          "p95_bin": 16.0,
+          "p99_bin": 19.0,
+          "throughput_pps": 5311006.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 321.6,
+          "p50_bin": 24.0,
+          "p95_bin": 29.0,
+          "p99_bin": 33.0,
+          "throughput_pps": 6058626.0
+        }
+      },
+      "4": {
+        "1": {
+          "mean_lookup_ns_per_packet": 451.7,
+          "p50_bin": 3.0,
+          "p95_bin": 7.0,
+          "p99_bin": 8.0,
+          "throughput_pps": 7807981.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 331.3,
+          "p50_bin": 44.0,
+          "p95_bin": 58.0,
+          "p99_bin": 79.0,
+          "throughput_pps": 10543974.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 351.2,
+          "p50_bin": 12.0,
+          "p95_bin": 16.0,
+          "p99_bin": 19.0,
+          "throughput_pps": 10604419.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 331.1,
+          "p50_bin": 25.0,
+          "p95_bin": 31.0,
+          "p99_bin": 35.0,
+          "throughput_pps": 11132374.0
+        }
+      },
+      "peak_rss_kib": 186484
+    },
+    "worker-1m-scatter": {
+      "1": {
+        "1": {
+          "mean_lookup_ns_per_packet": 428.7,
+          "p50_bin": 3.0,
+          "p95_bin": 7.0,
+          "p99_bin": 8.0,
+          "throughput_pps": 2166476.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 317.2,
+          "p50_bin": 45.0,
+          "p95_bin": 52.0,
+          "p99_bin": 77.0,
+          "throughput_pps": 3128662.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 323.6,
+          "p50_bin": 11.0,
+          "p95_bin": 15.0,
+          "p99_bin": 17.0,
+          "throughput_pps": 3021239.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 339.6,
+          "p50_bin": 23.0,
+          "p95_bin": 29.0,
+          "p99_bin": 35.0,
+          "throughput_pps": 2908391.0
+        }
+      },
+      "2": {
+        "1": {
+          "mean_lookup_ns_per_packet": 427.7,
+          "p50_bin": 3.0,
+          "p95_bin": 6.0,
+          "p99_bin": 8.0,
+          "throughput_pps": 4352065.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 307.1,
+          "p50_bin": 41.0,
+          "p95_bin": 53.0,
+          "p99_bin": 96.0,
+          "throughput_pps": 6200584.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 315.4,
+          "p50_bin": 11.0,
+          "p95_bin": 14.0,
+          "p99_bin": 17.0,
+          "throughput_pps": 6115437.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 305.6,
+          "p50_bin": 21.0,
+          "p95_bin": 27.0,
+          "p99_bin": 31.0,
+          "throughput_pps": 6364172.0
+        }
+      },
+      "4": {
+        "1": {
+          "mean_lookup_ns_per_packet": 408.2,
+          "p50_bin": 3.0,
+          "p95_bin": 6.0,
+          "p99_bin": 8.0,
+          "throughput_pps": 8622406.0
+        },
+        "16": {
+          "mean_lookup_ns_per_packet": 298.8,
+          "p50_bin": 44.0,
+          "p95_bin": 54.0,
+          "p99_bin": 74.0,
+          "throughput_pps": 12546616.0
+        },
+        "4": {
+          "mean_lookup_ns_per_packet": 313.4,
+          "p50_bin": 10.0,
+          "p95_bin": 14.0,
+          "p99_bin": 17.0,
+          "throughput_pps": 11078236.0
+        },
+        "8": {
+          "mean_lookup_ns_per_packet": 284.4,
+          "p50_bin": 20.0,
+          "p95_bin": 25.0,
+          "p99_bin": 29.0,
+          "throughput_pps": 12969994.0
+        }
+      },
+      "peak_rss_kib": 187120
+    }
+  },
+  "worker_checked_packets": 88080384
+}

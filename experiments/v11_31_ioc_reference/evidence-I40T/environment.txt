@@ -1,0 +1,10 @@
+Thu Dec 10 17:46:57 UTC 2026
+cc (Debian 14.2.0-19) 14.2.0
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+Python 3.13.5
+model name	: AMD EPYC 9V74 80-Core Processor
+400000 100000
+4294967296
+worker builds: -std=c11 -O3 -march=native -Wall -Wextra -Werror -pedantic, scalar -DHR_SCALAR
+replay: -std=c11 -O3 -Wall -Wextra -Werror -pedantic
+virtual unpinned host; three repetitions, reverse width order on second repetition

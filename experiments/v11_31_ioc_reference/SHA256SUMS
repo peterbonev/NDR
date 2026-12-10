@@ -7,7 +7,8 @@ efcb79f12f5f4861a0c7600c1bc09cba7f8ff84443619b80f9405ed829e8f940  ./README-I40O.
 ba26dab6dbd015b019bf164e6a4399c1b06a08fb0e33eb55e7dd3da58b84e726  ./README-I40P.md
 2cba91ebb2bb5d812194c17435b1b219cfead27f76394697b8d0689afd814940  ./README-I40Q.md
 943ff5c7f1956b119fddbc40fc76518d69baa1a7cb0bb9aacd2a50c2b48707ee  ./README-I40R.md
-7b007d1acc44a3d580e256ec17f49858e355c9814e4609e9650400afa4a80939  ./README.md
+7b007d1acc44a3d580e256ec17f49858e355c9814e4609e9650400afa4a80939  ./README-I40S.md
+f6e6e0490492f48c1d987e97efaeb8ac2289cf1b44e8ab04f607c00abba62696  ./README.md
 366fea58eda4ddf2276023fb6800bae30577c7046da8d96c444be8e5741bc728  ./evidence-I40I/README-I40I.md
 81b801b542b2b0c14badcee9fd69c01d3dbe31fd6cde0c19b0b646e6f444e404  ./evidence-I40I/adapter.log
 c9c0f2cd5701aec39d5c95a6e069851b01f6deda72520b7a98eef236d3dce52f  ./evidence-I40I/decoder-bounds.log
@@ -27,6 +28,20 @@ ebbb376de7e1ef5ab68944c64c52297275ef7000e5c35796939ffbdc856ca5cb  ./evidence-I40
 30e2516935a4d80f583b03e4d9fa9016754b8ac6d1204298ef83e050c2e374e3  ./evidence-I40K/provenance.log
 649dc85b31fc2aec4c09da6c6a3e4ffa5225eebcc443c478c19f415c08309df3  ./evidence-I40S/source-access.txt
 6982a9375a04e0228bebeca8c112ce295e77d125e6bc2a6e7ac2b2e9b17b03ae  ./evidence-I40S/tests.txt
+0a8af85af6662fbf64b8fec0ca64f6ed134c8d395013151e4b9582d4e4335516  ./evidence-I40T/access.log
+d0d451ba1142a570bc4ac84ddd7700936ff8368d1d883c09c470bb400078a6be  ./evidence-I40T/environment.txt
+96dbe2a889892902c5f30aca989c77f8b42e32a6ed723746ced19831d40d9e54  ./evidence-I40T/evaluator-tests.log
+024d4b1c1bf2efea6badce38d6737007074e1a3e7ec50ff58c1377dda594eb5a  ./evidence-I40T/full-tests.log
+1bcb14333003dd3c0e71c5113438dfd7bb994ff6c26e1fd62c8b1e40387e4ca0  ./evidence-I40T/index-bench.jsonl
+82c75d6df52a6031deeb210e50427467e92312a4989909653f8c67d3b387dcff  ./evidence-I40T/publish-tests.log
+21d88acbffb2982a7c47265224e0358e2e6b97d1a06876d27feed146a7ecd3f5  ./evidence-I40T/replay-bench.log
+8a08321adaff86dd9988c88b8b1ad9797a94dc1dd1fdb78886fcdb141e83fee4  ./evidence-I40T/replay-inputs.sha256
+14a63dfec86af955d8acbcd8c5021ea4f910fe43531777f12c9383915952d4de  ./evidence-I40T/screen-tests.log
+73a05e53e0507562c1e3aee16303ffe109f328ff08db3914a642d20a5ea875f9  ./evidence-I40T/summary.json
+1ba159d68260efc76db2a416f54970bf14e2706d055465a06e4e60db1f24bfb5  ./evidence-I40T/worker-100k-scalar.log
+7cd3855f619dbbd9f382cfb60023e47e897a3c9053fc8dc452a7344d5694c0f8  ./evidence-I40T/worker-100k-simd.log
+8f5db628c4e509d13b07b8270b94136c09a0bd72fc721c77675a73829514a1b1  ./evidence-I40T/worker-1m-concentrated.log
+6a85533ccff23a5997c1567d026c22f5a80e29eafe50969a0e0940cee0c43e21  ./evidence-I40T/worker-1m-scatter.log
 986ef9b99f356b346e294a8341a921cf4e45b7b3ab6b996b70230e08967a7f74  ./evidence-inherited/I40G-inherited/baseline.txt
 fd2c9eaa2f95a37f751182e6781010b858bb5100cbe5a3a043d8a133ca557fec  ./evidence-inherited/I40G-inherited/benchmark.txt
 4d30f2541e4c6b41182520cca7fdddde2e314839d8c440807410abcd76624675  ./evidence-inherited/I40G-inherited/concurrent.txt
@@ -139,6 +154,7 @@ cfc307675e2cfebc7055ffa2653b5828e980c900cea6f81c0f9b5b175a8e9497  ./tests/distri
 0f38d8d30f7266578220c5e0d0e8e06fa1d8a6f11451e2160111f25f5a1fe02c  ./tests/history_wire.c
 a0f64a1d229d9add508fa57f3a73f64cb280decd67800a79cca73d99cc89b294  ./tests/i40o_native_deliver_baseline.txt
 a80cfa48b95f8e924236113035ebf4b86cb5aa85141ce7128f475648dc1479df  ./tests/i40o_owner.c
+fdac8fb01e93df3ab7b1fc3d19d8fb6b2c038ffccc7bc1c5b2c2226cf1722695  ./tests/i40t_worker_bench.c
 4b22ddca5fd53eaf3888a96c079cb172ac2f9ddec0d1b1036ce98aad91c4a44a  ./tests/journal_identity.c
 f7a94321f476a907bd4544fe21c3818db0436164413125b5e4913ab0c64e3ccc  ./tests/l7_binding.c
 b56640c86b58b97833a162e4ce7976c26af3ea029ef0688e409862794db103c0  ./tests/native_authority_contract.c
@@ -159,6 +175,8 @@ f7b3da377e6b5372861f4732690b1f122ca830b80639010a57cd77240a08c747  ./tests/run_ad
 62f8a73d69dd1b0ec1a2681f24428785f55cdbd73456878182547888b9d03d7e  ./tests/run_commit.sh
 55b266ea607ab4778d22916236e509cbc4645ec55ced9dab88e13e5622cd16dd  ./tests/run_history_wire.sh
 8a3ad078a9eb89d29908aea9af6d735829cb9c8f27fb0272bbb9138ac56b6e2a  ./tests/run_i40s.sh
+b2d196e1c198f944e7f6ce22a95e38b566b1f57ba7206a14b472c397b6cc524c  ./tests/run_i40t.sh
+7a864a775fbff862ae7c3fdac937734a72e7e24e4f25ab1d58a4d86e66643567  ./tests/run_i40t_bench.sh
 68a9dbe03f89420fc8bc6712508fd44c9d35b3920785f748e146bbaf655b1822  ./tests/run_journal_identity.sh
 03d6e54c9a434229066aa1a3deaedd1557990cf3d26587e04b7a9c9b3f68df7a  ./tests/run_l7.sh
 06faaaff676d91dba72f3b8038bb4efbf647b2f72f00e7cccc9e2ea9d051dd20  ./tests/run_offline_chain.sh
@@ -170,6 +188,9 @@ eb7b97e2b0520bb7fd159240448a2bbd6702a9474c6b0bd90c7b05a724f46a49  ./tests/span_s
 4c6c8f001546710d564244bd93a2fc7256bc62d158ba2ab18a568bf9c3bbce20  ./tests/tcp_ledger.c
 541d71f156d9afb5d5a9ce3a28263dfc093ad08da4f4b1db0a7a891a6289aff2  ./tests/test.c
 feb5a15a1b3b942a76adde071af4aaf1266fbe01639ad4b63b83bb09759a9a39  ./tests/test_i40s.py
+7b20cc40a6feb8bad228b32e0d17650bbccc52ecefdd34293fc068af2e19348b  ./tests/test_i40t.py
+dfae85809b7f7a6d4963baa911af358972b41264166e3637ca909afddb911893  ./tests/test_i40t_publish.py
+eaab425c5f3c874de92a268a3867574ad81cac52947f77396ca8f07e9aceeee2  ./tests/test_i40t_screen.py
 c9ac3273686b2773b04a3b06d0f84470b8aab47762336ebfc2bf46ab721dab06  ./tests/worker_bridge.c
 7b4c48f6aa50e9dde26ab143b4d24b8425dbcedf2660be5dde60bbe96fec608c  ./tools/bridge_test.py
 68a6bd67e85461602e634b8b552fd804bd067dfa0206d3e946abad0bd19850fd  ./tools/i40c_ingest.py
@@ -180,4 +201,9 @@ d112d827525237617ea0f4521e6d95f51f1a8f68817b5fe376e8f7619f7af0e0  ./tools/i40r_n
 c3de15a79c653965934bc08d95ce3a23f9738ebaea86e5f0bbc5851ef4351bca  ./tools/i40s_metrics.py
 7bd1c21eee8ea8a6d8afdbecb4c88fad7d1b77f0b2d9c972224c82df3730a1ab  ./tools/i40s_run.py
 9c587a498b114d45a96987cea960ab507804bb7a103ffd5785eabd392f26b921  ./tools/i40s_screen.c
+ecf58120c7c5e569e67cec50bced2b181857b2ec2d9144f7ad1d673c52bef1e7  ./tools/i40t_index_bench.py
+ddace3e9d11f57375843f9d64c97b81ed7fd3c628f3a8d508bf59508e0533580  ./tools/i40t_metrics.py
+a8962be6ab0aac618cc3fa757c4ab37f5d99d3ea5e5d0a6d10c213d9f63a045a  ./tools/i40t_run.py
+35735f177d194ca456de769899dd944fed6ae8869d815dd1eb8acef53901cfa5  ./tools/i40t_screen.c
+a74f96e57caca51ea25fc4f601e67b41b2f599c596e531dfacdee428c4e62833  ./tools/i40t_summary.py
 3aa2ec4425fb0bcbcb8ff6cc2e1edd83092d3ec99e2571201cb32bfd909768d9  ./tools/make_ioc_pcap.py

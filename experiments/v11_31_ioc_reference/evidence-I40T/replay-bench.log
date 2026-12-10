@@ -1,0 +1,48 @@
+run=1 width=1
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=136519509 total_ns=782726100 generation=1 authority=false
+batch_latency width=1 calls=1000000 bin_ns=100 overflow_bin=1000 p50_bin=1 p95_bin=1 p99_bin=1 max_ns=6434340
+elapsed_s=0.78 rss_kib=768
+run=1 width=4
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=105604351 total_ns=690080534 generation=1 authority=false
+batch_latency width=4 calls=250000 bin_ns=100 overflow_bin=1000 p50_bin=4 p95_bin=4 p99_bin=4 max_ns=2028491
+elapsed_s=0.69 rss_kib=768
+run=1 width=8
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=95644348 total_ns=683513269 generation=1 authority=false
+batch_latency width=8 calls=125000 bin_ns=100 overflow_bin=1000 p50_bin=6 p95_bin=8 p99_bin=11 max_ns=277628
+elapsed_s=0.68 rss_kib=768
+run=1 width=16
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=102044511 total_ns=681867828 generation=1 authority=false
+batch_latency width=16 calls=62500 bin_ns=100 overflow_bin=1000 p50_bin=14 p95_bin=15 p99_bin=25 max_ns=524209
+elapsed_s=0.68 rss_kib=768
+run=2 width=16
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=97845848 total_ns=675986811 generation=1 authority=false
+batch_latency width=16 calls=62500 bin_ns=100 overflow_bin=1000 p50_bin=14 p95_bin=16 p99_bin=24 max_ns=240622
+elapsed_s=0.67 rss_kib=768
+run=2 width=8
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=108858335 total_ns=683731623 generation=1 authority=false
+batch_latency width=8 calls=125000 bin_ns=100 overflow_bin=1000 p50_bin=7 p95_bin=9 p99_bin=12 max_ns=769898
+elapsed_s=0.68 rss_kib=768
+run=2 width=4
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=101615978 total_ns=697494206 generation=1 authority=false
+batch_latency width=4 calls=250000 bin_ns=100 overflow_bin=1000 p50_bin=4 p95_bin=4 p99_bin=5 max_ns=641104
+elapsed_s=0.70 rss_kib=640
+run=2 width=1
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=135093721 total_ns=795718318 generation=1 authority=false
+batch_latency width=1 calls=1000000 bin_ns=100 overflow_bin=1000 p50_bin=1 p95_bin=1 p99_bin=2 max_ns=1523933
+elapsed_s=0.79 rss_kib=768
+run=3 width=1
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=127609226 total_ns=748593428 generation=1 authority=false
+batch_latency width=1 calls=1000000 bin_ns=100 overflow_bin=1000 p50_bin=1 p95_bin=1 p99_bin=2 max_ns=587955
+elapsed_s=0.75 rss_kib=640
+run=3 width=4
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=101349605 total_ns=688050880 generation=1 authority=false
+batch_latency width=4 calls=250000 bin_ns=100 overflow_bin=1000 p50_bin=4 p95_bin=4 p99_bin=4 max_ns=1377630
+elapsed_s=0.69 rss_kib=768
+run=3 width=8
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=98217699 total_ns=695714803 generation=1 authority=false
+batch_latency width=8 calls=125000 bin_ns=100 overflow_bin=1000 p50_bin=6 p95_bin=8 p99_bin=11 max_ns=239100
+elapsed_s=0.69 rss_kib=768
+run=3 width=16
+reference_screen packets=1000000 skip=100000 miss=400000 candidate=400000 hold=100000 lookup_ns=102828026 total_ns=717555299 generation=1 authority=false
+batch_latency width=16 calls=62500 bin_ns=100 overflow_bin=1000 p50_bin=13 p95_bin=15 p99_bin=25 max_ns=2066014
+elapsed_s=0.72 rss_kib=768
