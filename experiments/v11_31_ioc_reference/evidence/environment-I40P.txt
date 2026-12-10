@@ -1,0 +1,6 @@
+Baseline: e2e8c02e5a9ca81063f36f1e386a67d56f242d87
+Native frame pool Git blob:
+469ca3919a284b70a53cd75d7a5ed0bea9358ebd
+cc (Debian 14.2.0-19) 14.2.0
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+Linux a0d9a7c449eb 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
