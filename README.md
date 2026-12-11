@@ -2,7 +2,7 @@
 
 CPU-first C11 passive network detection and evidence memory.
 
-**Release scope:** the stable branch currently builds the qualified offline IOC candidate-screening component, not a production NDR appliance. No live capture, automated attack verdict, mitigation, persistent forensic publication, native HyperROOT integration or P2 authorization is qualified. A CANDIDATE result is not an attack verdict. The fixture decoder supports classic Ethernet PCAP only; it is not the native strict decoder.
+**Release scope:** the stable branch currently builds the qualified offline IOC candidate-screening component and includes a separately qualified offline capture index, not a production NDR appliance. No live capture, automated attack verdict, mitigation, persistent forensic publication, native HyperROOT integration or P2 authorization is qualified. A CANDIDATE result is not an attack verdict. The fixture decoder supports classic Ethernet PCAP only; it is not the native strict decoder.
 
 ## Build and test
 
@@ -20,10 +20,12 @@ Usage: `build/ndr-offline-screen CAPTURE.pcap JOURNAL GENERATION UNIFORM_CAPACIT
 ## Canonical project layout
 
 - `src/`: C11 runtime implementation by subsystem.
-- `include/`: public/component interfaces.
+- `include/`: public/component interfaces, including bounded external capture indexing under `include/index/`.
 - `tools/`: command-line applications.
 - `tests/`: local regressions and synthetic fixtures.
 - `docs/`: architecture, qualification and promotion policy.
 - `data/`: corpus provenance and manifests; raw third-party captures excluded.
 
 Development proceeds on [dev](https://github.com/peterbonev/NDR/tree/dev), using the same canonical root layout. Historical experiments and qualification evidence remain on dev, never wholesale merged to main. See [promotion policy](docs/branch-policy.md) and [qualification](docs/qualification.md).
+
+The standalone offline index regression is also available as `make test-index`. See [U.13 qualification](docs/U13-index-qualification.md). The index is not yet integrated into the complete native production engine.
