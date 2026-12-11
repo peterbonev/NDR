@@ -37,6 +37,7 @@ static void reject_namespace(int nd){
 }
 /* Executed in a fresh process image, with no inherited fixture arrays. */
 static int recover(const char*path,bool create){int dir=open(path,O_RDONLY|O_DIRECTORY);CK(dir>=0);int nd=openat(dir,"native",O_RDONLY|O_DIRECTORY);CK(nd>=0);uint8_t scratch[FRAME];Np p;CK(prov(&p,dir,"prov",false,scratch)&&p.count==2);Ir r;Ra a;CK(reg(&r,dir,false)&&ra_open(&a,&r,dir));Nlb b;CK(bridge(&b,&p,&a,dir,nd,create,scratch));
+    p.ns[0]^=1;submit(&b,7,23,NB_REFUSED,0);p.ns[0]^=1;
     submit(&b,7,23,create?NB_CREATED:NB_DUPLICATE,1000);submit(&b,8,23,NB_DUPLICATE,1000);submit(&b,8,24,create?NB_CREATED:NB_DUPLICATE,1001);uint64_t n;CK(hr_ndr_ledger_count(b.ledger,&n)==HR_OK&&n==2);HRNodeRef ref;HRNdrLocator l;CK(hr_ndr_ledger_lookup(b.ledger,1001,&ref,&l)==HR_OK&&l.source_node==108&&l.source_root==8);nlb_close(&b);reject_namespace(nd);ra_close(&a);CK(ir_close(&r));np_close(&p);CK(!close(nd)&&!close(dir));printf("child PASS %u checks, fresh process %s\n",checks,create?"attach":"replay");return 0;}
 static void child(const char*exe,const char*path,const char*mode){fflush(stdout);pid_t p=fork();CK(p>=0);if(!p){execl(exe,exe,path,mode,(char*)NULL);_exit(99);}int st;CK(waitpid(p,&st,0)==p&&WIFEXITED(st)&&WEXITSTATUS(st)==0);}
 int main(int argc,char**argv){if(argc==3)return recover(argv[1],!strcmp(argv[2],"create"));
