@@ -33,3 +33,9 @@ test-evidence-manifest: $(BUILD)/test-evidence-manifest
 	$(BUILD)/test-evidence-manifest
 $(BUILD)/test-evidence-manifest: tests/test_evidence_manifest.c $(INDEX_HEADERS) | $(BUILD)
 	$(CC) $(CPPFLAGS) -Iinclude/index $(CFLAGS) $(STRICT) -UNDEBUG $< $(LDFLAGS) $(LDLIBS) -lcrypto -o $@
+test-index: test-evidence-tx
+.PHONY: test-evidence-tx
+test-evidence-tx: $(BUILD)/test-evidence-tx
+	$(BUILD)/test-evidence-tx
+$(BUILD)/test-evidence-tx: tests/test_evidence_tx.c $(INDEX_HEADERS) | $(BUILD)
+	$(CC) $(CPPFLAGS) -Iinclude/index $(CFLAGS) $(STRICT) -UNDEBUG $< $(LDFLAGS) $(LDLIBS) -lcrypto -o $@
