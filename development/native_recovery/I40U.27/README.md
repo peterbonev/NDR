@@ -1,0 +1,16 @@
+# U.27 — registry-wide verified absorption coordinator
+
+Checkpoint REGISTRY_REPLAY_PASS_NATIVE_FOREST_HOLD. Experimental NDR dev only.
+
+The accessible HyperROOT main native identity API is volatile; HRArena is memory-backed and the historical NDR binding API does not attach a general-forest Node. No native attachment primitive was established. This stage closes the cross-root replay gap within one U.26 registry, not across unrelated registries or model roots.
+
+Open every committed grant's arena, refuse missing arenas or duplicate transaction identities, reconstruct a single compressed radix index from committed descriptors. On every absorption (including replay), run U.19 verification and stream canonical U.25 metadata. Exact key is run UUID + transaction number. Existing keys resolve by direct NodeID interval arithmetic and exact stored envelope comparison, returning the original RootID/NodeID even if another Root was requested. Conflicting bytes are refused. New keys are committed by U.24 before publication to the global RAM index. Any uncertain publication blocks the coordinator until recovery. No new payload storage or persistent index format. Existing direct APIs can bypass this coordinator, so exclusive caller ownership and mandatory use of this interface are prerequisites. Do not change grants while open. Recovery requires all committed grants provisioned; legacy duplicate records cause HOLD, not automatic deletion. Existing U.26 quadratic registry validation remains. Local and global radix pools both allocate memory, so RAM overhead rises.
+
+Executed GCC and Clang optimized strict C11 and Clang ASan/UBSan: 24 check groups each (72 aggregate). Both native evidence modes using U.25 real slab files with synthetic frames. Missing arena refusal; cross-root replay returns original ID without allocating target slot; independently verified same-key conflict; forensic witness mutation refused and FAST accepted by design; injected final sync uncertainty blocks further absorption; restart recovers original identity; unknown root refusal; deliberate legacy bypass creates duplicate and global rebuild refuses it. Initial regression fixture used a helper hardcoded to Root 7; corrected test to assert Root 8 explicitly and reran all three builds. Published source hashes match local compiled files.
+
+Reproduce from repository root:
+    B=development/native_recovery
+    gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -Isrc/engine -Iinclude/index -I$B/I40U.20 -I$B/I40U.22 -I$B/I40U.23 -I$B/I40U.24 -I$B/I40U.25 -I$B/I40U.26 $B/I40U.27/test_registry_absorption.c src/engine/ndr_persistent_slab.c -lcrypto -o /tmp/u27 && /tmp/u27
+Repeat with clang, then clang -O1 -g -fsanitize=address,undefined replacing -O2.
+
+Limitations: single synchronous owner, no concurrent mutation qualification, no dedup across different transaction numbers, trusted immutable source and external permit still required, structural recovery only, no full repo regression or physical power-loss qualification. Direct git ls-remote failed DNS in this session. No HyperROOT repo or main changes. Next prioritize actual native attachment API in HyperROOT, persistent provenance and authoritative identity adoption rather than another NDR persistence backend. P2 denied.
