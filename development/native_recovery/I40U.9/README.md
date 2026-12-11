@@ -1,0 +1,15 @@
+# V11.31I40U.9 — hierarchical packet allocator candidate
+
+Pinned baseline 699f07fa07a68e78cc7405598eac7cdf7d580311. U.8 archive SHA256 verified. Candidate allocator header 2aa563254cfdb7c3908d7d7221751c816720ae05 matches independently reconstructed Git blob. Candidate main 98e79b2603b1779120bdaf46ebb3c924b7d48c6c transformed from exact U.8 main 78d2c5a6af63840a80ce988edd9e46e264b70e7e, not compiled or applied. Production sources unchanged.
+
+52/52 final matrix runs exited 0, all stderr empty, GCC/Clang optimized, Clang ASan+UBSan and GCC TSan. 12 allocator runs: 2,400,000 eight-thread lease lifecycle operations, 120,012 no-credit refusals, 12 permanent generation retirements. 8 wheel runs: 98,320 records, 196,640 visits, 96 simultaneous pool saturations, 220 wheel reuses, 49,160 fallback publications and 16 deliberately late regressions. 8 continuous single-producer and 8 four-producer replay runs: 320,000 records, 17,248,000 wire bytes, 640,000 analysis visits and 320,000 retirements. Harness-controlled bounded publication watermark, not production ingress scheduler. Frame pressure reached 64/64 in every run; no slot retries in those replays. 4 window/order unit runs. 12 hierarchy runs: fully allocate all slots, return exactly one distant slot, recover it, and audit; 1024/65536/524288 capacities, 2/3/4 descent reads, respectively. All four 1024 tests include an orchestrated stale-summary race, using a compile-time test hook that is a no-op in production. Typed RETRY refunds a credit, recovery succeeds, NO_CREDIT reads zero bitmap words. 52 runs exclude six earlier duplicate optimized hierarchy runs.
+
+Four levels cover max 2^22 slots; 532,616 bytes index layout at that size, not runtime-tested. Up to 16 descent attempts/call, at most four words/attempt, excluding summary synchronization and CAS retries. SC reconciliation checks child predicate after publishing parent hint. Not wait-free; tests do not prove formal lock freedom. NO_CREDIT includes credits reserved in flight, not proof of physical fullness. Candidate main separately records no-credit drops, retry-limit drops, errors, retries and descent reads; four retry calls before dropping on continued contention, a design choice not yet full-engine tested. Existing production caller records refused packet as dropped; offline no-loss under sustained actual scheduler pressure remains unqualified. Blocking offline ingress indefinitely could deadlock the capture-clock watermark. Full engine Git DNS remains blocked.
+
+Local evidence ZIP V11.31I40U.9-hierarchical-allocator-qualification.zip
+SHA256 b1fd3388744ac44e59b517cce51fba4a9b3d08dea5a4e66bd31382b66938d625
+Hierarchy test blob 6802db60e050b2f66f86bde2c649fce9882a3356
+Four-producer harness blob 13190988e8de933bd61fbb0a5f3c78628d6c5618
+Full harnesses, pinned dependencies, run scripts, dry-run integration script and logs in the local archive, not this commit. No live capture, production authority, mitigation or retention activation. No real detection accuracy or throughput claim. P0/P1 HOLD; P2 DENIED.
+
+Checkpoint HIERARCHICAL_ALLOCATOR_COMPONENT_PASS_FULL_ENGINE_HOLD.
