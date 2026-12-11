@@ -30,7 +30,7 @@ int main(void){for(unsigned m=0;m<2;m++){
     sync_count=0;fail_sync=3;submit(&b,8,&g,NB_STAGE_UNCERTAIN,0);fail_sync=0;native_count(&b,1);nb_close(&b);ra_close(&a);CK(ir_close(&r)&&reg(&r,dir,false)&&ra_open(&a,&r,dir));CK(open_bridge(&b,c,nd,0,1));submit(&b,7,&g,NB_CREATED,1001);CK(hr_ndr_native_lookup(b.native,1001,&nr,&l)==HR_OK&&l.source_root==8&&l.source_node==108);native_count(&b,2);
     /* Native final sync fails, staging remains intact; independent count required. */
     struct stat st;CK(!fstatat(nd,"nodes.hr",&st,0));native_dev=st.st_dev;native_ino=st.st_ino;fail_native=1;submit(&b,7,&h,NB_NATIVE_HOLD,0);fail_native=0;CK(a.arenas[0].slots==2);uint64_t count=99;CK(hr_ndr_native_count(b.native,&count)==HR_ERR_STATE&&!count);nb_close(&b);
-    CK(!open_bridge(&b,c,nd,0,2));CK(open_bridge(&b,c,nd,0,3));submit(&b,8,&h,NB_DUPLICATE,1002);native_count(&b,3);nb_close(&b);
+    CK(!open_bridge(&b,c,nd,0,2));fail_native=1;CK(!open_bridge(&b,c,nd,0,3));fail_native=0;CK(open_bridge(&b,c,nd,0,3));submit(&b,8,&h,NB_DUPLICATE,1002);native_count(&b,3);nb_close(&b);
     bad=c;bad.count=2;CK(!open_bridge(&b,bad,nd,0,3));CK(open_bridge(&b,c,nd,0,3));native_count(&b,3);nb_close(&b);ra_close(&a);CK(ir_close(&r));
     const char*names[]={"slab0","slab1","tx","tx2","tx3","registry","node-00000007.desc","node-00000007.refs","node-00000008.desc","node-00000008.refs"};for(size_t j=0;j<sizeof names/sizeof *names;j++)assert(!unlinkat(dir,names[j],0));CK(!unlinkat(nd,"nodes.hr",0)&&!close(nd)&&!unlinkat(dir,"native",AT_REMOVEDIR)&&!close(dir)&&!rmdir(path));
     }printf("PASS %u checks, actual native slabs to native Nodes, cross-root replay, exact source, two commit boundaries\n",checks);return 0;}
