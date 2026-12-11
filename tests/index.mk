@@ -27,3 +27,9 @@ test-evidence-integrity: $(BUILD)/test-evidence-integrity
 	$(BUILD)/test-evidence-integrity
 $(BUILD)/test-evidence-integrity: tests/test_evidence_integrity.c include/index/ndr_evidence_integrity.h | $(BUILD)
 	$(CC) $(CPPFLAGS) -Iinclude/index $(CFLAGS) $(STRICT) -UNDEBUG $< $(LDFLAGS) -lcrypto -o $@
+test-index: test-evidence-manifest
+.PHONY: test-evidence-manifest
+test-evidence-manifest: $(BUILD)/test-evidence-manifest
+	$(BUILD)/test-evidence-manifest
+$(BUILD)/test-evidence-manifest: tests/test_evidence_manifest.c $(INDEX_HEADERS) | $(BUILD)
+	$(CC) $(CPPFLAGS) -Iinclude/index $(CFLAGS) $(STRICT) -UNDEBUG $< $(LDFLAGS) $(LDLIBS) -lcrypto -o $@
