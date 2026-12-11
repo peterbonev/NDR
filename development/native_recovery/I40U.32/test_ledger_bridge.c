@@ -26,9 +26,18 @@ static void seed_files(int dir,unsigned mode){Fixture f,g;build(&f,dir,(NdrEvide
     CK(prov(&p,dir,"fault2",true,scratch));sync_count=0;fail_sync=2;CK(!np_append(&p,dir,&e,scratch,FRAME)&&p.hold&&!p.count);fail_sync=0;np_close(&p);sync_count=0;fail_sync=1;CK(!prov(&p,dir,"fault2",false,scratch));fail_sync=0;CK(prov(&p,dir,"fault2",false,scratch)&&p.count==1);np_close(&p);
     CK(np_open(&p,dir,"budget",ns,1,128,true,scratch,FRAME));CK(!np_append(&p,dir,&e,scratch,FRAME)&&!p.hold&&!p.count);np_close(&p);
 }
+static unsigned wrong_calls;
+static HRStatus wrong_verify(void*ctx,const HRNdrLocator*l){(void)ctx;(void)l;wrong_calls++;return HR_ERR_INVALID;}
+static void reject_namespace(int nd){
+    uint8_t wrong[16]={9};struct stat before,after,native_before,native_after;
+    CK(!fstatat(nd,"publication.hr",&before,0)&&!fstatat(nd,"nodes.hr",&native_before,0));
+    wrong_calls=0;CK(!hr_ndr_ledger_open_bound(nd,NULL,wrong,wrong_verify,NULL)&&wrong_calls==0);
+    CK(!fstatat(nd,"publication.hr",&after,0)&&!fstatat(nd,"nodes.hr",&native_after,0));
+    CK(before.st_size==after.st_size&&native_before.st_size==native_after.st_size);
+}
 /* Executed in a fresh process image, with no inherited fixture arrays. */
 static int recover(const char*path,bool create){int dir=open(path,O_RDONLY|O_DIRECTORY);CK(dir>=0);int nd=openat(dir,"native",O_RDONLY|O_DIRECTORY);CK(nd>=0);uint8_t scratch[FRAME];Np p;CK(prov(&p,dir,"prov",false,scratch)&&p.count==2);Ir r;Ra a;CK(reg(&r,dir,false)&&ra_open(&a,&r,dir));Nlb b;CK(bridge(&b,&p,&a,dir,nd,create,scratch));
-    submit(&b,7,23,create?NB_CREATED:NB_DUPLICATE,1000);submit(&b,8,23,NB_DUPLICATE,1000);submit(&b,8,24,create?NB_CREATED:NB_DUPLICATE,1001);uint64_t n;CK(hr_ndr_ledger_count(b.ledger,&n)==HR_OK&&n==2);HRNodeRef ref;HRNdrLocator l;CK(hr_ndr_ledger_lookup(b.ledger,1001,&ref,&l)==HR_OK&&l.source_node==108&&l.source_root==8);nlb_close(&b);ra_close(&a);CK(ir_close(&r));np_close(&p);CK(!close(nd)&&!close(dir));printf("child PASS %u checks, fresh process %s\n",checks,create?"attach":"replay");return 0;}
+    submit(&b,7,23,create?NB_CREATED:NB_DUPLICATE,1000);submit(&b,8,23,NB_DUPLICATE,1000);submit(&b,8,24,create?NB_CREATED:NB_DUPLICATE,1001);uint64_t n;CK(hr_ndr_ledger_count(b.ledger,&n)==HR_OK&&n==2);HRNodeRef ref;HRNdrLocator l;CK(hr_ndr_ledger_lookup(b.ledger,1001,&ref,&l)==HR_OK&&l.source_node==108&&l.source_root==8);nlb_close(&b);reject_namespace(nd);ra_close(&a);CK(ir_close(&r));np_close(&p);CK(!close(nd)&&!close(dir));printf("child PASS %u checks, fresh process %s\n",checks,create?"attach":"replay");return 0;}
 static void child(const char*exe,const char*path,const char*mode){fflush(stdout);pid_t p=fork();CK(p>=0);if(!p){execl(exe,exe,path,mode,(char*)NULL);_exit(99);}int st;CK(waitpid(p,&st,0)==p&&WIFEXITED(st)&&WEXITSTATUS(st)==0);}
 int main(int argc,char**argv){if(argc==3)return recover(argv[1],!strcmp(argv[2],"create"));
     for(unsigned m=0;m<2;m++){char path[]="/tmp/ndr-u32-XXXXXX";CK(mkdtemp(path)!=NULL);int dir=open(path,O_RDONLY|O_DIRECTORY);CK(dir>=0&&ndr_evidence_prepare((NdrEvidenceMode)m));CK(!mkdirat(dir,"native",0700));seed_files(dir,m);Ir r;IrGrant x,y;Va v;CK(reg(&r,dir,true));CK(ir_reserve(&r,p1,&x)==IR_NEW&&ir_reserve(&r,p2,&y)==IR_NEW);CK(ir_open_arena(&r,&v,dir,&x,true)&&va_close(&v));CK(ir_open_arena(&r,&v,dir,&y,true)&&va_close(&v));CK(ir_close(&r));
