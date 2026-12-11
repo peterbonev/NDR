@@ -39,3 +39,9 @@ test-evidence-tx: $(BUILD)/test-evidence-tx
 	$(BUILD)/test-evidence-tx
 $(BUILD)/test-evidence-tx: tests/test_evidence_tx.c $(INDEX_HEADERS) | $(BUILD)
 	$(CC) $(CPPFLAGS) -Iinclude/index $(CFLAGS) $(STRICT) -UNDEBUG $< $(LDFLAGS) $(LDLIBS) -lcrypto -o $@
+test-index: test-slab-verify
+.PHONY: test-slab-verify
+test-slab-verify: $(BUILD)/test-slab-verify
+	$(BUILD)/test-slab-verify
+$(BUILD)/test-slab-verify: tests/test_slab_verify.c src/engine/ndr_persistent_slab.c src/engine/ndr_persistent_slab.h src/engine/ndr_arena_ref.h src/engine/ndr_evidence_slab_verify.h $(INDEX_HEADERS) | $(BUILD)
+	$(CC) $(CPPFLAGS) -Iinclude/index -Isrc/engine $(CFLAGS) $(STRICT) -UNDEBUG $(LDFLAGS) src/engine/ndr_persistent_slab.c tests/test_slab_verify.c $(LDLIBS) -lcrypto -o $@
