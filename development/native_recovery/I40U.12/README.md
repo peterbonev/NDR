@@ -1,0 +1,18 @@
+# V11.31I40U.12 — buffered external index and bounded streaming replay
+
+Pinned baseline 9c1594152fb917678b439242e9ed034a01f276e9. U.11 ZIP SHA256 verified; full repository clone still fails Git DNS. No production runtime modifications.
+
+16/16 final executions exited zero, all stderr empty: GCC/Clang optimized, Clang ASan+UBSan, GCC TSan, each 1/4 sorting workers or replay shards. Eight index tests: 800,024 records compared against independent in-memory qsort oracle. Six two-way merge passes reduced to two buffered eight-way passes for 100,003 records, 2048-entry slices. 128 entries per input run, 49,152 bytes record buffer plus descriptors. Parallel independent sorting slices, sequential merge coordinator. Mid-merge cancellation after 11 outputs via test hook, write failure using /dev/full, fresh restart passed; not actual disk-full filesystem test.
+
+Eight replay tests: four generated files per run (two PCAP and two PCAPNG; repeated ten-frame fixture), 20,000 packets, 1,078,000 wire bytes, 40,000 analysis visits and 20,000 retirements each. Total 160,000 records, 8,624,000 bytes, 320,000 visits, 160,000 retirements, IOC [skip,miss,candidate,hold] = [16000,48000,64000,32000], 319,500 early visits, 219,102 allocation retries (scheduling dependent). Actual metadata preflight, sealed index iteration, original source FD reads, native decoder, hierarchical slot allocator, frame pool, lease, sort keys and IOC adapter. 1024 packet slots, 64 frame blocks, 56 KiB identity/rank sidecar; no capture-sized rank array. One publishing coordinator, two independent sort-and-analysis lanes per shard; not production scheduler. Original ordinal, source, section, interface, DLT, timestamp and offset retained separately from rank. Source stat checked before each read and after join, not cryptographic immutability. Per-lane strictly increasing rank, count, byte conservation and rolling checksum against publication accounting. No unexpected drops or leaks. Index never copies payload; native frame pool retains bytes in memory. All replay timestamps lie inside ordinary sorting windows; normal window eligibility outside pressure/EOF not implemented in this harness. Late HOLD tested at index level only.
+
+Two optimized sorting microbenchmarks (GCC, Clang; 120 repetitions/size/distribution; 8640 oracle comparisons). Random 2048 entries: GCC qsort 201648.2 ns, hybrid 93563.9 ns; Clang qsort 219783.4 ns, hybrid 107958.2 ns. Sorted arrays favor insertion. Initial custom quicksort failed tiny-input partition assertion, fixed by using (n-1)/2 pivot; final optimized comparisons passed. Retain qualified qsort pending adversarial/sanitizer qualification.
+
+Candidate header Git blob 51f87490820ac04d73fa321886505ee7b6d8d92f verified against local compilation; scanner unchanged 28b6b20177b66076008fb3ed4365e67cee914b08. Replay harness c3839c27c91dd1c9bee56209452580f51f692e42; index test fd769db000eb1f423837bf73bd448159ad7ee22d; benchmark a6106fe996dded8cdc45f1937384a20ae5d29880. Complete harnesses, pinned dependencies, input generator, run scripts and logs in local evidence archive, not in this commit.
+
+Evidence archive V11.31I40U.12-streaming-replay-qualification.zip
+SHA256 b8c9d3f8359a186fba7c3a6794f622949a297122dd359e4aeb3ec04578dda9d8
+
+Remaining: parallel merge groups, custom sorter adversarial coverage, independently paced multi-source publication, normal independent track windows, late quarantine replay, mid-replay abort/worker failure/source mutation, complete engine and native HyperROOT. No real malware accuracy or throughput claim. P0/P1 HOLD; P2 DENIED. No live capture, production authority, mitigation or persistent evidence activation.
+
+Checkpoint BUFFERED_INDEX_STREAMING_COMPONENT_PASS_FULL_ENGINE_HOLD.
