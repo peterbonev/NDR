@@ -1,1 +1,0 @@
-{"runs": 100, "packets": 2772500, "admission_misses_min": 19820, "admission_misses_max": 19820}

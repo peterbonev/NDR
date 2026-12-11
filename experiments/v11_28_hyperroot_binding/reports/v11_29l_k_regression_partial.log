@@ -1,7 +1,0 @@
-native
-PASS: migration full/torn exit, staging full/torn exit, stage file/directory sync failure, partial/full staged reconciliation, native full/torn exit, missing stage HOLD, byte preservation and retry
-PASS: strict 13-function export inventory, exact native IDs and offsets, cold CLI reconcile
-ubsan
-PASS: migration full/torn exit, staging full/torn exit, stage file/directory sync failure, partial/full staged reconciliation, native full/torn exit, missing stage HOLD, byte preservation and retry
-PASS: strict 13-function export inventory, exact native IDs and offsets, cold CLI reconcile
-asan

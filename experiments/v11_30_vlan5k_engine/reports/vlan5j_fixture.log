@@ -1,2 +1,0 @@
-FIXTURE PASS pcap two captures, 10 frames, exact VLAN tags/timestamps/checksums
-FIXTURE PASS pcapng two captures, 10 frames, exact VLAN tags/timestamps/checksums

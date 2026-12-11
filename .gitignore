@@ -11,3 +11,7 @@ __pycache__/
 *.key
 *.pem
 *.sqlite
+/build/
+/build-*/
+# Sole explicit exception: generated, synthetic qualification fixture.
+!/tests/fixtures/mixed.pcap

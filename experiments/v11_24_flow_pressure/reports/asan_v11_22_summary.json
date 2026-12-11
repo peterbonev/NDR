@@ -1,9 +1,0 @@
-{
-  "stage": "V11.22",
-  "asan_ubsan_integrated_benign_capture": "PASS",
-  "capture_records": 27725,
-  "observed_tls_client_hellos": 196,
-  "observed_tls_server_hellos": 196,
-  "observed_encrypted_records": 4276,
-  "raw_packet_data_published": false
-}

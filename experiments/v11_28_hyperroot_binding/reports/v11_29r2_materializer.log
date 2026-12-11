@@ -1,1 +1,0 @@
-PASS synthetic overlay: exact transformation, changed input, missing anchor, wrong result, wrong base, symlink, traversal, output reuse rejected

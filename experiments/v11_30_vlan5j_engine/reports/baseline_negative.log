@@ -1,6 +1,0 @@
-FAIL 29: !s.v[H_ACTIVE]&&s.v[H_EPOCH]==initial+1&&s.v[H_COUNT]==1&&s.v[H_BYTES]==200
-EXPECTED baseline FAIL absent
-FAIL 29: !s.v[H_ACTIVE]&&s.v[H_EPOCH]==initial+1&&s.v[H_COUNT]==1&&s.v[H_BYTES]==200
-EXPECTED baseline FAIL observed
-FAIL 35: h_pin(&m.ingress.authority,0,key(&p),0,false,&t)==ndr5_MISSING
-EXPECTED baseline FAIL bucket

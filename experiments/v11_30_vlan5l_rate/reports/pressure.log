@@ -1,5 +1,0 @@
-target=25% admitted=8192 attempts=8192 bucket_full=0 admission_ops_s=2593094
-target=50% admitted=16384 attempts=16384 bucket_full=0 admission_ops_s=3150595
-target=75% admitted=24576 attempts=26169 bucket_full=1593 admission_ops_s=3621233
-target=90% admitted=29491 attempts=32634 bucket_full=3143 admission_ops_s=1938364
-target=100% admitted=32768 attempts=49145 bucket_full=16377 admission_ops_s=3430165

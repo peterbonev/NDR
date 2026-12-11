@@ -1,3 +1,0 @@
-PASS forced epoch rollover, writer/reader exclusion, backward epoch rejection
-PASS actual frame pool + extracted wheel: 60000 records 120000 reads 60000 stored frames; wheel=6779 fallback=53221 reuses=1006 claim_denied=0
-exit=0

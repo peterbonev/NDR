@@ -1,1 +1,0 @@
-PASS: L boundary regression plus 6 new HOLD cases (hidden packet loss, wire bytes, truncation, changed capture, empty root/journal boot CRC); 20 scenarios; simulated engine / real K publisher

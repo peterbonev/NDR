@@ -1,2 +1,0 @@
-PASS forced stale generation, deferred retirement, pin saturation, cancellation, generation exhaustion
-PASS concurrent: 100000 records, 200000 track reads, 32 slots, 814336 pins, 156597 denied claims, 100000 finalizations

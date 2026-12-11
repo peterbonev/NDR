@@ -1,9 +1,0 @@
-MODE native
-PASS exact descriptor digest, parser byte identity, unchanged post-read verification
-PASS same-size modification, replacement, truncation, symlink, FIFO, directory, unlink, unsupported PCAPNG rejected
-MODE ubsan
-PASS exact descriptor digest, parser byte identity, unchanged post-read verification
-PASS same-size modification, replacement, truncation, symlink, FIFO, directory, unlink, unsupported PCAPNG rejected
-MODE asan
-PASS exact descriptor digest, parser byte identity, unchanged post-read verification
-PASS same-size modification, replacement, truncation, symlink, FIFO, directory, unlink, unsupported PCAPNG rejected

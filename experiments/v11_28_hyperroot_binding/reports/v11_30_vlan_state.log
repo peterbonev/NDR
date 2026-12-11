@@ -1,9 +1,0 @@
-MODE native
-PASS exact transformed flow table: 8 isolated TCP/UDP flows despite forced identical hash buckets
-PASS exact transformed DNS table: cross-VLAN and cross-namespace responses rejected; two same-ID transactions matched within their own domains
-MODE ubsan
-PASS exact transformed flow table: 8 isolated TCP/UDP flows despite forced identical hash buckets
-PASS exact transformed DNS table: cross-VLAN and cross-namespace responses rejected; two same-ID transactions matched within their own domains
-MODE asan
-PASS exact transformed flow table: 8 isolated TCP/UDP flows despite forced identical hash buckets
-PASS exact transformed DNS table: cross-VLAN and cross-namespace responses rejected; two same-ID transactions matched within their own domains

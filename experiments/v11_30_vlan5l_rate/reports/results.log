@@ -1,6 +1,0 @@
-native
-PASS 16000 concurrent observations; TTL boundary, stale admission and reset; retries=25187
-ubsan
-PASS 16000 concurrent observations; TTL boundary, stale admission and reset; retries=22990
-asan
-PASS 16000 concurrent observations; TTL boundary, stale admission and reset; retries=18958
