@@ -15,3 +15,9 @@ test-stream-frontier: $(BUILD)/test-stream-frontier
 	$(BUILD)/test-stream-frontier
 $(BUILD)/test-stream-frontier: tests/test_stream_frontier.c $(INDEX_HEADERS) | $(BUILD)
 	$(CC) $(CPPFLAGS) -Iinclude/index $(CFLAGS) $(STRICT) -UNDEBUG $< $(LDFLAGS) $(LDLIBS) -o $@
+test-index: test-rank-admission
+.PHONY: test-rank-admission
+test-rank-admission: $(BUILD)/test-rank-admission
+	$(BUILD)/test-rank-admission
+$(BUILD)/test-rank-admission: tests/test_rank_admission.c $(INDEX_HEADERS) | $(BUILD)
+	$(CC) $(CPPFLAGS) -Iinclude/index $(CFLAGS) $(STRICT) -UNDEBUG $< $(LDFLAGS) $(LDLIBS) -o $@
