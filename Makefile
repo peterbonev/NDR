@@ -19,3 +19,5 @@ test: all $(BUILD)/test-root_transactions $(BUILD)/test-concurrent $(BUILD)/test
 	$(PYTHON) tests/qualify.py $(BUILD)
 clean:
 	rm -rf -- $(BUILD)
+include tests/index.mk
+test: test-index
