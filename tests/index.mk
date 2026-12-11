@@ -21,3 +21,9 @@ test-rank-admission: $(BUILD)/test-rank-admission
 	$(BUILD)/test-rank-admission
 $(BUILD)/test-rank-admission: tests/test_rank_admission.c $(INDEX_HEADERS) | $(BUILD)
 	$(CC) $(CPPFLAGS) -Iinclude/index $(CFLAGS) $(STRICT) -UNDEBUG $< $(LDFLAGS) $(LDLIBS) -o $@
+test-index: test-evidence-integrity
+.PHONY: test-evidence-integrity
+test-evidence-integrity: $(BUILD)/test-evidence-integrity
+	$(BUILD)/test-evidence-integrity
+$(BUILD)/test-evidence-integrity: tests/test_evidence_integrity.c include/index/ndr_evidence_integrity.h | $(BUILD)
+	$(CC) $(CPPFLAGS) -Iinclude/index $(CFLAGS) $(STRICT) -UNDEBUG $< $(LDFLAGS) -lcrypto -o $@
