@@ -29,3 +29,5 @@ Usage: `build/ndr-offline-screen CAPTURE.pcap JOURNAL GENERATION UNIFORM_CAPACIT
 Development proceeds on [dev](https://github.com/peterbonev/NDR/tree/dev), using the same canonical root layout. Historical experiments and qualification evidence remain on dev, never wholesale merged to main. See [promotion policy](docs/branch-policy.md) and [qualification](docs/qualification.md).
 
 The standalone offline index regression is also available as `make test-index`. See [U.13 qualification](docs/U13-index-qualification.md). The index is not yet integrated into the complete native production engine.
+
+U.16 adds a qualified captured-byte integrity component (default forensic SHA-256; opt-in fast mode without hashing). The full `make test` suite now requires OpenSSL development headers and `libcrypto` (e.g. `libssl-dev` on Debian). See [U.16 qualification](docs/U16-evidence-integrity-qualification.md). This component is not a full authenticated forensic chain of custody or complete native-engine release.
