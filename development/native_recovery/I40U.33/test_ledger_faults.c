@@ -68,7 +68,19 @@ static int fault_child(const char*path,unsigned fault){
     int nd=openat(dir,"native",O_RDONLY|O_DIRECTORY);CK(nd>=0);
     uint8_t scratch[FRAME];Np p;CK(prov(&p,dir,"prov",false,scratch)&&p.count==2);
     Ir r;Ra a;CK(reg(&r,dir,false)&&ra_open(&a,&r,dir));
-    Nlb b;CK(bridge(&b,&p,&a,dir,nd,fault!=0,scratch));
+    Nlb b;
+    if(!fault){
+        /* Mutate the original committed transaction AFTER catalog recovery,
+         * so rejection must occur in the real native verifier, not np_open. */
+        struct stat before,after,native_before,native_after;
+        CK(!fstatat(nd,"publication.hr",&before,0)&&!fstatat(nd,"nodes.hr",&native_before,0));
+        mutate(dir,"tx",ET_HEAD+16);
+        CK(!bridge(&b,&p,&a,dir,nd,false,scratch));
+        CK(!fstatat(nd,"publication.hr",&after,0)&&!fstatat(nd,"nodes.hr",&native_after,0));
+        CK(before.st_size==after.st_size&&native_before.st_size==native_after.st_size);
+        mutate(dir,"tx",ET_HEAD+16);
+    }
+    CK(bridge(&b,&p,&a,dir,nd,fault!=0,scratch));
     if(fault){
         CK(!fstatat(nd,"publication.hr",&pub_stat,0)&&!fstatat(nd,"nodes.hr",&node_stat,0));
         injected_at=fault;sequence=0;armed=true;
